@@ -2,7 +2,7 @@ run_id: tdd-ro5-2026-12-02-heaven-skillnet-cli-model-check-and-enforce-agent-ski
 pipeline: tdd-ro5
 topic: 'heaven: SkillNet CLI — model, check, and enforce agent skills as Petri nets'
 created_at: '2026-12-02T23:02:03.904758248+00:00'
-current_step: 1
+current_step: 6
 approvals: {}
 epic: null
 child_issues: []

@@ -1,0 +1,167 @@
+//! Net document model and strict TOML parsing.
+
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+
+/// Parsed, validated net document. Unknown fields are rejected.
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct NetDoc {
+    pub net: NetMeta,
+    #[serde(default)]
+    pub place: BTreeMap<String, Place>,
+    #[serde(default)]
+    pub transition: BTreeMap<String, Transition>,
+    #[serde(default)]
+    pub port: BTreeMap<String, PortDecl>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct NetMeta {
+    pub name: String,
+    #[serde(default = "default_version")]
+    pub version: String,
+    /// Places that make a leaf marking terminal (clean stop, not a deadlock).
+    #[serde(default)]
+    pub terminal: Vec<String>,
+    /// Explicit initial token counts. When absent, every place that never
+    /// appears in any transition's `out` starts with one token.
+    #[serde(default)]
+    pub initial: BTreeMap<String, usize>,
+}
+
+fn default_version() -> String {
+    "0.1.0".to_string()
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Place {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub capacity: Option<usize>,
+    /// Evidence place: only `det` transitions may produce tokens here.
+    #[serde(default)]
+    pub evidence: bool,
+    /// Gate: producing into this place requires the prior place to have been
+    /// marked earlier on the same run.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gate: Option<Gate>,
+    /// Composition port: this document connects at the seam through this place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub port: Option<PortDecl>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Gate {
+    pub requires_prior: String,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Transition {
+    pub kind: Kind,
+    /// `det`: required exit code the transition's operation must report.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expect_exit: Option<i64>,
+    /// `sem`: identities allowed to vouch for the semantic judgment.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub judges: Vec<String>,
+    /// `prob`: declared probability in [0, 1] (a guess, not a measurement).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub p: Option<f64>,
+    /// Places consumed.
+    #[serde(rename = "in", default, skip_serializing_if = "Vec::is_empty")]
+    pub from: Vec<String>,
+    /// Places produced.
+    #[serde(rename = "out", default, skip_serializing_if = "Vec::is_empty")]
+    pub to: Vec<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Kind {
+    Det,
+    Sem,
+    Prob,
+}
+
+impl Kind {
+    /// Lowercase text for messages (serializes the same way).
+    pub fn kind_text(self) -> &'static str {
+        match self {
+            Kind::Det => "det",
+            Kind::Sem => "sem",
+            Kind::Prob => "prob",
+        }
+    }
+}
+
+/// Port declaration (top-level `[port.<name>]` table, or `port = {...}` on a
+/// place — same shape either way).
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct PortDecl {
+    /// "in", "out", or "io" — how this document connects at the seam.
+    pub role: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub capacity: Option<usize>,
+}
+
+impl NetDoc {
+    /// Parse a net document from TOML text, validating kind invariants:
+    /// `det` requires `expect_exit`; `sem` requires non-empty `judges`;
+    /// `prob` requires `p` in [0, 1]. Unknown fields are rejected.
+    pub fn parse(text: &str) -> Result<Self, crate::HeavenError> {
+        let doc: NetDoc =
+            toml::from_str(text).map_err(|e| crate::HeavenError::Parse(e.to_string()))?;
+        for (name, t) in &doc.transition {
+            match t.kind {
+                Kind::Det if t.expect_exit.is_none() => {
+                    return Err(crate::HeavenError::Parse(format!(
+                        "transition `{name}`: kind \"det\" requires expect_exit"
+                    )));
+                }
+                Kind::Sem if t.judges.is_empty() => {
+                    return Err(crate::HeavenError::Parse(format!(
+                        "transition `{name}`: kind \"sem\" requires non-empty judges"
+                    )));
+                }
+                Kind::Prob => match t.p {
+                    None => {
+                        return Err(crate::HeavenError::Parse(format!(
+                            "transition `{name}`: kind \"prob\" requires p"
+                        )));
+                    }
+                    Some(p) if !(0.0..=1.0).contains(&p) => {
+                        return Err(crate::HeavenError::Parse(format!(
+                            "transition `{name}`: prob p must be within [0, 1], got {p}"
+                        )));
+                    }
+                    Some(_) => {}
+                },
+                _ => {}
+            }
+        }
+        Ok(doc)
+    }
+
+    /// Places with no incoming arcs — the auto-source places.
+    pub fn source_places(&self) -> Vec<String> {
+        self.place
+            .keys()
+            .filter(|p| !self.transition.values().any(|t| t.to.contains(p)))
+            .cloned()
+            .collect()
+    }
+
+    /// Initial marking: explicit `[net.initial]` counts, else auto-sources
+    /// (places with no incoming arcs) start with one token.
+    pub fn initial_marking(&self) -> BTreeMap<String, usize> {
+        if !self.net.initial.is_empty() {
+            return self.net.initial.clone();
+        }
+        self.source_places().into_iter().map(|p| (p, 1)).collect()
+    }
+}

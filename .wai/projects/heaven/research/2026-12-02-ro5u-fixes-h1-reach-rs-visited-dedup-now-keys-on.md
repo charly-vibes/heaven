@@ -1,0 +1,5 @@
+---
+tags: [pipeline-run:tdd-ro5-2026-12-02-heaven-skillnet-cli-model-check-and-enforce-agent-skills-as-petri-nets, pipeline-step:fix-review]
+---
+
+RO5U-FIXES: H1 reach.rs visited dedup now keys on (marking, gate-relevant priors) — same marking reached with/without a required prior explored both ways; regression test gate_violation_visible_on_every_reaching_path (splitpath net: short prior-bearing path must not hide violation on longer prior-free path; old code skipped it). H2 cli.rs Check: static proved facts count toward exit even on BudgetHit (exit = finding_exit(static) always; reach findings only when exhausted); regression test check_budget_hit_still_reports_static_facts (forged evidence + budget 3 => exit 3, outcome unknown). M3 GateViolation deduped per (transition, place) — asserted len==1. M4 errors emit genesis Envelope::error JSON (ok:false + ErrorResult with remediation) when piped; check_malformed test now asserts ok:false envelope. M5 explore skipped when DanglingArc present (outcome 'skipped'). L6 token_ceiling added to check payload. L7/L8 tracked. 27/27 tests green, clippy -D warnings clean, cargo fmt applied.

@@ -1,0 +1,17 @@
+✅ **All tests green** against the refactor diff (`/tmp/heaven-refactor.diff`, already applied & staged in the working tree — verified via clean reverse-apply).
+
+## `cargo test` results
+
+| Suite | Result |
+|---|---|
+| `tests/cli_check.rs` | **9 passed**, 0 failed |
+| `tests/kernel.rs` | **16 passed**, 0 failed |
+| lib/main unittests + doctests | 0 (none present) |
+
+**Total: 25 passed / 0 failed / 0 ignored** — exit code 0, no compiler warnings. Everything finished in ~0.00s per suite (compiled clean, no warnings emitted).
+
+Notable passing coverage across the refactored modules (`src/{model,checks,reach,replay,merge,diagram,cli,main}.rs`):
+- **kernel.rs**: parse invariants (unknown-field rejection, kind invariants, dangling-arc malformed finding), deadlock proof w/ witness, gate violation on bypass path, budget-exhaustion honesty, merge port-gluing + name-clash refusal, replay forgery rejection
+- **cli_check.rs**: exit-code contract (0 clean / 2 malformed / 3 deadlock+forged), JSON envelope shape, DOT output, merge & replay via CLI
+
+The refactor diff is test-clean — safe for the editor to record the refactor note and advance (`wai pipeline next`).

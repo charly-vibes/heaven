@@ -1,0 +1,32 @@
+# verification-before-completion — evidence only from det runs (token provenance).
+[net]
+name = "verification"
+version = "0.1.0"
+terminal = ["verified"]
+
+[net.initial]
+implemented = 1
+
+[place.implemented]
+[place.tests_green]
+evidence = true
+[place.self_claim]
+[place.verified]
+
+[transition.run_tests]
+kind = "det"
+expect_exit = 0
+in = ["implemented"]
+out = ["tests_green"]
+
+[transition.claim_done]
+kind = "sem"
+judges = ["human", "independent-evaluator"]
+in = ["tests_green"]
+out = ["self_claim"]
+
+[transition.sign_off]
+kind = "det"
+expect_exit = 0
+in = ["self_claim"]
+out = ["verified"]

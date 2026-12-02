@@ -1,0 +1,5 @@
+/target
+/testaruda
+/.testaruda/
+*.png
+.DS_Store

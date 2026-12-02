@@ -1,0 +1,11 @@
+{
+  "session": "heaven-skillnet:test-refactor",
+  "pid": 1845324,
+  "log_path": "/var/home/sasha/para/areas/dev/gh/charly/heaven/.wai/pipeline-runs/spawns/heaven-skillnet:test-refactor.log",
+  "prompt": "/tmp/heaven-refactor.diff + cargo test",
+  "budget_minutes": 15,
+  "started_at": "2026-12-02T23:13:12.752641649+00:00",
+  "lane": "test",
+  "run_id": "tdd-ro5-2026-12-02-heaven-skillnet-cli-model-check-and-enforce-agent-skills-as-petri-nets",
+  "step_id": "refactor"
+}

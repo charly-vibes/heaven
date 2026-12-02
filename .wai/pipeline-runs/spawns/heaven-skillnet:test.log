@@ -1,0 +1,8 @@
+**All green.** ✅
+
+- **Patch**: `/tmp/heaven-green.diff` was already fully applied — `git apply --reverse --check` passes, so the working tree matches the snapshot exactly. No re-application needed.
+- **`cargo test`**: **25 passed, 0 failed**
+  - `tests/cli_check.rs` — 9 passed (CLI exit codes, JSON envelopes, merge/replay/diagram end-to-end)
+  - `tests/kernel.rs` — 16 passed (parse invariants, merge port-gluing, reachability/deadlock witnesses, replay forgery rejection, gate violations, DOT shapes)
+
+The heaven SkillNet CLI is in the green state the diff describes.
