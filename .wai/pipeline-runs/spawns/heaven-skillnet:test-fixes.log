@@ -1,0 +1,22 @@
+Done. Summary:
+
+**1. Diff — already applied.** `/tmp/heaven-fixes.diff` is a full-project snapshot whose contents match the working tree byte-for-byte (verified by applying it to a scratch HEAD copy and diffing). No patching needed.
+
+**2. `cargo test` — all green.**
+- `tests/cli_check.rs`: 10 passed
+- `tests/kernel.rs`: 17 passed
+- 0 failed across the suite
+
+**3. Pipeline advanced** (was sitting at step 7 `fix-review` with fixes done but unverified):
+- `fix-review` → verified fixes (H1 reach priors-aware dedup, H2 BudgetHit honest exit, M3–M5, L6) → `quality-ledger` → recorded ledger → `ship-close`
+- **Committed atomically:** `8219e11 fix: RO5U review fixes — reach priors-aware dedup, honest BudgetHit exit, envelope errors`
+- **Closed 7 slice beads** (model, checks, reachability, diagram, replay, merge, CLI) with test evidence; `heaven-teg` (ecosystem registration) left open as the tracked L8 follow-up
+- Working tree clean
+
+**Stopped at the approval gate** — step 9 explicitly requires human sign-off before completion:
+
+```
+wai pipeline approve   # after you review ship evidence
+```
+
+Not pushed, per policy (push needs explicit authorization). Say the word and I'll approve + push.
