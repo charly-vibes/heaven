@@ -1,0 +1,5 @@
+# Pinned ecosystem tool versions for this repo's CI and dev setup.
+# Standardization §4: installs are pinned, never `latest`.
+
+[tools]
+wai = "2026.12.1"          # crates.io: wai-cli — pipeline/session tooling behind .wai/

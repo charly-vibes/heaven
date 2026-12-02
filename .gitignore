@@ -3,3 +3,4 @@
 /.testaruda/
 *.png
 .DS_Store
+.wai/pipeline-runs/
