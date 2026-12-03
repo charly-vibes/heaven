@@ -44,3 +44,4 @@ lint:
 
 # Full CI pipeline
 ci: fmt lint test
+    pretender check

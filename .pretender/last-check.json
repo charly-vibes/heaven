@@ -1,0 +1,1393 @@
+{
+  "files": [
+    {
+      "path": "./src/checks.rs",
+      "role": "app",
+      "diagnostics": [],
+      "file_violations": [
+        {
+          "metric": "mut_ratio",
+          "actual": 1.0,
+          "limit": 0.3
+        }
+      ],
+      "units": [
+        {
+          "name": "class",
+          "kind": "Function",
+          "start_line": 48,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 11,
+            "params": 1,
+            "nesting_max": 0,
+            "abc": 0.0
+          },
+          "violations": []
+        },
+        {
+          "name": "finding_exit",
+          "kind": "Function",
+          "start_line": 62,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 3,
+            "params": 1,
+            "nesting_max": 0,
+            "abc": 4.0
+          },
+          "violations": []
+        },
+        {
+          "name": "violated_gates",
+          "kind": "Function",
+          "start_line": 69,
+          "metrics": {
+            "cyclomatic": 3,
+            "cognitive": 3,
+            "assertions": 0,
+            "function_lines": 16,
+            "params": 3,
+            "nesting_max": 2,
+            "abc": 6.4031242374328485
+          },
+          "violations": []
+        },
+        {
+          "name": "static_checks",
+          "kind": "Function",
+          "start_line": 88,
+          "metrics": {
+            "cyclomatic": 11,
+            "cognitive": 18,
+            "assertions": 0,
+            "function_lines": 60,
+            "params": 1,
+            "nesting_max": 3,
+            "abc": 16.431676725154983
+          },
+          "violations": [
+            {
+              "metric": "cyclomatic",
+              "actual": 11.0,
+              "limit": 8.0
+            },
+            {
+              "metric": "cognitive",
+              "actual": 18.0,
+              "limit": 12.0
+            },
+            {
+              "metric": "function_lines",
+              "actual": 60.0,
+              "limit": 25.0
+            },
+            {
+              "metric": "nesting_max",
+              "actual": 3.0,
+              "limit": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "./src/cli.rs",
+      "role": "app",
+      "diagnostics": [],
+      "file_violations": [],
+      "units": [
+        {
+          "name": "load_net",
+          "kind": "Function",
+          "start_line": 66,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 4,
+            "params": 1,
+            "nesting_max": 0,
+            "abc": 2.23606797749979
+          },
+          "violations": []
+        },
+        {
+          "name": "run",
+          "kind": "Function",
+          "start_line": 71,
+          "metrics": {
+            "cyclomatic": 2,
+            "cognitive": 1,
+            "assertions": 0,
+            "function_lines": 14,
+            "params": 1,
+            "nesting_max": 1,
+            "abc": 5.196152422706632
+          },
+          "violations": []
+        },
+        {
+          "name": "emit_error_envelope",
+          "kind": "Function",
+          "start_line": 87,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 27,
+            "params": 1,
+            "nesting_max": 0,
+            "abc": 11.704699910719626
+          },
+          "violations": [
+            {
+              "metric": "function_lines",
+              "actual": 27.0,
+              "limit": 25.0
+            }
+          ]
+        },
+        {
+          "name": "run_inner",
+          "kind": "Function",
+          "start_line": 115,
+          "metrics": {
+            "cyclomatic": 6,
+            "cognitive": 8,
+            "assertions": 0,
+            "function_lines": 129,
+            "params": 1,
+            "nesting_max": 2,
+            "abc": 49.98999899979995
+          },
+          "violations": [
+            {
+              "metric": "function_lines",
+              "actual": 129.0,
+              "limit": 25.0
+            },
+            {
+              "metric": "abc",
+              "actual": 49.98999899979995,
+              "limit": 25.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "./src/diagram.rs",
+      "role": "app",
+      "diagnostics": [],
+      "file_violations": [],
+      "units": [
+        {
+          "name": "render_dot",
+          "kind": "Function",
+          "start_line": 7,
+          "metrics": {
+            "cyclomatic": 6,
+            "cognitive": 8,
+            "assertions": 0,
+            "function_lines": 24,
+            "params": 1,
+            "nesting_max": 2,
+            "abc": 10.344080432788601
+          },
+          "violations": []
+        },
+        {
+          "name": "render_mermaid",
+          "kind": "Function",
+          "start_line": 33,
+          "metrics": {
+            "cyclomatic": 6,
+            "cognitive": 8,
+            "assertions": 0,
+            "function_lines": 21,
+            "params": 1,
+            "nesting_max": 2,
+            "abc": 8.660254037844387
+          },
+          "violations": []
+        }
+      ]
+    },
+    {
+      "path": "./src/lib.rs",
+      "role": "app",
+      "diagnostics": [],
+      "file_violations": [],
+      "units": []
+    },
+    {
+      "path": "./src/main.rs",
+      "role": "app",
+      "diagnostics": [],
+      "file_violations": [],
+      "units": [
+        {
+          "name": "main",
+          "kind": "Function",
+          "start_line": 4,
+          "metrics": {
+            "cyclomatic": 2,
+            "cognitive": 1,
+            "assertions": 0,
+            "function_lines": 16,
+            "params": 0,
+            "nesting_max": 1,
+            "abc": 5.196152422706632
+          },
+          "violations": []
+        }
+      ]
+    },
+    {
+      "path": "./src/merge.rs",
+      "role": "app",
+      "diagnostics": [],
+      "file_violations": [
+        {
+          "metric": "mut_ratio",
+          "actual": 0.8571428571428571,
+          "limit": 0.3
+        }
+      ],
+      "units": [
+        {
+          "name": "roles_compatible",
+          "kind": "Function",
+          "start_line": 11,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 12,
+            "params": 2,
+            "nesting_max": 0,
+            "abc": 0.0
+          },
+          "violations": []
+        },
+        {
+          "name": "merge",
+          "kind": "Function",
+          "start_line": 25,
+          "metrics": {
+            "cyclomatic": 12,
+            "cognitive": 19,
+            "assertions": 0,
+            "function_lines": 75,
+            "params": 2,
+            "nesting_max": 3,
+            "abc": 33.85262175962151
+          },
+          "violations": [
+            {
+              "metric": "cyclomatic",
+              "actual": 12.0,
+              "limit": 8.0
+            },
+            {
+              "metric": "cognitive",
+              "actual": 19.0,
+              "limit": 12.0
+            },
+            {
+              "metric": "function_lines",
+              "actual": 75.0,
+              "limit": 25.0
+            },
+            {
+              "metric": "nesting_max",
+              "actual": 3.0,
+              "limit": 2.0
+            },
+            {
+              "metric": "abc",
+              "actual": 33.85262175962151,
+              "limit": 25.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "./src/model.rs",
+      "role": "app",
+      "diagnostics": [],
+      "file_violations": [],
+      "units": [
+        {
+          "name": "default_version",
+          "kind": "Function",
+          "start_line": 34,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 3,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 1.0
+          },
+          "violations": []
+        },
+        {
+          "name": "kind_text",
+          "kind": "Function",
+          "start_line": 92,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 7,
+            "params": 1,
+            "nesting_max": 0,
+            "abc": 0.0
+          },
+          "violations": []
+        },
+        {
+          "name": "parse",
+          "kind": "Function",
+          "start_line": 116,
+          "metrics": {
+            "cyclomatic": 2,
+            "cognitive": 1,
+            "assertions": 0,
+            "function_lines": 33,
+            "params": 1,
+            "nesting_max": 1,
+            "abc": 14.071247279470288
+          },
+          "violations": [
+            {
+              "metric": "function_lines",
+              "actual": 33.0,
+              "limit": 25.0
+            }
+          ]
+        },
+        {
+          "name": "source_places",
+          "kind": "Function",
+          "start_line": 151,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 7,
+            "params": 1,
+            "nesting_max": 0,
+            "abc": 4.0
+          },
+          "violations": []
+        },
+        {
+          "name": "initial_marking",
+          "kind": "Function",
+          "start_line": 161,
+          "metrics": {
+            "cyclomatic": 2,
+            "cognitive": 1,
+            "assertions": 0,
+            "function_lines": 6,
+            "params": 1,
+            "nesting_max": 1,
+            "abc": 6.082762530298219
+          },
+          "violations": []
+        }
+      ]
+    },
+    {
+      "path": "./src/reach.rs",
+      "role": "app",
+      "diagnostics": [],
+      "file_violations": [
+        {
+          "metric": "mut_ratio",
+          "actual": 0.5,
+          "limit": 0.3
+        }
+      ],
+      "units": [
+        {
+          "name": "ceiling",
+          "kind": "Function",
+          "start_line": 28,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 6,
+            "params": 2,
+            "nesting_max": 0,
+            "abc": 3.0
+          },
+          "violations": []
+        },
+        {
+          "name": "gate_relevant_priors",
+          "kind": "Function",
+          "start_line": 37,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 8,
+            "params": 2,
+            "nesting_max": 0,
+            "abc": 6.082762530298219
+          },
+          "violations": []
+        },
+        {
+          "name": "explore",
+          "kind": "Function",
+          "start_line": 57,
+          "metrics": {
+            "cyclomatic": 18,
+            "cognitive": 47,
+            "assertions": 0,
+            "function_lines": 142,
+            "params": 2,
+            "nesting_max": 5,
+            "abc": 64.66838485689897
+          },
+          "violations": [
+            {
+              "metric": "cyclomatic",
+              "actual": 18.0,
+              "limit": 8.0
+            },
+            {
+              "metric": "cognitive",
+              "actual": 47.0,
+              "limit": 12.0
+            },
+            {
+              "metric": "function_lines",
+              "actual": 142.0,
+              "limit": 25.0
+            },
+            {
+              "metric": "nesting_max",
+              "actual": 5.0,
+              "limit": 2.0
+            },
+            {
+              "metric": "abc",
+              "actual": 64.66838485689897,
+              "limit": 25.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "./src/replay.rs",
+      "role": "app",
+      "diagnostics": [],
+      "file_violations": [
+        {
+          "metric": "mut_ratio",
+          "actual": 0.5,
+          "limit": 0.3
+        }
+      ],
+      "units": [
+        {
+          "name": "replay",
+          "kind": "Function",
+          "start_line": 21,
+          "metrics": {
+            "cyclomatic": 9,
+            "cognitive": 18,
+            "assertions": 0,
+            "function_lines": 99,
+            "params": 2,
+            "nesting_max": 4,
+            "abc": 32.0624390837628
+          },
+          "violations": [
+            {
+              "metric": "cyclomatic",
+              "actual": 9.0,
+              "limit": 8.0
+            },
+            {
+              "metric": "cognitive",
+              "actual": 18.0,
+              "limit": 12.0
+            },
+            {
+              "metric": "function_lines",
+              "actual": 99.0,
+              "limit": 25.0
+            },
+            {
+              "metric": "nesting_max",
+              "actual": 4.0,
+              "limit": 2.0
+            },
+            {
+              "metric": "abc",
+              "actual": 32.0624390837628,
+              "limit": 25.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "./tests/cli_check.rs",
+      "role": "test",
+      "diagnostics": [],
+      "file_violations": [
+        {
+          "metric": "mock_count",
+          "actual": 9.0,
+          "limit": 5.0
+        },
+        {
+          "metric": "unwraps",
+          "actual": 28.0,
+          "limit": 5.0
+        }
+      ],
+      "units": [
+        {
+          "name": "heaven",
+          "kind": "Function",
+          "start_line": 7,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 3,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 2.0
+          },
+          "violations": []
+        },
+        {
+          "name": "write_net",
+          "kind": "Function",
+          "start_line": 11,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 5,
+            "params": 3,
+            "nesting_max": 0,
+            "abc": 3.1622776601683795
+          },
+          "violations": [
+            {
+              "metric": "params",
+              "actual": 3.0,
+              "limit": 2.0
+            }
+          ]
+        },
+        {
+          "name": "version_json_emits_envelope",
+          "kind": "Function",
+          "start_line": 59,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 8,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 8.0
+          },
+          "violations": [
+            {
+              "metric": "min_assertions",
+              "actual": 0.0,
+              "limit": 1.0
+            }
+          ]
+        },
+        {
+          "name": "check_clean_net_exit_zero_json_envelope",
+          "kind": "Function",
+          "start_line": 71,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 11,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 15.132745950421556
+          },
+          "violations": [
+            {
+              "metric": "min_assertions",
+              "actual": 0.0,
+              "limit": 1.0
+            }
+          ]
+        },
+        {
+          "name": "check_deadlock_exit_three",
+          "kind": "Function",
+          "start_line": 84,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 10,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 13.152946437965905
+          },
+          "violations": [
+            {
+              "metric": "min_assertions",
+              "actual": 0.0,
+              "limit": 1.0
+            }
+          ]
+        },
+        {
+          "name": "check_malformed_net_exit_two_json_error_envelope",
+          "kind": "Function",
+          "start_line": 96,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 10,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 13.152946437965905
+          },
+          "violations": [
+            {
+              "metric": "min_assertions",
+              "actual": 0.0,
+              "limit": 1.0
+            }
+          ]
+        },
+        {
+          "name": "check_budget_exhaustion_exit_zero_unknown",
+          "kind": "Function",
+          "start_line": 108,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 28,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 15.297058540778355
+          },
+          "violations": [
+            {
+              "metric": "min_assertions",
+              "actual": 0.0,
+              "limit": 1.0
+            }
+          ]
+        },
+        {
+          "name": "check_budget_hit_still_reports_static_facts",
+          "kind": "Function",
+          "start_line": 138,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 38,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 15.297058540778355
+          },
+          "violations": [
+            {
+              "metric": "min_assertions",
+              "actual": 0.0,
+              "limit": 1.0
+            }
+          ]
+        },
+        {
+          "name": "diagram_dot_to_stdout",
+          "kind": "Function",
+          "start_line": 180,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 10,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 14.142135623730951
+          },
+          "violations": [
+            {
+              "metric": "min_assertions",
+              "actual": 0.0,
+              "limit": 1.0
+            }
+          ]
+        },
+        {
+          "name": "replay_valid_log_exit_zero",
+          "kind": "Function",
+          "start_line": 194,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 15,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 21.37755832643195
+          },
+          "violations": [
+            {
+              "metric": "min_assertions",
+              "actual": 0.0,
+              "limit": 1.0
+            }
+          ]
+        },
+        {
+          "name": "replay_forged_completion_exit_three",
+          "kind": "Function",
+          "start_line": 211,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 14,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 20.396078054371138
+          },
+          "violations": [
+            {
+              "metric": "min_assertions",
+              "actual": 0.0,
+              "limit": 1.0
+            }
+          ]
+        },
+        {
+          "name": "merge_via_cli_writes_glued_net",
+          "kind": "Function",
+          "start_line": 229,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 2,
+            "function_lines": 53,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 23.53720459187964
+          },
+          "violations": []
+        }
+      ],
+      "mock_findings": [
+        {
+          "name": ".expect(",
+          "line": 8,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 13,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 30,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 36,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 51,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 123,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 163,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 243,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 260,
+          "kind": "Usage"
+        }
+      ]
+    },
+    {
+      "path": "./tests/kernel.rs",
+      "role": "test",
+      "diagnostics": [],
+      "file_violations": [
+        {
+          "metric": "file_lines",
+          "actual": 536.0,
+          "limit": 300.0
+        },
+        {
+          "metric": "mock_count",
+          "actual": 35.0,
+          "limit": 5.0
+        },
+        {
+          "metric": "unwraps",
+          "actual": 16.0,
+          "limit": 5.0
+        }
+      ],
+      "units": [
+        {
+          "name": "parse_valid_minimal_net",
+          "kind": "Function",
+          "start_line": 120,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 7,
+            "function_lines": 11,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 2.23606797749979
+          },
+          "violations": []
+        },
+        {
+          "name": "parse_rejects_unknown_field",
+          "kind": "Function",
+          "start_line": 133,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 1,
+            "function_lines": 14,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 1.0
+          },
+          "violations": []
+        },
+        {
+          "name": "parse_kind_invariants",
+          "kind": "Function",
+          "start_line": 149,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 4,
+            "function_lines": 48,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 4.0
+          },
+          "violations": []
+        },
+        {
+          "name": "dangling_arc_is_malformed_finding",
+          "kind": "Function",
+          "start_line": 201,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 2,
+            "function_lines": 22,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 3.605551275463989
+          },
+          "violations": []
+        },
+        {
+          "name": "forged_evidence_violation_with_witness",
+          "kind": "Function",
+          "start_line": 225,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 4,
+            "function_lines": 15,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 6.708203932499369
+          },
+          "violations": []
+        },
+        {
+          "name": "clean_net_has_no_static_findings",
+          "kind": "Function",
+          "start_line": 242,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 1,
+            "function_lines": 4,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 2.23606797749979
+          },
+          "violations": []
+        },
+        {
+          "name": "clean_net_explores_exhausted_and_clean",
+          "kind": "Function",
+          "start_line": 250,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 4,
+            "function_lines": 12,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 3.605551275463989
+          },
+          "violations": []
+        },
+        {
+          "name": "deadlock_proved_with_witness",
+          "kind": "Function",
+          "start_line": 264,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 4,
+            "function_lines": 21,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 6.708203932499369
+          },
+          "violations": []
+        },
+        {
+          "name": "gate_violation_found_on_bypass_path",
+          "kind": "Function",
+          "start_line": 287,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 2,
+            "function_lines": 19,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 6.708203932499369
+          },
+          "violations": []
+        },
+        {
+          "name": "gate_violation_visible_on_every_reaching_path",
+          "kind": "Function",
+          "start_line": 308,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 1,
+            "function_lines": 69,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 3.605551275463989
+          },
+          "violations": [
+            {
+              "metric": "function_lines",
+              "actual": 69.0,
+              "limit": 60.0
+            }
+          ]
+        },
+        {
+          "name": "budget_exhaustion_is_honest_unknown",
+          "kind": "Function",
+          "start_line": 379,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 2,
+            "function_lines": 12,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 3.605551275463989
+          },
+          "violations": []
+        },
+        {
+          "name": "dot_render_shapes",
+          "kind": "Function",
+          "start_line": 395,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 4,
+            "function_lines": 11,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 3.605551275463989
+          },
+          "violations": []
+        },
+        {
+          "name": "clean_doc",
+          "kind": "Function",
+          "start_line": 409,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 0,
+            "function_lines": 3,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 2.0
+          },
+          "violations": []
+        },
+        {
+          "name": "replay_valid_log_passes",
+          "kind": "Function",
+          "start_line": 414,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 1,
+            "function_lines": 16,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 2.23606797749979
+          },
+          "violations": []
+        },
+        {
+          "name": "replay_refuses_forged_completion",
+          "kind": "Function",
+          "start_line": 432,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 2,
+            "function_lines": 17,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 3.605551275463989
+          },
+          "violations": []
+        },
+        {
+          "name": "replay_det_requires_matching_exit",
+          "kind": "Function",
+          "start_line": 451,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 1,
+            "function_lines": 15,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 3.605551275463989
+          },
+          "violations": []
+        },
+        {
+          "name": "merge_glues_through_declared_ports",
+          "kind": "Function",
+          "start_line": 502,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 3,
+            "function_lines": 12,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 6.708203932499369
+          },
+          "violations": []
+        },
+        {
+          "name": "merge_refuses_undeclared_name_clash",
+          "kind": "Function",
+          "start_line": 516,
+          "metrics": {
+            "cyclomatic": 1,
+            "cognitive": 0,
+            "assertions": 1,
+            "function_lines": 21,
+            "params": 0,
+            "nesting_max": 0,
+            "abc": 7.211102550927978
+          },
+          "violations": []
+        }
+      ],
+      "mock_findings": [
+        {
+          "name": "expect_",
+          "line": 24,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 30,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 45,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 82,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 88,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 94,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 112,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 121,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 160,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 209,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 214,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 226,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 243,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 251,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 265,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 288,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 331,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 337,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 343,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 349,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 355,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 361,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 366,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 382,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 396,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 410,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 480,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 496,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 503,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 504,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 505,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 517,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 526,
+          "kind": "Usage"
+        },
+        {
+          "name": ".expect(",
+          "line": 530,
+          "kind": "Usage"
+        },
+        {
+          "name": "expect_",
+          "line": 531,
+          "kind": "Usage"
+        }
+      ]
+    }
+  ],
+  "history": {
+    "top_hotspots": [],
+    "top_patterns": [
+      {
+        "rule_key": "function_lines_max",
+        "role": "app",
+        "area": "src",
+        "count": 42,
+        "distinct_files": 6,
+        "distinct_days": 1
+      },
+      {
+        "rule_key": "cognitive_max",
+        "role": "app",
+        "area": "src",
+        "count": 24,
+        "distinct_files": 4,
+        "distinct_days": 1
+      },
+      {
+        "rule_key": "mut_ratio",
+        "role": "app",
+        "area": "src",
+        "count": 24,
+        "distinct_files": 4,
+        "distinct_days": 1
+      },
+      {
+        "rule_key": "nesting_max",
+        "role": "app",
+        "area": "src",
+        "count": 24,
+        "distinct_files": 4,
+        "distinct_days": 1
+      },
+      {
+        "rule_key": "abc_max",
+        "role": "app",
+        "area": "src",
+        "count": 24,
+        "distinct_files": 4,
+        "distinct_days": 1
+      },
+      {
+        "rule_key": "cyclomatic_max",
+        "role": "app",
+        "area": "src",
+        "count": 24,
+        "distinct_files": 4,
+        "distinct_days": 1
+      }
+    ],
+    "resolution": {
+      "fixed": 0,
+      "still_open": 43,
+      "new": 0,
+      "rate": 0.0
+    }
+  }
+}

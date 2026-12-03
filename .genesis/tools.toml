@@ -5,12 +5,12 @@ description = "Workflow manager for AI-assisted development"
 type = "directory"
 path = ".wai"
 
-[tools.specodelic]
-description = "Specodelic spec format linter + pipeline (spk)"
+[tools.pretender]
+description = "Multi-language structural code-quality checks"
 
-[tools.specodelic.detector]
+[tools.pretender.detector]
 type = "file"
-path = "AGENTS.md"
+path = "pretender.toml"
 
 [tools.espectacular]
 description = "Spec-test correspondence enforcer"
@@ -18,3 +18,10 @@ description = "Spec-test correspondence enforcer"
 [tools.espectacular.detector]
 type = "directory"
 path = ".espectacular"
+
+[tools.specodelic]
+description = "Specodelic spec format linter + pipeline (spk)"
+
+[tools.specodelic.detector]
+type = "file"
+path = "AGENTS.md"
