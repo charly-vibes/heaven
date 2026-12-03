@@ -21,6 +21,87 @@ fn roles_compatible(a: &str, b: &str) -> bool {
     )
 }
 
+/// Place ports at the seam are compatible when both declare ports with
+/// compatible roles and no conflicting capacities.
+fn ports_compatible(pa: &PortDecl, pb: &PortDecl) -> bool {
+    roles_compatible(&pa.role, &pb.role)
+        && (pa.capacity.is_none() || pb.capacity.is_none() || pa.capacity == pb.capacity)
+}
+
+fn place_conflicts(a: &NetDoc, b: &NetDoc) -> Vec<Finding> {
+    a.place
+        .iter()
+        .filter_map(|(name, pa)| {
+            let pb = b.place.get(name)?;
+            // Only two declared, compatible ports fuse; any other shared
+            // place name is a conflict.
+            let compatible = match (pa.port.as_ref(), pb.port.as_ref()) {
+                (Some(pa), Some(pb)) => ports_compatible(pa, pb),
+                _ => false,
+            };
+            (!compatible).then_some(Finding {
+                kind: FindingKind::MergeConflict,
+                label: Label::Proved,
+                witness: format!(
+                    "place `{name}` appears in both documents without compatible declared ports"
+                ),
+            })
+        })
+        .collect()
+}
+
+fn transition_conflicts(a: &NetDoc, b: &NetDoc) -> Vec<Finding> {
+    a.transition
+        .keys()
+        .filter(|name| b.transition.contains_key(*name))
+        .map(|name| Finding {
+            kind: FindingKind::MergeConflict,
+            label: Label::Proved,
+            witness: format!("transition `{name}` declared in both documents"),
+        })
+        .collect()
+}
+
+/// Fused port place: keep a's declaration (capacity may come from b).
+fn merge_places(
+    a: &BTreeMap<String, crate::model::Place>,
+    b: &BTreeMap<String, crate::model::Place>,
+) -> BTreeMap<String, crate::model::Place> {
+    a.iter()
+        .chain(b)
+        .map(|(name, p)| {
+            let p = match a.get(name) {
+                // Fused: a's declaration, capacity filled from b when absent.
+                Some(pa) => crate::model::Place {
+                    capacity: pa.capacity.or(p.capacity),
+                    ..pa.clone()
+                },
+                None => p.clone(),
+            };
+            (name.clone(), p)
+        })
+        .collect()
+}
+
+/// Union of two maps; on key clash, b's value wins.
+fn merge_maps<K: Ord + Clone, V: Clone>(a: &BTreeMap<K, V>, b: &BTreeMap<K, V>) -> BTreeMap<K, V> {
+    a.iter()
+        .chain(b)
+        .map(|(k, v)| (k.clone(), v.clone()))
+        .collect()
+}
+
+/// a's terminals, then b's not already present (order-preserving union).
+fn merge_terminals(a: &[String], b: &[String]) -> Vec<String> {
+    let mut terminal = a.to_vec();
+    for t in b {
+        if !terminal.contains(t) {
+            terminal.push(t.clone());
+        }
+    }
+    terminal
+}
+
 /// Glue two net documents along shared declared ports.
 pub fn merge(a: &NetDoc, b: &NetDoc) -> Result<NetDoc, Vec<Finding>> {
     let conflicts = [place_conflicts(a, b), transition_conflicts(a, b)].concat();
@@ -28,73 +109,17 @@ pub fn merge(a: &NetDoc, b: &NetDoc) -> Result<NetDoc, Vec<Finding>> {
         return Err(conflicts);
     }
 
-    for (name, pa) in &a.place {
-        if let Some(pb) = b.place.get(name) {
-            let compatible = match (&pa.port, &pb.port) {
-                (Some(pa), Some(pb)) => {
-                    roles_compatible(&pa.role, &pb.role)
-                        && (pa.capacity.is_none()
-                            || pb.capacity.is_none()
-                            || pa.capacity == pb.capacity)
-                }
-                _ => false,
-            };
-            if !compatible {
-                conflicts.push(Finding {
-                    kind: FindingKind::MergeConflict,
-                    label: Label::Proved,
-                    witness: format!(
-                        "place `{name}` appears in both documents without compatible declared ports"
-                    ),
-                });
-            }
-        }
-    }
-    for name in a.transition.keys() {
-        if b.transition.contains_key(name) {
-            conflicts.push(Finding {
-                kind: FindingKind::MergeConflict,
-                label: Label::Proved,
-                witness: format!("transition `{name}` declared in both documents"),
-            });
-        }
-    }
-    if !conflicts.is_empty() {
-        return Err(conflicts);
-    }
-
-    let mut place = a.place.clone();
-    for (name, p) in b.place.clone() {
-        // Fused port place: keep a's declaration (capacity may come from b).
-        if let Some(pa) = place.get_mut(&name) {
-            if pa.capacity.is_none() {
-                pa.capacity = p.capacity;
-            }
-        } else {
-            place.insert(name, p);
-        }
-    }
-    let mut transition = a.transition.clone();
-    transition.extend(b.transition.clone());
-    let mut port: BTreeMap<String, PortDecl> = a.port.clone();
-    port.extend(b.port.clone());
-
-    let mut terminal = a.net.terminal.clone();
-    for t in b.net.terminal.clone() {
-        if !terminal.contains(&t) {
-            terminal.push(t);
-        }
-    }
-    let mut initial = a.net.initial.clone();
-    initial.extend(b.net.initial.clone());
-
+    let net = crate::model::NetMeta {
+        name: format!("{}+{}", a.net.name, b.net.name),
+        version: a.net.version.clone(),
+        terminal: merge_terminals(&a.net.terminal, &b.net.terminal),
+        initial: merge_maps(&a.net.initial, &b.net.initial),
+    };
+    let place = merge_places(&a.place, &b.place);
+    let transition = merge_maps(&a.transition, &b.transition);
+    let port = merge_maps(&a.port, &b.port);
     Ok(NetDoc {
-        net: crate::model::NetMeta {
-            name: format!("{}+{}", a.net.name, b.net.name),
-            version: a.net.version.clone(),
-            terminal,
-            initial,
-        },
+        net,
         place,
         transition,
         port,

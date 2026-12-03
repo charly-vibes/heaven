@@ -12,11 +12,14 @@ use heaven::skill::{Anchor, PlaceRow, ResourceRow, SkillDoc, SkillError, Transit
 
 /// The complete reference skill document (see `complete_skill.md`).
 pub fn complete_skill() -> String {
-    include_str!("../fixtures/skills/inline/complete_skill.md").to_string()
+    let doc = include_str!("../fixtures/skills/inline/complete_skill.md").to_string();
+    assert!(!doc.is_empty(), "complete_skill fixture is present");
+    doc
 }
 
 /// Parses a fixture skill document, panicking with `what` on failure.
 pub fn parses(text: &str, what: &str) -> SkillDoc {
+    assert!(!what.is_empty(), "failure label required");
     match SkillDoc::parse(text) {
         Ok(doc) => doc,
         Err(e) => panic!("{what}: {e}"),

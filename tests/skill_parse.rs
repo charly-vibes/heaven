@@ -57,6 +57,8 @@ fn missing_frontmatter_field_is_shape_not_usage() {
     assert_eq!(err.rule(), Some("frontmatter_valid"));
     assert_eq!(err.exit_code(), 4);
     assert!(mentions(&err.to_string(), &["`version`"]));
+    assert!(err.to_string().contains("missing frontmatter field"));
+    assert_eq!(err.exit_code(), 4);
 }
 
 #[test]

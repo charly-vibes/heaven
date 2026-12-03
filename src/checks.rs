@@ -75,16 +75,74 @@ pub fn violated_gates(
     t: &Transition,
     priors: &BTreeSet<String>,
 ) -> Vec<(String, String)> {
-    let mut violated = Vec::new();
-    for p in &t.to {
-        if let Some(place) = doc.place.get(p)
-            && let Some(gate) = &place.gate
-            && !priors.contains(&gate.requires_prior)
-        {
-            violated.push((p.clone(), gate.requires_prior.clone()));
-        }
-    }
-    violated
+    t.to.iter()
+        .filter_map(|p| {
+            doc.place
+                .get(p)
+                .and_then(|place| place.gate.as_ref())
+                .filter(|gate| !priors.contains(&gate.requires_prior))
+                .map(|gate| (p.clone(), gate.requires_prior.clone()))
+        })
+        .collect()
+}
+
+/// Dangling arcs: transitions referencing unknown places.
+fn dangling_arcs(doc: &NetDoc) -> Vec<Finding> {
+    doc.transition
+        .iter()
+        .flat_map(|(tname, t)| {
+            t.from
+                .iter()
+                .chain(t.to.iter())
+                .filter(|p| !doc.place.contains_key(*p))
+                .map(move |p| Finding {
+                    kind: FindingKind::DanglingArc,
+                    label: Label::Proved,
+                    witness: format!("transition `{tname}` references unknown place `{p}`"),
+                })
+        })
+        .collect()
+}
+
+/// Dangling gate priors and terminal declarations.
+fn dangling_declarations(doc: &NetDoc) -> Vec<Finding> {
+    gate_priors(doc)
+        .into_iter()
+        .chain(terminal_decls(doc))
+        .collect()
+}
+
+fn gate_priors(doc: &NetDoc) -> Vec<Finding> {
+    doc.place
+        .iter()
+        .filter_map(|(pname, place)| {
+            place
+                .gate
+                .as_ref()
+                .filter(|gate| !doc.place.contains_key(&gate.requires_prior))
+                .map(|gate| Finding {
+                    kind: FindingKind::DanglingArc,
+                    label: Label::Proved,
+                    witness: format!(
+                        "place `{pname}` gate references unknown prior place `{}`",
+                        gate.requires_prior
+                    ),
+                })
+        })
+        .collect()
+}
+
+fn terminal_decls(doc: &NetDoc) -> Vec<Finding> {
+    doc.net
+        .terminal
+        .iter()
+        .filter(|t| !doc.place.contains_key(*t))
+        .map(|t| Finding {
+            kind: FindingKind::DanglingArc,
+            label: Label::Proved,
+            witness: format!("[net] terminal references unknown place `{t}`"),
+        })
+        .collect()
 }
 
 /// Token provenance: only `det` transitions may mint evidence.
@@ -112,62 +170,10 @@ fn forged_evidence(doc: &NetDoc) -> Vec<Finding> {
 /// Well-formedness + provenance checks (dangling arcs, forged evidence).
 /// Gate violations and deadlocks are path properties — see `reach::explore`.
 pub fn static_checks(doc: &crate::model::NetDoc) -> Vec<Finding> {
-    use crate::model::Kind;
-
-    let mut findings = Vec::new();
-
-    // Dangling arcs: transitions referencing unknown places.
-    for (tname, t) in &doc.transition {
-        for p in t.from.iter().chain(t.to.iter()) {
-            if !doc.place.contains_key(p) {
-                findings.push(Finding {
-                    kind: FindingKind::DanglingArc,
-                    label: Label::Proved,
-                    witness: format!("transition `{tname}` references unknown place `{p}`"),
-                });
-            }
-        }
-    }
-    // Dangling gate priors and terminal declarations.
-    for (pname, place) in &doc.place {
-        if let Some(gate) = &place.gate
-            && !doc.place.contains_key(&gate.requires_prior)
-        {
-            findings.push(Finding {
-                kind: FindingKind::DanglingArc,
-                label: Label::Proved,
-                witness: format!(
-                    "place `{pname}` gate references unknown prior place `{}`",
-                    gate.requires_prior
-                ),
-            });
-        }
-    }
-    for t in &doc.net.terminal {
-        if !doc.place.contains_key(t) {
-            findings.push(Finding {
-                kind: FindingKind::DanglingArc,
-                label: Label::Proved,
-                witness: format!("[net] terminal references unknown place `{t}`"),
-            });
-        }
-    }
-
-    // Token provenance: only `det` transitions may mint evidence.
-    for (tname, t) in &doc.transition {
-        for p in &t.to {
-            if doc.place.get(p).is_some_and(|pl| pl.evidence) && t.kind != Kind::Det {
-                findings.push(Finding {
-                    kind: FindingKind::ForgedEvidence,
-                    label: Label::Proved,
-                    witness: format!(
-                        "transition `{tname}` ({}) produces into evidence place `{p}`; only det transitions may mint evidence",
-                        t.kind.kind_text()
-                    ),
-                });
-            }
-        }
-    }
-
-    findings
+    [
+        dangling_arcs(doc),
+        dangling_declarations(doc),
+        forged_evidence(doc),
+    ]
+    .concat()
 }

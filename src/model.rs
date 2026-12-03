@@ -123,6 +123,53 @@ pub struct PortDecl {
     pub capacity: Option<usize>,
 }
 
+fn parse_err(msg: String) -> crate::HeavenError {
+    crate::HeavenError::Parse(msg)
+}
+
+/// Kind-specific requirements: `det` requires `expect_exit`; `sem` requires
+/// non-empty `judges`; `prob` requires `p` in [0, 1].
+fn validate_kind(name: &str, t: &Transition) -> Result<(), crate::HeavenError> {
+    match t.kind {
+        Kind::Det if t.expect_exit.is_none() => Err(parse_err(format!(
+            "transition `{name}`: kind \"det\" requires expect_exit"
+        ))),
+        Kind::Sem if t.judges.is_empty() => Err(parse_err(format!(
+            "transition `{name}`: kind \"sem\" requires non-empty judges"
+        ))),
+        Kind::Prob => validate_prob(name, t.p),
+        _ => Ok(()),
+    }
+}
+
+fn validate_prob(name: &str, p: Option<f64>) -> Result<(), crate::HeavenError> {
+    match p {
+        None => Err(parse_err(format!(
+            "transition `{name}`: kind \"prob\" requires p"
+        ))),
+        Some(p) if !(0.0..=1.0).contains(&p) => Err(parse_err(format!(
+            "transition `{name}`: prob p must be within [0, 1], got {p}"
+        ))),
+        Some(_) => Ok(()),
+    }
+}
+
+/// `outcome`, when present, must be `"unknown"`.
+fn validate_outcome(name: &str, t: &Transition) -> Result<(), crate::HeavenError> {
+    if t.outcome.as_deref().is_some_and(|o| o != "unknown") {
+        return Err(parse_err(format!(
+            "transition `{name}`: outcome must be \"unknown\", got \"{}\"",
+            t.outcome.as_deref().unwrap_or_default()
+        )));
+    }
+    Ok(())
+}
+
+fn validate_transition(name: &str, t: &Transition) -> Result<(), crate::HeavenError> {
+    validate_kind(name, t)?;
+    validate_outcome(name, t)
+}
+
 impl NetDoc {
     /// Parse a net document from TOML text, validating kind invariants:
     /// `det` requires `expect_exit`; `sem` requires non-empty `judges`;

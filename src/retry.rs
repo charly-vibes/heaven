@@ -92,6 +92,38 @@ struct TarjanState<'a> {
     sccs: Vec<Vec<&'a str>>,
 }
 
+impl<'a> TarjanState<'a> {
+    /// Assign `v` the next discovery index and push it onto the stack.
+    fn visit(&mut self, v: &'a str) {
+        self.index.insert(v, self.next);
+        self.low.insert(v, self.next);
+        self.next += 1;
+        self.stack.push(v);
+        self.on_stack.insert(v);
+    }
+
+    /// Fold a candidate bound into `v`'s low link, keeping the minimum.
+    fn min_low(&mut self, v: &'a str, candidate: usize) {
+        if candidate < self.low[v] {
+            self.low.insert(v, candidate);
+        }
+    }
+
+    /// Pop the stack up to and including root `v` into a new component.
+    fn emit_component(&mut self, v: &'a str) {
+        let root_at = self
+            .stack
+            .iter()
+            .position(|w| *w == v)
+            .expect("root on stack");
+        let component: Vec<&'a str> = self.stack.drain(root_at..).rev().collect();
+        for w in &component {
+            self.on_stack.remove(w);
+        }
+        self.sccs.push(component);
+    }
+}
+
 /// Tarjan's strongconnect for one root. Recursion depth is bounded by the
 /// transition count — skill nets are tiny, so the simple form wins.
 fn strongconnect<'a>(
@@ -111,6 +143,81 @@ fn strongconnect<'a>(
     if st.low[v] == st.index[v] {
         st.emit_component(v);
     }
+}
+
+/// A drain place: declared, and no transition produces into it — tokens only
+/// leave. The retry-budget idiom ("spent budget leaves the net").
+fn is_drain(doc: &NetDoc, place: &str) -> bool {
+    doc.place.contains_key(place)
+        && !doc
+            .transition
+            .values()
+            .any(|t| t.to.iter().any(|q| q.as_str() == place))
+}
+
+/// True when the SCC contains a re-consumption cycle: a single-transition
+/// SCC loops only via a self-edge, a larger SCC is strongly connected and so
+/// always contains a cycle.
+fn is_cyclic(scc: &[&str], succ: &BTreeMap<&str, Vec<Edge>>) -> bool {
+    scc.len() > 1
+        || succ
+            .get(scc[0])
+            .is_some_and(|edges| edges.iter().any(|&(from, _, to)| from == to))
+}
+
+/// Loop places: declared places produced by one member and consumed by
+/// another member of the same SCC — the re-consumable places.
+fn loop_places<'a>(doc: &'a NetDoc, scc: &[&'a str]) -> BTreeSet<&'a str> {
+    scc.iter()
+        .flat_map(|t| doc.transition[*t].to.iter())
+        .filter(|p| doc.place.contains_key(p.as_str()))
+        .filter(|&p| {
+            scc.iter()
+                .any(|u| doc.transition[*u].from.iter().any(|q| q == p))
+        })
+        .map(|p| p.as_str())
+        .collect()
+}
+
+/// Explicit loop control: a declared `capacity` on a loop place, or a wired
+/// retry budget — a loop transition consumes a drain place. A drain no loop
+/// transition consumes is decoration, not control: the ceiling remains the
+/// only bound.
+fn is_controlled(doc: &NetDoc, scc: &[&str], places: &BTreeSet<&str>) -> bool {
+    places.iter().any(|p| doc.place[*p].capacity.is_some())
+        || scc
+            .iter()
+            .any(|t| doc.transition[*t].from.iter().any(|p| is_drain(doc, p)))
+}
+
+/// Witness finding for one uncontrolled loop: the first cycle found by DFS
+/// from the smallest-named member over sorted edges, rendered as a chain.
+fn loop_finding<'a>(scc: &[&'a str], succ: &BTreeMap<&'a str, Vec<Edge<'a>>>) -> Option<Finding> {
+    let members: BTreeSet<&str> = scc.iter().copied().collect();
+    let start = *members.iter().next().expect("non-empty SCC");
+    let cycle = find_cycle(start, &members, succ)?;
+    Some(Finding {
+        kind: FindingKind::UnreachableTerminal,
+        label: Label::Hypothesis,
+        witness: format!(
+            "retry loop `{}` has no declared capacity or drain place; \
+             the implicit token ceiling is its only loop control",
+            cycle_names(&cycle).join(" -> ")
+        ),
+    })
+}
+
+/// Interleave transition and place names into the witness chain
+/// `t1 -> p -> t2 -> ... -> t1`, closing back at the start.
+fn cycle_names<'a>(cycle: &[Edge<'a>]) -> Vec<&'a str> {
+    cycle
+        .iter()
+        .enumerate()
+        .flat_map(|(i, &(from, place, to))| {
+            let closing = (i + 1 == cycle.len()).then_some(to);
+            [Some(from), Some(place), closing].into_iter().flatten()
+        })
+        .collect()
 }
 
 /// First cycle within `members` that starts and ends at `start`, found by DFS

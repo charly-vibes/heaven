@@ -3,6 +3,8 @@
 use serde::Deserialize;
 
 use super::Frontmatter;
+use super::ears::{EARS_SHAPES, ears_matches};
+use super::error::{SkillError, shape};
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]

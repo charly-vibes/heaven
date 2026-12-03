@@ -46,6 +46,8 @@ fn places(out: &mut String, doc: &NetDoc) {
     }
 }
 
+/// All `<transition>` elements in map order with their toolspecific payload.
+fn transitions(out: &mut String, doc: &NetDoc) {
     for (name, t) in &doc.transition {
         let _ = writeln!(out, r#"    <transition id="{}">"#, escape(name));
         let _ = writeln!(out, "      <name><text>{}</text></name>", escape(name));

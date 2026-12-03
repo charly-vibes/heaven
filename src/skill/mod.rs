@@ -22,8 +22,10 @@ mod error;
 mod front;
 mod parse;
 mod rows;
+mod table;
 
 pub use ears::ears_matches;
+pub use error::SkillError;
 
 /// YAML frontmatter. `kind` is always `skill`; `statement` matches exactly
 /// one of the five EARS patterns (D10).

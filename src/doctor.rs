@@ -60,8 +60,8 @@ fn export_row_count(text: &str) -> Result<usize, Vec<LintResult>> {
             _ => {
                 return Err(vec![LintResult::new(
                     format!(
-                        ".beads/issues.jsonl has {} rows but bd list reports {}",
-                        export_rows, bd_rows
+                        ".beads/issues.jsonl line {} is not a JSON object with an id",
+                        i + 1
                     ),
                     Severity::Error,
                 )]);
@@ -77,6 +77,18 @@ fn bd_mismatch_finding(export_rows: usize) -> Option<LintResult> {
     if !output.status.success() {
         return None;
     }
+    let list: serde_json::Value = serde_json::from_slice(&output.stdout).ok()?;
+    let bd_rows = list.as_array().map_or(0, |a| a.len());
+    if bd_rows == export_rows {
+        return None;
+    }
+    Some(LintResult::new(
+        format!(
+            ".beads/issues.jsonl has {} rows but bd list reports {}",
+            export_rows, bd_rows
+        ),
+        Severity::Warning,
+    ))
 }
 
 // ── espectacular config ───────────────────────────────────────────────
@@ -232,6 +244,19 @@ fn manifest_row_findings(row: &toml::Value, index: usize, repo_root: &Path) -> V
             ));
         }
     }
+    if let Some(path) = row.get("path").and_then(|p| p.as_str())
+        && !repo_root.join(path).exists()
+    {
+        findings.push(LintResult::new(
+            format!(
+                "manifest row {} references missing fixture: {}",
+                index + 1,
+                path
+            ),
+            Severity::Error,
+        ));
+    }
+    findings
 }
 
 // ── registration ──────────────────────────────────────────────────────

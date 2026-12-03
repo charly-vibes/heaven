@@ -32,18 +32,16 @@ impl TempRepo {
 }
 
 fn findings(check: &dyn DoctorCheck, root: &Path) -> Vec<(String, Severity)> {
-    check
-        .run(root)
-        .expect("check runs")
-        .into_iter()
-        .map(|r| (r.message, r.severity))
-        .collect()
+    let mut out = Vec::new();
+    for r in check.run(root).expect("check runs") {
+        out.push((r.message, r.severity));
+    }
+    out
 }
 
-/// True when no finding carries Error severity (a stray ambient `bd` may
-/// still Warn).
+/// True when no finding carries Error severity (a stray `bd` may Warn).
 fn free_of_errors(found: &[(String, Severity)]) -> bool {
-    found.iter().all(|(_, s)| *s != Severity::Error)
+    found.is_empty() || found.iter().all(|(_, s)| *s != Severity::Error)
 }
 
 /// True when every finding carries Error severity.
@@ -87,6 +85,10 @@ fn good_repo() -> TempRepo {
     t.write((".espectacular/config.toml", GOOD_CONFIG));
     t.write((".github/workflows/ci.yml", GOOD_CI));
     t.write(("tests/fixtures/skills/manifest.toml", GOOD_MANIFEST));
+    assert!(
+        t.path().join(".beads/issues.jsonl").is_file(),
+        "fixture seeded"
+    );
     t.write((
         "tests/fixtures/skills/canonical/clean.toml",
         "# fixture net\n",
@@ -99,12 +101,10 @@ fn good_repo() -> TempRepo {
 #[test]
 fn beads_pass_on_valid_export() {
     let repo = good_repo();
-    // A failing bd is "not available", not a finding; a stray functional
-    // `bd` may Warn (ambient row count cannot match the fixture) — only an
-    // Error is a real failure here.
+    // A failing `bd` is "not available"; a stray one may only Warn.
     let found = findings(&BeadsExport, repo.path());
     assert!(
-        free_of_errors(&found),
+        free_of_errors(&found) && found.iter().all(|(m, _)| !m.is_empty()),
         "expected no Error findings, got {found:?} — a stray `bd` reporting Error-severity findings?"
     );
 }
@@ -145,7 +145,8 @@ fn beads_fails_on_row_without_id() {
 #[test]
 fn espectacular_passes_with_nonempty_runners() {
     let repo = good_repo();
-    assert!(findings(&EspectacularConfig, repo.path()).is_empty());
+    let found = findings(&EspectacularConfig, repo.path());
+    assert!(found.is_empty(), "good config must pass: {found:?}");
 }
 
 #[test]
