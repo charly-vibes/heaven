@@ -1,0 +1,9 @@
+id = "unasserted-evidence-place-is-a-finding"
+description = "unasserted-evidence-place-is-a-finding: lint_unasserted_evidence_fires — exit 4; coverage names the unasserted evidence place"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_unasserted_evidence_fires", timeout_seconds = 60 }]

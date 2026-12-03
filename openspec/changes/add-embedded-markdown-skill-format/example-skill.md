@@ -31,7 +31,7 @@ itself.
 | ID           | Token type        | Initial | Evidence | Description                          |
 |--------------|-------------------|--------:|----------|--------------------------------------|
 | implemented  | change-set        | 1       | no       | Work implemented, unverified         |
-| tests-green  | verification-evidence | 0   | **yes**  | Executable run passed                |
+| tests-green  | verification-evidence | 0   | yes      | Executable run passed                |
 | self-claim   | claim             | 0       | no       | Completion claimed                   |
 | verified     | verified-change   | 0       | no       | Judge-vouched completion             |
 

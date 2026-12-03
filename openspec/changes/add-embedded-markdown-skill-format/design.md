@@ -41,7 +41,10 @@ same expressiveness for the v1 kernel semantics.
 ### D3 — Stable IDs are the join; `[[refs]]` are typed
 
 Anchors like `### [STEP-002] Run preflight` and row IDs `REQ-001` share
-one namespace; unique across the file (specodelic `unique_id`). Reference
+one namespace; unique across the file (specodelic `unique_id`). Ports
+rows are the exception — a port names the place it attaches to (kernel
+port-on-place, `Place.port`), so a Ports row's ID equals a Places row ID
+by design; `unique_id` scopes accordingly. Reference
 columns carry `[[ID]]` sets; dangling = finding (specodelic `total_refs`).
 Cross-file links deferred: skills are single files in every directory
 sampled (skills.sh, HumanLayer, antithesishq).
@@ -59,8 +62,9 @@ Requirements of kind `epistemic`/`reporting` are traceable (Implements
 citations) but declared non-mechanical — the conversation: "I would not
 make every requirement executable. Some are semantic or human-judged. They
 should still be expressible, traceable, and explicitly marked as not
-mechanically enforceable." Coverage requires an Implements citation or an
-explicit non-mechanical marking; silent absence is a finding.
+mechanically enforceable." Coverage requires an Implements citation or a
+non-mechanical kind (`epistemic`/`reporting`); silent absence is a
+finding.
 
 ### D6 — One execution path per command
 
@@ -138,13 +142,14 @@ adoption also pre-pays v0.2 `extract` (WHEN/WHILE/IF/WHERE as anchors).
 
 ### D11 — One fixture, three projections
 
-Correspondence law across `spec.md` scenarios (17, espectacular-bound),
-`layer.md` properties (~16, spk-bound), and cargo tests (17 flags):
-cargo tests are the executable truth; each layer stays total *within*
-itself (`ah check --run-tests`; `spk lint`), cross-layer 1:1 is
-explicitly not required (`rule-set` and `prose-is-never-inspected` are
-property-less; `duplicate_id_fires` is contract-less; coverage
-obligations bundle). The `rule-set` contract is the registry of truth
+Correspondence law across `spec.md` scenarios (26, espectacular-bound —
+every scenario carries a declared contract), `layer.md` properties (15,
+spk-bound), and cargo tests (26 flags): cargo tests are the executable
+truth; each layer stays total *within* itself (`ah check --run-tests`;
+`spk lint`), cross-layer 1:1 is explicitly not required (`rule-set` and
+`prose-is-never-inspected` are property-less; coverage obligations
+bundle three layer constraints into one rule and one finding source).
+The `rule-set` contract is the registry of truth
 for the rule inventory; when this prose disagrees with it, the prose is
 amended in the same commit. Drift alarm = the existing gate stack; no
 new correspondence linter at v1.

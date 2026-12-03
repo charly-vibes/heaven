@@ -1,0 +1,9 @@
+id = "a-port-row-names-its-place"
+description = "a-port-row-names-its-place: compile_port_row_names_place — port attaches to its named place; merge glues through it as hand-written TOML does"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "compile_port_row_names_place", timeout_seconds = 60 }]

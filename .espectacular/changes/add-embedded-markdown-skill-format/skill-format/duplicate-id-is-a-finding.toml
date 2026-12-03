@@ -1,0 +1,9 @@
+id = "duplicate-id-is-a-finding"
+description = "duplicate-id-is-a-finding: lint_duplicate_id_fires — exit 4; unique_id names the duplicated ID"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_duplicate_id_fires", timeout_seconds = 60 }]

@@ -1,0 +1,9 @@
+id = "silent-requirement-is-a-finding"
+description = "silent-requirement-is-a-finding: lint_silent_requirement_fires — exit 4; coverage names the uncited mechanical requirement (epistemic/reporting exempt by kind)"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_silent_requirement_fires", timeout_seconds = 60 }]

@@ -9,7 +9,14 @@ A skill SHALL be one markdown file (SKILL.md) with YAML frontmatter (`id`,
 fully embeds the process contract: prose sections with stable ID anchors
 and a fixed table set — Requirements, Places, Transitions, Ports,
 Scenarios, Resources. No separate hand-maintained contract file SHALL be
-required or produced.
+required or produced. The five EARS patterns are adopted verbatim from
+specodelic (Revision 23), shape-only — word choice inside slots is never
+judged: Ubiquitous `THE <system> SHALL <response>`; Event-Driven `WHEN
+<trigger> THE <system> SHALL <response>`; State-Driven `WHILE <state> THE
+<system> SHALL <response>`; Unwanted-Behavior `IF <condition> THEN THE
+<system> SHALL <response>` (also `WHEN <trigger> THEN … SHALL`);
+Optional-Feature `WHERE <feature> IS INCLUDED THE <system> SHALL
+<response>`.
 
 #### Scenario: A complete skill parses from one file
 
@@ -32,7 +39,8 @@ cells hold comma-separated place IDs; Guard holds prose or `[[REQ-id]]`
 citations; Step cites the prose anchor teaching the step; Implements
 cites the Requirements the transition enforces. Conditional cells are
 required by Kind and em-dash elsewhere: Expect exit on `det` rows,
-Judges on `sem` rows, `p` on `prob` rows.
+Judges on `sem` rows, `p` on `prob` rows. Column order within a table
+is not normative — column membership is.
 
 #### Scenario: Multi-input synchronization needs no arcs table
 
@@ -48,13 +56,20 @@ Judges on `sem` rows, `p` on `prob` rows.
 
 ### Requirement: Every table's schema is fixed
 
-The Places table SHALL carry columns ID, Token type, Initial, Evidence,
-and Description; Ports: ID, Role, Capacity, Description; Scenarios: ID,
+The Requirements table SHALL carry columns ID, Requirement, and Kind —
+the Requirement cell is free prose (must/shall modality, no EARS); the
+Places table SHALL carry columns ID, Token type, Initial, Evidence, and
+Description; Ports: ID, Role, Capacity, Description; Scenarios: ID,
 Given, When, Then, But, and Verifies; Resources: ID, Role, Reference,
-and Description. A known table with an unknown column is a format
-error, never a warning. The fixed table set is always present —
-header-only tables are valid where the machine is unused — never
-omitted.
+and Description. Cell values are typed per column, mirroring the
+kernel: Initial and Capacity are non-negative integers, Expect exit is
+an integer, `p` is a decimal in [0, 1], Evidence is `yes` or `no` —
+closed, undecorated; the em-dash `—` is the null marker in every
+optional cell of every table. A known table with an unknown column is a
+format error, never a warning. A section whose heading is outside the
+fixed set is ignored entirely — forward-compatible with future table
+types. The fixed table set is always present — header-only tables are
+valid where the machine is unused — never omitted.
 
 #### Scenario: Unknown column in a known table is a format error
 
@@ -70,11 +85,20 @@ omitted.
 - **THEN** lint and compile succeed — table presence is mandatory, rows
   are not
 
+#### Scenario: Unknown table section is ignored
+
+- **WHEN** a SKILL.md carries a section whose heading is not one of the
+  fixed table names
+- **THEN** parsing, lint, and compile succeed with the section ignored —
+  forward compatibility never escalates to an error
+
 ### Requirement: Vocabularies are closed sets
 
 Kind and role columns SHALL be closed: transition Kind ∈ {det, prob,
 sem}; Requirement kind ∈ {safety, consistency, reporting, epistemic,
-evidence, failure-handling}; Port role ∈ {in, out, io}; Resource role ∈
+evidence, failure-handling} — `epistemic` and `reporting` are the
+non-mechanical kinds, exempt from Implements/Guard tracing (see
+coverage); Port role ∈ {in, out, io}; Resource role ∈
 {source, script, test, reference, config}. Unknown kinds and unknown
 columns in known tables are format errors, never warnings.
 
@@ -95,7 +119,10 @@ columns in known tables are format errors, never warnings.
 
 Row IDs and prose anchors (`**[REQ-001]**`, `### [STEP-002] Run preflight`,
 `<a id="report-template"></a>`) SHALL be unique across the file, and every
-`[[...]]` reference SHALL resolve to a declared row or anchor. A Guard or
+`[[...]]` reference SHALL resolve to a declared row or anchor. Ports rows
+are the one exception: a port attaches to a place, so a Ports row's ID
+SHALL equal a declared Places row ID — it names its place rather than
+entering a second namespace. A Guard or
 Step pointing at an undeclared ID is a referential-integrity finding,
 never silently kept. A Resource Reference cell of the form `#anchor`
 SHALL resolve to a declared anchor; dangling `#anchor` references are
@@ -114,25 +141,42 @@ SHALL resolve to a declared anchor; dangling `#anchor` references are
 - **THEN** lint reports a `step_anchors` finding — the net may not enforce
   a step the prose never teaches
 
+#### Scenario: Duplicate ID is a finding
+
+- **WHEN** two rows — or a row and a prose anchor — share one ID
+- **THEN** lint reports a `unique_id` finding naming the duplicated ID
+  and exits 4
+
+#### Scenario: A port row names its place
+
+- **WHEN** a Ports row's ID equals a declared Places row ID with a role
+  from the closed set
+- **THEN** lint succeeds and compile attaches the port to that place —
+  merge glues through it exactly as hand-written TOML does
+
 ### Requirement: Format linter with kernel-discipline findings
 
-`heaven lint <SKILL.md>` SHALL run the named format rules over the
-file's structure — never inspecting rationale prose — reporting
-findings with kind, epistemic label, and witness. Exit codes: 0 clean;
-4 malformed shape; 2 usage (parse failures short-circuit before any
-rule runs; non-markdown input is refused with a hint naming `check`).
-Kernel-level findings are never lint findings — on the markdown path
-they surface through `check`, which lints first.
+`heaven lint <SKILL.md>` SHALL run exactly these format rules —
+frontmatter_valid, unique_id, total_refs, vocab, row_shape,
+step_anchors, resource_roles, coverage — over the file's structure,
+never inspecting rationale prose, reporting findings with kind,
+epistemic label, and witness. Layer constraint ids (e.g.
+`code_blocks_inventoried`) are spec-model identities joined to rules
+by the contracts, never a second rule registry. A fenced code block is
+inventoried by citing a declared Resources row ID (`[[RES-id]]`) in
+its body; a block citing none is anonymous. A Resources row need not
+map to a block — external files and anchors are inventoried by their
+Reference alone. Exit codes: 0 clean; 4 malformed shape; 2 usage (parse
+failures short-circuit before any rule runs; non-markdown input is
+refused with a hint naming `check`). Kernel-level findings are never
+lint findings — on the markdown path they surface through `check`,
+which lints first.
 
 #### Scenario: Rule set
 
 - **WHEN** lint runs on any skill file
-- **THEN** the executed rule set is exactly: frontmatter_valid,
-  unique_id, total_refs, vocab, row_shape, step_anchors, resource_roles,
-  coverage — each reported under its own rule name in the finding's
-  kind. Layer constraint ids (e.g. `code_blocks_inventoried`) are
-  spec-model identities joined to rules by the contracts, never a
-  second rule registry.
+- **THEN** the executed rule set is exactly the eight rules declared
+  above, each reported under its own rule name in the finding's kind
 
 #### Scenario: Prose is never inspected
 
@@ -145,14 +189,7 @@ they surface through `check`, which lints first.
 - **WHEN** the skill body contains a fenced code block not listed in the
   Resources table
 - **THEN** lint reports a `resource_roles` finding naming the block —
-  code is source, script, test, or reference, never anonymous
-
-#### Scenario: Semantic transition without scenario coverage
-
-- **WHEN** a `sem` transition exists and no Scenarios row's Verifies cell
-  cites a Requirement it Implements
-- **THEN** lint reports a `coverage` finding — semantic contracts need
-  behavior examples
+  code cites a declared Resource row or it is anonymous
 
 #### Scenario: Malformed input is a parse failure
 
@@ -161,20 +198,52 @@ they surface through `check`, which lints first.
 - **THEN** lint exits 2 with a parse-failure envelope naming the line —
   no rule runs on unparseable structure
 
+### Requirement: Coverage obligations bind contracts to behavior examples
+
+The `coverage` rule SHALL require, as separate findings under one rule
+name: every `sem` transition covered by ≥ 1 scenario citing a
+Requirement it Implements; every evidence place asserted by ≥ 1
+scenario Then; every Requirement cited by ≥ 1 Implements/Guard or of
+non-mechanical kind (`epistemic`, `reporting`) — traceable or
+non-mechanical by declaration, never silently absent.
+
 #### Scenario: Coverage obligations
 
 - **WHEN** lint evaluates the coverage rule
-- **THEN** it requires: every `sem` transition covered by ≥ 1 scenario
-  citing a Requirement it Implements; every evidence place asserted by ≥ 1
-  scenario Then; every Requirement cited by ≥ 1 Implements/Guard or
-  explicitly marked non-mechanical in its row
+- **THEN** it enforces the three obligations declared above — sem
+  scenario coverage, evidence assertion, requirement tracing — each as
+  its own finding under the `coverage` rule name
+
+#### Scenario: Semantic transition without scenario coverage
+
+- **WHEN** a `sem` transition exists and no Scenarios row's Verifies cell
+  cites a Requirement it Implements
+- **THEN** lint reports a `coverage` finding — semantic contracts need
+  behavior examples
+
+#### Scenario: Unasserted evidence place is a finding
+
+- **WHEN** a place declares Evidence `yes` and no scenario Then asserts
+  it
+- **THEN** lint reports a `coverage` finding naming the place
+
+#### Scenario: Silent requirement is a finding
+
+- **WHEN** a mechanical Requirement (safety, consistency, evidence,
+  failure-handling) is cited by no Implements or Guard cell
+- **THEN** lint reports a `coverage` finding naming the requirement —
+  non-mechanical kinds (`epistemic`, `reporting`) are exempt by kind
 
 ### Requirement: Compilation to the kernel net is deterministic and digest-stamped
 
 `heaven compile <SKILL.md>` SHALL produce the kernel NetDoc TOML,
 byte-identical across runs of the same input, with a header comment
-recording the source SHA-256 and format version. The compiled artifact is
-derived state — never a hand-maintained source of truth.
+recording the source SHA-256 and the format version (the constant
+`heaven-skill/v1`). The default output path is the source's directory
+with a `.compiled.toml` suffix unless `--out` names another. Ports rows
+compile to the inline `port` declaration on their named place. The
+compiled artifact is derived state — never a hand-maintained source of
+truth.
 
 #### Scenario: Same input compiles byte-identical
 
@@ -198,12 +267,21 @@ Exit-code and envelope contracts of v0.1 are unchanged.
 
 - **WHEN** `heaven check skill.md` and `heaven check compiled.toml` run on
   corresponding inputs
-- **THEN** both report byte-identical results — same outcome, states,
-  and findings (kind, label, witness) — because compilation preserves
-  row IDs as the net's place and transition names
+- **THEN** both report the same results — identical outcome, states,
+  and findings (kind, label, witness), compared as finding sets rather
+  than raw stdout, whose input paths differ — because compilation
+  preserves row IDs as the net's place and transition names
 
 #### Scenario: Honest UNKNOWN passes through compilation
 
 - **WHEN** a compiled-from-markdown net exceeds the exploration budget
 - **THEN** check reports `outcome: "unknown"` with exit 0 and no findings,
   exactly as the TOML path does
+
+#### Scenario: merge on markdown equals merge on its compiled TOMLs
+
+- **WHEN** `heaven merge a.md b.md` and `heaven merge a.toml b.toml` run
+  on compiled-corresponding inputs
+- **THEN** both emit byte-identical merged TOML — composition glues the
+  same port places with the same roles (markdown output remains
+  deferred per D13)

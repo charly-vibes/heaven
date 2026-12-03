@@ -8,12 +8,14 @@
 - [ ] 1.3 Table extraction for the six v1 tables; unknown section ignored,
       unknown column in known table = error
 - [ ] 1.4 Anchor extraction (`### [STEP-002] ...`, `**[REQ-001]**`,
-      `<a id="..."></a>`) and fenced-code-block inventory; Resource
-      Reference `#anchor` cells resolve against the anchor inventory
+      `<a id="..."></a>`) and fenced-code-block inventory (a block cites a
+      declared Resources row in its body); Resource Reference `#anchor`
+      cells resolve against the anchor inventory
 - [ ] 1.5 Unit fixtures: complete skill, missing frontmatter field,
       non-EARS statement, unknown column, unparseable cell in an
       invariant-bearing column (exit 4), malformed table and malformed
-      frontmatter YAML (exit 2), pipe-escaped `|` in a Judges cell
+      frontmatter YAML (exit 2), pipe-escaped `|` in a Judges cell,
+      Evidence cell outside {yes, no}
 
 ## 2. Lint rules (each: rule module + fixture + witness)
 
@@ -25,17 +27,19 @@
       resource roles) + row-shape invariants (det→expect_exit etc.) —
       rule names `vocab` and `row_shape`
 - [ ] 2.3 `step_anchors` (Step targets exist as prose anchors)
-- [ ] 2.4 `resource_roles` (every fenced block inventoried)
+- [ ] 2.4 `resource_roles` (every fenced block cites a declared Resource
+      row)
 - [ ] 2.5 `coverage` (sem scenarios, evidence assertions, requirement
-      implements-or-marked-non-mechanical)
+      implements-or-non-mechanical-kind)
 - [ ] 2.6 `heaven lint` command wiring (envelope, exit codes 0/4/2;
       parse failures and non-markdown input are usage errors, exit 2)
 
 ## 3. Compilation
 
 - [ ] 3.1 `SkillDoc → NetDoc` mapping (tables → places/transitions/ports;
-      In/Out lists; Guard `[[REQ]]` → comment on gate/expects; Scenario
-      coverage data retained for replay reporting)
+      In/Out lists; Ports row → inline `port` on its named place; Guard
+      `[[REQ]]` → comment on gate/expects; Scenario coverage data
+      retained for replay reporting)
 - [ ] 3.2 Deterministic TOML emission + SHA-256 digest + format version
       header; byte-identical rerun test; prose-only edit test
 - [ ] 3.3 `heaven compile` command (envelope, `--out`)
@@ -46,8 +50,10 @@
 
 - [ ] 4.1 Input detection (frontmatter presence) in
       `check`/`diagram`/`replay`/`merge`; compile-then-act, one path
-- [ ] 4.2 Equivalence test: `check skill.md` ≡ `check compiled.toml`
-      (byte-identical findings — compile preserves row IDs as net names)
+- [ ] 4.2 Equivalence tests: `check skill.md` ≡ `check compiled.toml`
+      (identical outcome/states/findings — compile preserves row IDs as
+      net names) and `merge a.md b.md` ≡ `merge a.toml b.toml`
+      (byte-identical merged TOML)
 - [ ] 4.3 UNKNOWN passthrough test on markdown input
 
 ## 5. Worked examples and docs
@@ -72,7 +78,7 @@
 
 ## 7. Correspondence wiring
 
-- [ ] 7.1 Implement the 20 declared contract tests (names in
+- [ ] 7.1 Implement the 26 declared contract tests (names in
       `.espectacular/changes/add-embedded-markdown-skill-format/skill-format/`);
       `ah check --changes add-embedded-markdown-skill-format --run-tests`
       must stay green from slice 2 onward — specodelic layer.md properties

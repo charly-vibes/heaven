@@ -19,7 +19,7 @@ the layer. -->
 | vocab_closed | invariant | `transition.kind ∈ {det, prob, sem} ∧ requirement.kind ∈ {safety, consistency, reporting, epistemic, evidence, failure-handling} ∧ port.role ∈ {in, out, io} ∧ resource.role ∈ {source, script, test, reference, config}` | [[skill.format.layer]] |
 | det_row_shape | invariant | `∀ t where kind==det: expect_exit declared` — kernel invariant re-surfaced at the markdown layer; likewise `sem → judges`, `prob → p ∈ [0,1]` | [[skill.format.layer]] |
 | step_anchors_resolve | invariant | `∀ t.step: the anchor exists as prose (`### [STEP-…]` or `**[REQ-…]**` form) — the net may not enforce a step the prose never teaches` | [[skill.format.layer]] |
-| code_blocks_inventoried | invariant | `∀ fenced code block ∈ body: ∃ Resources row with a declared role` — code is source, script, test, reference, or config, never anonymous | [[skill.format.layer]] |
+| code_blocks_inventoried | invariant | `∀ fenced code block ∈ body: block cites a declared Resources row in its body` — code cites its Resource row or it is anonymous | [[skill.format.layer]] |
 | sem_scenario_coverage | invariant | `∀ t where kind==sem: ∃ scenario whose Verifies cites a requirement t.implements` | [[skill.format.layer]] |
 | evidence_asserted | invariant | `∀ place where evidence==true: ∃ scenario Then asserting it` | [[skill.format.layer]] |
 | requirement_traced | invariant | `∀ r ∈ Requirements: r is cited by some Implements/Guard ∨ r.kind ∈ {epistemic, reporting} — traceable or explicitly non-mechanical, never silently absent` | [[skill.format.layer]] |
