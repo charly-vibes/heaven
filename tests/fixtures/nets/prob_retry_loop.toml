@@ -1,0 +1,27 @@
+
+[net]
+name = "retry-loop"
+version = "0.1.0"
+terminal = ["done"]
+
+[net.initial]
+fuel = 1
+
+[place.fuel]
+capacity = 1
+[place.work]
+capacity = 1
+[place.done]
+capacity = 1
+
+[transition.attempt]
+kind = "prob"
+p = 0.5
+in = ["work"]
+out = ["done"]
+
+[transition.remint]
+kind = "det"
+expect_exit = 0
+in = ["fuel"]
+out = ["fuel", "work"]

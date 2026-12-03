@@ -1,0 +1,15 @@
+
+[net]
+name = "uncertain-send"
+version = "0.1.0"
+terminal = ["done"]
+
+[place.remote]
+[place.done]
+
+[transition.send]
+kind = "det"
+expect_exit = 124
+outcome = "unknown"
+in = ["remote"]
+out = ["done"]

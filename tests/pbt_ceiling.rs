@@ -53,6 +53,7 @@ fn transition_strategy() -> impl Strategy<Value = Transition> {
         expect_exit: Some(0),
         judges: vec!["judge-a".to_string()],
         p: Some(0.5),
+        outcome: None,
         from: ins.iter().map(|n| format!("p{n}")).collect(),
         to: outs.iter().map(|n| format!("p{n}")).collect(),
     })
@@ -190,7 +191,11 @@ proptest! {
         let mut steps = 0usize;
         while let Some(marking) = frontier.pop() {
             steps += 1;
-            prop_assert!(steps <= 4096, "reference exploration exceeded its step budget");
+            // Max distinct markings = prod(cap_i + 1) <= 9^5 = 59049 for the
+            // generator (<=5 places, capacity <= 8); the guard only proves
+            // termination of the walk, the ceiling assertion itself is
+            // per-marking and unconditional.
+            prop_assert!(steps <= 65536, "reference exploration exceeded its step budget");
             if !visited.insert(marking.clone()) {
                 continue;
             }

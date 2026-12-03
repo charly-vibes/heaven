@@ -1,0 +1,24 @@
+# POSITIVE+POSITIVE: an uncontrolled retry loop alongside a genuine quiescent
+# dead end. The hypothesis (class 6) must never mask the violation (class 3):
+# combined exit stays 3 by the min-class rule.
+[net]
+name = "retry-and-deadlock"
+terminal = []
+
+[net.initial]
+job = 1
+
+[place.job]
+[place.stuck]
+
+[transition.poll]
+kind = "det"
+expect_exit = 0
+in = ["job"]
+out = ["job"]
+
+[transition.stall]
+kind = "det"
+expect_exit = 0
+in = ["job"]
+out = ["stuck"]

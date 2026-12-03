@@ -1,0 +1,96 @@
+# EDN translation (conv 6b0fa884, transcript line ~2395) — skill id
+# "humanlayer/rpi", elaborated RPI contract with plan-staleness
+# (REQ-001 safety / REQ-002 consistency / REQ-003 reporting; SCN-003
+# "Plan becomes stale"). Elaborated T2 variant of canonical humanlayer-rpi.
+# EDN -> heaven v0.1 checklist applied:
+#   :places -> [place.X]; :token :report evidence -> evidence = true
+#   :transitions consume/produce -> det in/out
+#   invariant :no-implementation-without-plan -> gate + guard-arc structure
+#   SCN-003 staleness — the contract's "vocabulary pressure" note (undeclared
+#     :plan-review-required) is resolved by declaring the staleness place
+#     explicitly: `plan_stale`. Invalidating CONSUMES `planned`, so a stale
+#     plan is structurally not implementable until `re_plan` regenerates it.
+# Guarantees (as reachability structure):
+#   REQ-001 no-implementation-without-plan: `implemented` is gated on the
+#     `planned` prior and its only producer (`implement`) consumes the guard
+#     arc from `planned`.
+#   SCN-003 plan-staleness: any `implemented` production implies `planned`
+#     was marked on the same run AFTER any invalidation that consumed it —
+#     `invalidate_plan` is the only transition that removes `planned`, and
+#     only `re_plan` restores it.
+[net]
+name = "edn-rpi-plan-staleness"
+version = "0.1.0"
+terminal = ["implemented"]
+
+[net.initial]
+task_received = 1
+iteration_budget = 1
+
+[place.task_received]
+capacity = 1
+[place.researched]
+capacity = 1
+evidence = true
+[place.planned]
+capacity = 1
+[place.plan_stale]
+capacity = 1
+[place.implemented]
+capacity = 1
+gate = { requires_prior = "planned" }
+[place.reported]
+capacity = 1
+[place.iteration_budget]
+capacity = 1
+# Drain place: spent iterations leave the net (retry-no-budget removes it).
+
+[transition.poll_request]
+kind = "det"
+expect_exit = 0
+in = ["task_received"]
+out = ["task_received"]
+
+[transition.research]
+kind = "det"
+expect_exit = 0
+in = ["task_received"]
+out = ["task_received", "researched"]
+
+[transition.plan]
+kind = "det"
+expect_exit = 0
+in = ["researched"]
+out = ["researched", "planned"]
+
+[transition.implement]
+kind = "det"
+expect_exit = 0
+in = ["planned"]
+out = ["implemented"]
+
+[transition.report]
+kind = "sem"
+judges = ["human"]
+in = ["implemented"]
+out = ["implemented", "reported"]
+
+# Event :task-requirements-changed (SCN-003): the existing plan no longer
+# matches the task; it is consumed and must be reviewed/regenerated.
+[transition.invalidate_plan]
+kind = "det"
+expect_exit = 0
+in = ["planned"]
+out = ["plan_stale"]
+
+[transition.re_plan]
+kind = "det"
+expect_exit = 0
+in = ["plan_stale"]
+out = ["planned"]
+
+[transition.exhaust_iteration]
+kind = "det"
+expect_exit = 0
+in = ["iteration_budget"]
+out = []

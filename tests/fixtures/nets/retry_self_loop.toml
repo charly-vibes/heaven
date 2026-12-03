@@ -1,0 +1,24 @@
+# POSITIVE: single-transition self-loop (`poll` re-consumes `job`) with no
+# declared capacity and no wired drain place — ceiling-only loop control.
+[net]
+name = "retry-self-loop"
+terminal = ["done"]
+
+[net.initial]
+job = 1
+
+[place.job]
+[place.done]
+evidence = true
+
+[transition.poll]
+kind = "det"
+expect_exit = 0
+in = ["job"]
+out = ["job"]
+
+[transition.finish]
+kind = "det"
+expect_exit = 0
+in = ["job"]
+out = ["done"]

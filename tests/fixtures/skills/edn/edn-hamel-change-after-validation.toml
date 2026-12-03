@@ -1,0 +1,136 @@
+# EDN translation (conv 6b0fa884, transcript line ~2742) — skill id
+# "hamel/validate-evaluator", elaborated contract with evaluator change
+# after validation (REQ-001 evidence / REQ-002 consistency / REQ-003 safety /
+# REQ-004 epistemic / REQ-005 provenance; SCN-004 "Evaluator changes after
+# validation"). Elaborated T2 variant of canonical hamel-evaluator.
+# EDN -> heaven v0.1 checklist applied:
+#   :places -> [place.X]; report tokens (:token :validation-report etc.)
+#     -> evidence = true on the observation places
+#   :read arcs -> non-consuming loop arcs (record_evaluator keeps
+#     inputs_ready; the accept guard reads produced evidence in `in`)
+#   accept guard [:all [:evidence-present ...]] -> guard arcs: `accept`
+#     consumes `error_analyzed` plus the evidence places it vouches for
+#   SCN-004 version change -> `invalidate_old_validation` consumes
+#     `accepted` and produces `stale` (stale is reachable only through
+#     accepted — validation is a claim about a particular version).
+# Guarantees (as reachability structure):
+#   REQ-001/REQ-003 / SCN-001: `accepted` is gated on the
+#     `reference_checked` prior and its only producer (`accept`) consumes
+#     guard arcs from `error_analyzed`, `reference_checked`,
+#     `evaluator_recorded`, and `compared` — accepted is unreachable without
+#     reference evidence + comparison evidence + recorded evaluator version.
+#   REQ-005 provenance: `evaluator_recorded` is an evidence place produced
+#     only by `record_evaluator`; `accept` cannot fire without it.
+#   SCN-004: `stale` is reachable only via `accepted`
+#     (`invalidate_old_validation` is its sole producer and consumes
+#     `accepted`).
+[net]
+name = "edn-hamel-change-after-validation"
+version = "0.1.0"
+terminal = ["accepted", "rejected", "insufficient", "stale"]
+
+[net.initial]
+inputs_ready = 1
+rerun_budget = 1
+
+[place.inputs_ready]
+capacity = 1
+[place.reference_checked]
+capacity = 1
+evidence = true
+[place.evaluator_recorded]
+capacity = 1
+evidence = true
+[place.evaluated]
+capacity = 1
+[place.compared]
+capacity = 1
+evidence = true
+[place.error_analyzed]
+capacity = 1
+evidence = true
+[place.accepted]
+capacity = 1
+gate = { requires_prior = "reference_checked" }
+[place.rejected]
+capacity = 1
+[place.insufficient]
+capacity = 1
+[place.stale]
+capacity = 1
+[place.rerun_budget]
+capacity = 1
+# Drain place: spent eval reruns leave the net (retry-no-budget removes it).
+
+[transition.poll_inputs]
+kind = "det"
+expect_exit = 0
+in = ["inputs_ready"]
+out = ["inputs_ready"]
+
+# STEP-001 / REQ-001: reference judgments inspected (evidence place).
+[transition.inspect_reference]
+kind = "det"
+expect_exit = 0
+in = ["inputs_ready"]
+out = ["inputs_ready", "reference_checked"]
+
+# STEP-002 / REQ-005: :read arc — inputs_ready is not consumed.
+[transition.record_evaluator]
+kind = "det"
+expect_exit = 0
+in = ["inputs_ready"]
+out = ["inputs_ready", "evaluator_recorded"]
+
+# STEP-003: run consumes inputs; reference + evaluator version are guards.
+[transition.run_eval]
+kind = "det"
+expect_exit = 0
+in = ["inputs_ready", "reference_checked", "evaluator_recorded"]
+out = ["evaluated", "reference_checked", "evaluator_recorded"]
+
+# STEP-004 / REQ-002: :read reference_checked while comparing.
+[transition.compare]
+kind = "det"
+expect_exit = 0
+in = ["evaluated", "reference_checked"]
+out = ["compared", "reference_checked"]
+
+[transition.analyze_errors]
+kind = "det"
+expect_exit = 0
+in = ["compared"]
+out = ["compared", "error_analyzed"]
+
+# STEP-006 / REQ-003 with EDN accept guard (evidence-present x3).
+[transition.accept]
+kind = "sem"
+judges = ["human"]
+in = ["error_analyzed", "reference_checked", "evaluator_recorded", "compared"]
+out = ["accepted"]
+
+[transition.reject]
+kind = "det"
+expect_exit = 0
+in = ["error_analyzed"]
+out = ["rejected"]
+
+# REQ-004: insufficient reference data — never produces accepted.
+[transition.insufficient_evidence]
+kind = "det"
+expect_exit = 0
+in = ["reference_checked"]
+out = ["reference_checked", "insufficient"]
+
+# SCN-004 / REQ-005 event :evaluator-version-changed.
+[transition.invalidate_old_validation]
+kind = "det"
+expect_exit = 0
+in = ["accepted"]
+out = ["stale"]
+
+[transition.exhaust_rerun]
+kind = "det"
+expect_exit = 0
+in = ["rerun_budget"]
+out = []

@@ -1,0 +1,111 @@
+# EDN translation (conv 6b0fa884, transcript line ~2551) — skill id
+# "antithesis/antithesis-setup", elaborated contract with inconclusive
+# verification (REQ-001 safety / REQ-002 epistemic / REQ-003 evidence /
+# REQ-004 failure-handling; SCN-003 "Configuration succeeds but verification
+# is inconclusive"). Elaborated T2 variant of canonical antithesis-setup.
+# EDN -> heaven v0.1 checklist applied:
+#   :places -> [place.X]; report/evidence tokens -> evidence = true
+#   :effect :write / :execute steps -> det transitions with expect_exit
+#   three-valued readiness (the contract's "vocabulary pressure"): unknown is
+#     modeled structurally as its own outcome place — it is a terminal, never
+#     a route to ready (no invented probabilistic semantics).
+# Guarantees (as reachability structure):
+#   REQ-003 / SCN-001: `reported_ready` is gated on the `verified_ready`
+#     prior and its only producer (`report_ready`) consumes the guard arc
+#     from `verified_ready` — ready is unreachable without verification
+#     evidence.
+#   REQ-002 / SCN-003: `verification_unknown` structurally cannot reach
+#     `reported_ready` — `mark_unknown` never produces `verified_ready`, and
+#     `report_ready` is the sole producer of `reported_ready`.
+#   REQ-004 / SCN-002: `configure` consumes the guard arc from
+#     `prerequisites_passed`; the failure route (`report_prerequisite_failure`)
+#     cannot produce `configured`.
+[net]
+name = "edn-antithesis-inconclusive-verification"
+version = "0.1.0"
+terminal = ["reported_ready", "reported_not_ready", "verification_unknown"]
+
+[net.initial]
+requested = 1
+setup_budget = 1
+
+[place.requested]
+capacity = 1
+[place.inspected]
+capacity = 1
+evidence = true
+[place.prerequisites_passed]
+capacity = 1
+evidence = true
+[place.prerequisites_failed]
+capacity = 1
+evidence = true
+[place.configured]
+capacity = 1
+[place.verified_ready]
+capacity = 1
+evidence = true
+[place.verification_unknown]
+capacity = 1
+[place.reported_ready]
+capacity = 1
+gate = { requires_prior = "verified_ready" }
+[place.reported_not_ready]
+capacity = 1
+[place.setup_budget]
+capacity = 1
+# Drain place: spent setup attempts leave the net (retry-no-budget removes it).
+
+[transition.inspect]
+kind = "det"
+expect_exit = 0
+in = ["requested"]
+out = ["inspected"]
+
+[transition.check_prerequisites]
+kind = "det"
+expect_exit = 0
+in = ["inspected"]
+out = ["prerequisites_passed"]
+
+[transition.report_prerequisite_failure]
+kind = "det"
+expect_exit = 0
+in = ["inspected"]
+out = ["prerequisites_failed"]
+
+[transition.configure]
+kind = "det"
+expect_exit = 0
+in = ["prerequisites_passed"]
+out = ["configured"]
+
+[transition.verify]
+kind = "det"
+expect_exit = 0
+in = ["configured"]
+out = ["verified_ready"]
+
+[transition.mark_unknown]
+kind = "det"
+expect_exit = 0
+in = ["configured"]
+out = ["verification_unknown"]
+
+[transition.report_ready]
+kind = "sem"
+judges = ["human"]
+in = ["verified_ready"]
+out = ["reported_ready"]
+
+[transition.report_not_ready]
+kind = "det"
+expect_exit = 0
+in = ["prerequisites_failed"]
+out = ["reported_not_ready"]
+
+[transition.exhaust_setup]
+kind = "det"
+expect_exit = 0
+in = ["setup_budget"]
+out = []

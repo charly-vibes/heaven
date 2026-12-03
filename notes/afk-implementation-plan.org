@@ -13,14 +13,14 @@ and explicit stop conditions.
 
 | Work item                          | Spec/change                          | Ticket       | AFK-ready |
 |------------------------------------+--------------------------------------+--------------+-----------|
-| Kernel net behavior contract tests | openspec/changes/spec-kernel-net-behavior (14 req / 22 scenarios / 22 contracts) | heaven-3tt   | yes       |
-| Markdown skill format (v1 line)    | openspec/changes/add-embedded-markdown-skill-format (9 req / 28 scenarios / 28 contracts, D1-D15) | heaven-ll0   | yes       |
+| Kernel net behavior contract tests | openspec/changes/spec-kernel-net-behavior (14 req / 22 scenarios / 22 contracts) | heaven-3tt   | done (closed 2026-12-03; 22/22 contract tests green) |
+| Markdown skill format (v1 line)    | openspec/changes/add-embedded-markdown-skill-format (9 req / 28 scenarios / 28 contracts, D1-D15) | heaven-ll0   | done (closed 2026-12-03; parser + 15 tests green) |
 | Pretender churn tidy               | n/a (mechanical)                     | heaven-bhq   | yes       |
 | Gate command (v0.2, tier T2)       | design in ticket body; change NOT scaffolded | heaven-8l9   | propose-first |
 | Sketch tables Invariants/Effects/Evidence | idea only                     | heaven-cri   | propose-first |
-| Retry-loop-without-budget checker  | idea only (soundness sketch in body) | heaven-fxh   | propose-first |
-| Outcome-unknown modeling           | idea only (concrete case in body)    | heaven-78l   | propose-first |
-| Prob solver                        | idea only (oracle 0.874329)          | heaven-pzq   | propose-first |
+| Retry-loop-without-budget checker  | idea only (soundness sketch in body) | heaven-fxh   | done (closed 2026-12-03; 9/9 green) |
+| Outcome-unknown modeling           | idea only (concrete case in body)    | heaven-78l   | done (closed 2026-12-03; parse+reach green) |
+| Prob solver                        | idea only (oracle 0.874329)          | heaven-pzq   | done (closed 2026-12-03; Rational-exact, suites green) |
 | Extract (SKILL.md -> draft net)    | idea only                            | heaven-v26   | propose-first |
 | PNML export                        | idea only                            | heaven-qzj   | propose-first |
 | Genesis DoctorCheck                | idea only                            | heaven-2hp   | propose-first |
@@ -29,14 +29,19 @@ and explicit stop conditions.
 | MCP 2026-07-28 spec verify + heaven-mcp proposal | ticket body; research record in .wai | heaven-lnm | no — design lane; network + HITL-gated |
 | GHA workflow for just ci             | n/a (mechanical)                     | heaven-22l   | done (closed 2026-12-03) |
 | Skill fixtures (catitas corpus E1/E2)| notes/experiments-benchmarks.org     | heaven-nq4   | yes       |
-| Experiment runner + benches          | notes/experiments-benchmarks.org     | heaven-xes   | yes       |
-| Stage 2A EDN contract translation    | notes/experiments-benchmarks.org     | heaven-syb   | yes       |
+| Experiment runner + benches          | notes/experiments-benchmarks.org     | heaven-xes   | done (closed 2026-12-03; fixtures validated) |
+| Stage 2A EDN contract translation    | notes/experiments-benchmarks.org     | heaven-syb   | done (closed 2026-12-03; EDN oracle 6/6) |
 | Stage 2B corpus acquisition (T3)     | notes/experiments-benchmarks.org     | heaven-6st   | yes       |
 | Stage 2C register + T2 selection     | notes/experiments-benchmarks.org     | heaven-tm0   | yes       |
-| v0.2 umbrella                      | n/a                                  | heaven-j1l   | closes last |
+| v0.2 umbrella                        | n/a                                  | heaven-j1l   | closes last |
 
 heaven-tgd closed as dup of heaven-ll0 (2026-12-03). heaven-lgv (e2e-seam)
 already closed; task 4.1 of 3tt is satisfied on that point.
+Wave-2 run (2026-12-03) closed 3tt, ll0, syb, xes, fxh, 78l, pzq. Next AFK
+run: heaven-bhq (step 0, P1), then the propose-first tier (8l9 gate command
+first — design in body, change NOT scaffolded). Quality ledger for wave-2:
+.wai/projects/heaven/research/2026-12-03-quality-ledger-wave-2-parser-tablehead-pretender-adopt.md
+(parser TableHead root cause + pretender adoption 95/0-new).
 heaven-22l closed 2026-12-03 (ci.yml green, run 47121453016). heaven-lnm is
 out of the AFK line (lane=design; steps 1–2 need network, step 3 HITL-gated —
 no heaven-mcp proposal without explicit human green-light). It carries only a

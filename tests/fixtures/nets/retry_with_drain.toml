@@ -1,0 +1,33 @@
+# NEGATIVE: the loop transition consumes a drain place — a declared place no
+# transition produces into ("spent budget leaves the net"). A wired retry
+# budget is declared loop control even without capacities.
+[net]
+name = "retry-with-drain"
+terminal = ["done"]
+
+[net.initial]
+job = 1
+retry_budget = 1
+
+[place.job]
+[place.retry_budget]
+[place.done]
+evidence = true
+
+[transition.poll]
+kind = "det"
+expect_exit = 0
+in = ["job", "retry_budget"]
+out = ["job"]
+
+[transition.spend_budget]
+kind = "det"
+expect_exit = 0
+in = ["retry_budget"]
+out = []
+
+[transition.finish]
+kind = "det"
+expect_exit = 0
+in = ["job"]
+out = ["done"]

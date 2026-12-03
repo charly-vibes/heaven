@@ -1,0 +1,19 @@
+
+[net]
+name = "linear-det"
+version = "0.1.0"
+terminal = ["done"]
+
+[net.initial]
+task = 1
+
+[place.task]
+capacity = 1
+[place.done]
+capacity = 1
+
+[transition.work]
+kind = "det"
+expect_exit = 0
+in = ["task"]
+out = ["task", "done"]

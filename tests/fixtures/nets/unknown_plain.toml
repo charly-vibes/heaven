@@ -1,0 +1,14 @@
+
+[net]
+name = "plain"
+version = "0.1.0"
+terminal = ["done"]
+
+[place.a]
+[place.done]
+
+[transition.go]
+kind = "det"
+expect_exit = 0
+in = ["a"]
+out = ["done"]

@@ -1,0 +1,5 @@
+---
+tags: [pipeline-run:tdd-ro5-2026-12-03-heaven-afk-orchestration, pipeline-step:refactor]
+---
+
+REFACTOR (heaven-afk-orchestration step refactor): tidy round executed before verification — kernel.rs 970 lines + cli_check.rs 551 split into 13 test files each ≤300 lines with shared tests/common/{mod,nets,cli} modules and 32 extracted net fixtures under tests/fixtures/nets/; PBT suite split into pbt_laws/pbt_ceiling/pbt_hegel with param-reduced helper structs (MapCmp, Firing, clamp_initials) and functional (non-mut) generator/walk rewrites; Sandbox struct replaced by free functions (Fixture struct-literal call sites); all #[test] names byte-identical so contract flags still resolve. Distinct tester 'subagent:heaven-afk-orchestration:test-refactor' verified the post-refactor tree: STEP VERIFICATION PASS — cargo test 51 passed/2 intentional ignores, clippy+fmt clean, pretender 27 known/0 new (test-side violations cleared beyond baseline), ah check 21+1 documented deviation. Evidence commits: 6f9de4e, a13a586

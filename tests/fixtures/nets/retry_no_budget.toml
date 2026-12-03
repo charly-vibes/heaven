@@ -1,0 +1,32 @@
+# POSITIVE: retry loop (attempt/retry cycle over `work` and `tried`) with no
+# declared capacity on the loop places and no wired drain place — the only
+# loop control is the implicit token ceiling. Class-6 hypothesis (heaven-fxh).
+[net]
+name = "retry-no-budget"
+terminal = ["done"]
+
+[net.initial]
+work = 1
+
+[place.work]
+[place.tried]
+[place.done]
+evidence = true
+
+[transition.attempt]
+kind = "det"
+expect_exit = 0
+in = ["work"]
+out = ["work", "tried"]
+
+[transition.retry]
+kind = "det"
+expect_exit = 0
+in = ["tried"]
+out = ["work"]
+
+[transition.finish]
+kind = "det"
+expect_exit = 0
+in = ["work"]
+out = ["done"]

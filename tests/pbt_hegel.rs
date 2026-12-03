@@ -142,6 +142,7 @@ fn draw_transitions(
                     expect_exit: Some(0),
                     judges: Vec::new(),
                     p: None,
+                    outcome: None,
                     from: from.clone(),
                     to: to.clone(),
                 },

@@ -53,6 +53,17 @@ pub enum Command {
         #[arg(long)]
         out: Option<String>,
     },
+    /// Stochastic reachability: exact probability of ever marking each
+    /// declared terminal under declared p (prob transitions; others p = 1).
+    /// A bounded run that cannot decide reports UNKNOWN with exit 0 —
+    /// never a number.
+    Prob {
+        /// Net document (TOML).
+        path: String,
+        /// State budget for the Markov-chain exploration (states).
+        #[arg(long, default_value_t = crate::prob::STATE_BUDGET)]
+        budget: usize,
+    },
     /// Run doctor checks.
     Doctor,
 }
@@ -144,6 +155,7 @@ fn run_inner(cli: Cli) -> Result<i32, crate::HeavenError> {
                 if exhausted {
                     let mut all = static_findings;
                     all.extend(report.findings);
+                    all.extend(crate::retry::retry_loop_checks(&doc));
                     (outcome, report.states, all)
                 } else {
                     // Honest UNKNOWN: exploration claims nothing, but static
@@ -227,17 +239,41 @@ fn run_inner(cli: Cli) -> Result<i32, crate::HeavenError> {
                 }
             }
         }
-        Command::Doctor => {
+        Command::Prob { path, budget } => {
+            let doc = load_net(&path)?;
+            let report = crate::prob::solve(&doc, budget);
+            let outcome = match report.outcome {
+                crate::prob::ProbOutcome::Solved => "solved",
+                crate::prob::ProbOutcome::BudgetHit => "unknown",
+            };
+            let (probability, decimal) = match report.target_probability() {
+                Some(p) => (Some(p.to_string()), p.to_decimal_string()),
+                None => (None, None),
+            };
             emit(
                 json!({
-                    "doctor": "heaven",
-                    "version": version,
-                    "checks": ["genesis-envelope", "version-json"],
+                    "outcome": outcome,
+                    "states": report.states,
+                    "budget": budget,
+                    "prob_edges": report.prob_edges,
+                    "target": report.target,
+                    "probability": probability,
+                    "decimal": decimal,
                 }),
                 &mut stdout,
                 &mut stderr,
             )?;
             Ok(0)
+        }
+        Command::Doctor => {
+            let report = crate::doctor::run(std::path::Path::new("."));
+            emit(
+                serde_json::to_value(&report)
+                    .map_err(|e| crate::HeavenError::Parse(format!("doctor report: {e}")))?,
+                &mut stdout,
+                &mut stderr,
+            )?;
+            Ok(i32::from(report.summary.fail > 0))
         }
     }
 }

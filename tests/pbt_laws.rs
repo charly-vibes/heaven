@@ -170,6 +170,7 @@ fn net_for_merge(idx: u8) -> impl Strategy<Value = NetDoc> {
                         expect_exit: Some(0),
                         judges: Vec::new(),
                         p: None,
+                        outcome: None,
                         from,
                         to,
                     },

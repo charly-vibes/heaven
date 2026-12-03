@@ -1,0 +1,103 @@
+# EDN translation (conv 6b0fa884, transcript line ~1967) — skill id
+# "deployment", three-scenario deployment-health contract (REQ-001/002/003).
+# Becomes the 6th canonical-family net (Stage 2A, T1).
+# EDN -> heaven v0.1 checklist applied:
+#   :places -> [place.X] capacity 1; evidence-bearing report places -> evidence = true
+#   :transitions consume/produce -> det in/out; :read arcs -> non-consuming loop arc
+#   requirement invariants -> gate = { requires_prior } on the guarded place + the
+#     guarded place's only producer consumes the guard arc
+#   outcome-unknown branch -> structural det branch (no invented probabilistic semantics)
+# Guarantees (as reachability structure):
+#   REQ-001 deploy-guard: `deployed` is gated on the `preflight_passed` prior and
+#     its only producer (`deploy`) consumes the guard arc from `preflight_passed`
+#     — deployment never begins without passing preflight.
+#   REQ-002 reconciliation-gate: the retry route (`retry_deploy`) requires the
+#     `reconciled` prior; no transition produces `deployed` from an unresolved
+#     unknown outcome without passing `reconcile`.
+#   REQ-003 health-check: `health_ok` is gated on the `deployed` prior and its
+#     only producer (`report_health`) consumes the `health_report` arc, which
+#     only `health_check` (consuming `deployed`) can produce.
+[net]
+name = "edn-deployment-health"
+version = "0.1.0"
+terminal = ["health_ok"]
+
+[net.initial]
+request = 1
+retry_budget = 1
+
+[place.request]
+capacity = 1
+[place.preflight_passed]
+capacity = 1
+evidence = true
+[place.deployed]
+capacity = 1
+[place.health_report]
+capacity = 1
+evidence = true
+[place.health_ok]
+capacity = 1
+gate = { requires_prior = "deployed" }
+[place.uncertain]
+capacity = 1
+[place.reconciled]
+capacity = 1
+evidence = true
+[place.retry_budget]
+capacity = 1
+# Drain place: spent retries leave the net (retry-no-budget removes it).
+
+[transition.poll_request]
+kind = "det"
+expect_exit = 0
+in = ["request"]
+out = ["request"]
+
+[transition.run_preflight]
+kind = "det"
+expect_exit = 0
+in = ["request"]
+out = ["request", "preflight_passed"]
+
+[transition.deploy]
+kind = "det"
+expect_exit = 0
+in = ["preflight_passed"]
+out = ["deployed"]
+
+[transition.health_check]
+kind = "det"
+expect_exit = 0
+in = ["deployed"]
+out = ["deployed", "health_report"]
+
+[transition.report_health]
+kind = "det"
+expect_exit = 0
+in = ["health_report"]
+out = ["health_ok"]
+
+[transition.mark_uncertain]
+kind = "det"
+expect_exit = 0
+in = ["deployed"]
+out = ["uncertain"]
+
+[transition.reconcile]
+kind = "det"
+expect_exit = 0
+in = ["uncertain"]
+out = ["reconciled"]
+
+[transition.retry_deploy]
+kind = "det"
+expect_exit = 0
+in = ["reconciled"]
+out = ["deployed"]
+
+[transition.exhaust_retry]
+kind = "det"
+expect_exit = 0
+in = ["retry_budget"]
+out = []

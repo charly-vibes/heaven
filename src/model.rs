@@ -71,12 +71,26 @@ pub struct Transition {
     /// `prob`: declared probability in [0, 1] (a guess, not a measurement).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub p: Option<f64>,
+    /// Declared remote-outcome uncertainty: `outcome = "unknown"` marks a
+    /// transition whose operation may have taken effect remotely even though
+    /// its local result is unresolved (e.g. a timed-out request). Absent —
+    /// the only v0.1 shape — means the outcome is known.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub outcome: Option<String>,
     /// Places consumed.
     #[serde(rename = "in", default, skip_serializing_if = "Vec::is_empty")]
     pub from: Vec<String>,
     /// Places produced.
     #[serde(rename = "out", default, skip_serializing_if = "Vec::is_empty")]
     pub to: Vec<String>,
+}
+
+impl Transition {
+    /// True when the transition declares `outcome = "unknown"` — its remote
+    /// effect is unresolved and downstream success cannot be proved from it.
+    pub fn outcome_unknown(&self) -> bool {
+        self.outcome.as_deref() == Some("unknown")
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -112,7 +126,8 @@ pub struct PortDecl {
 impl NetDoc {
     /// Parse a net document from TOML text, validating kind invariants:
     /// `det` requires `expect_exit`; `sem` requires non-empty `judges`;
-    /// `prob` requires `p` in [0, 1]. Unknown fields are rejected.
+    /// `prob` requires `p` in [0, 1]; `outcome`, when present, must be
+    /// `"unknown"`. Unknown fields are rejected.
     pub fn parse(text: &str) -> Result<Self, crate::HeavenError> {
         let doc: NetDoc =
             toml::from_str(text).map_err(|e| crate::HeavenError::Parse(e.to_string()))?;
@@ -142,6 +157,12 @@ impl NetDoc {
                     Some(_) => {}
                 },
                 _ => {}
+            }
+            if t.outcome.as_deref().is_some_and(|o| o != "unknown") {
+                return Err(crate::HeavenError::Parse(format!(
+                    "transition `{name}`: outcome must be \"unknown\", got \"{}\"",
+                    t.outcome.as_deref().unwrap_or_default()
+                )));
             }
         }
         Ok(doc)

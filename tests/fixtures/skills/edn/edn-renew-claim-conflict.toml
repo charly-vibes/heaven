@@ -1,0 +1,142 @@
+# EDN translation (conv 6b0fa884, transcript line ~3172) — skill id
+# "charly-vibes/incitaciones/renew", elaborated contract with claim conflict
+# (REQ-001 context / REQ-002 safety / REQ-003 consistency / REQ-004
+# failure-handling / REQ-005 output; SCN-002 "Concurrent claim", SCN-004
+# "Lost claim response"). Elaborated T2 variant of canonical
+# incitaciones-renew (which carried REQ-10/11/14/15 only — this elaborated
+# variant adds the conflict + lost-response branches the contract declares;
+# unknown is still modeled structurally as det branches, no invented
+# probabilistic semantics, per the v0.1 freeze).
+# EDN -> heaven v0.1 checklist applied:
+#   :places -> [place.X]; confirmation/status evidence -> evidence = true
+#   :read arcs -> non-consuming loop arcs (load_journal keeps `requested`;
+#     the merged load_workspace consumes journal_loaded, and assemble_context
+#     reads context_loaded + claim_confirmed as guards)
+#   SCN-002 conflict branch -> det branch (`report_conflict`); the conflict
+#     route structurally cannot produce `working_context_ready`.
+#   SCN-004 lost response -> det branch (`mark_claim_unknown`); from
+#     `claim_unknown` the only forward transition is `reconcile_claim`,
+#     and any retry passes `claim_submitted` again (reconcile-before-retry).
+# Guarantees (as reachability structure):
+#   REQ-003 confirm-before-claimed: `working_context_ready` is gated on the
+#     `claim_confirmed` prior and its only producer (`assemble_context`)
+#     consumes the guard arc from `claim_confirmed`, which only
+#     `confirm_claim` (from `claim_submitted`) can produce — no claim
+#     without tracker confirmation.
+#   REQ-004 conflict ≠ success: the `report_conflict` route produces
+#     `claim_conflict` (terminal) and structurally cannot reach
+#     `working_context_ready` (the gate admits no path around
+#     `claim_confirmed`).
+#   SCN-004: `claim_unknown` can only leave the net through
+#     `reconcile_claim`, which lands in the `claim_reconciled` terminal — a
+#     lost tracker response never reaches `working_context_ready`.
+#   REQ-002 prereqs-before-claim: `claim_ticket` consumes the guard arc from
+#     `ticket_selected`, whose only producer consumes `tickets_loaded`
+#     (which requires `journal_loaded` first — REQ-001).
+[net]
+name = "edn-renew-claim-conflict"
+version = "0.1.0"
+terminal = ["working_context_ready", "no_work", "claim_conflict", "claim_reconciled"]
+
+[net.initial]
+requested = 1
+
+[place.requested]
+capacity = 1
+[place.journal_loaded]
+capacity = 1
+evidence = true
+[place.context_loaded]
+capacity = 1
+evidence = true
+[place.tickets_loaded]
+capacity = 1
+[place.ticket_selected]
+capacity = 1
+[place.claim_submitted]
+capacity = 1
+[place.claim_confirmed]
+capacity = 1
+evidence = true
+[place.claim_conflict]
+capacity = 1
+[place.claim_unknown]
+capacity = 1
+[place.claim_reconciled]
+capacity = 1
+evidence = true
+[place.working_context_ready]
+capacity = 1
+gate = { requires_prior = "claim_confirmed" }
+[place.no_work]
+capacity = 1
+# STEP-001.
+[transition.load_journal]
+kind = "det"
+expect_exit = 0
+in = ["requested"]
+out = ["requested", "journal_loaded"]
+
+# STEP-002 + STEP-003 merged (load persistent context + ticket context;
+# journal_loaded is the :read source both steps share).
+[transition.load_workspace]
+kind = "det"
+expect_exit = 0
+in = ["journal_loaded"]
+out = ["context_loaded", "tickets_loaded"]
+
+# STEP-004 / REQ-002.
+[transition.select_ticket]
+kind = "det"
+expect_exit = 0
+in = ["tickets_loaded"]
+out = ["ticket_selected"]
+
+# STEP-005: effect :network, requires [:tracker/claim].
+[transition.claim_ticket]
+kind = "det"
+expect_exit = 0
+in = ["ticket_selected"]
+out = ["claim_submitted"]
+
+# REQ-003: tracker confirms the claim.
+[transition.confirm_claim]
+kind = "det"
+expect_exit = 0
+in = ["claim_submitted"]
+out = ["claim_confirmed"]
+
+# REQ-004 / SCN-002: conflict is reported, never treated as claimed.
+[transition.report_conflict]
+kind = "det"
+expect_exit = 0
+in = ["claim_submitted"]
+out = ["claim_conflict"]
+
+# SCN-004 event :tracker-response-lost.
+[transition.mark_claim_unknown]
+kind = "det"
+expect_exit = 0
+in = ["claim_submitted"]
+out = ["claim_unknown"]
+
+[transition.reconcile_claim]
+kind = "det"
+expect_exit = 0
+in = ["claim_unknown"]
+out = ["claim_reconciled"]
+
+# STEP-006 / REQ-005: reads context + journal as guard arcs.
+[transition.assemble_context]
+kind = "det"
+expect_exit = 0
+in = ["claim_confirmed", "context_loaded"]
+out = ["working_context_ready"]
+
+# STEP-007 / SCN-003: absence of work is a reported terminal, no claim attempted.
+[transition.report_no_work]
+kind = "det"
+expect_exit = 0
+in = ["tickets_loaded"]
+out = ["no_work"]
+

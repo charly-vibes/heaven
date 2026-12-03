@@ -10,10 +10,15 @@
 pub mod checks;
 pub mod cli;
 pub mod diagram;
+pub mod doctor;
 pub mod merge;
 pub mod model;
+pub mod pnml;
+pub mod prob;
 pub mod reach;
 pub mod replay;
+pub mod retry;
+pub mod skill;
 
 /// PBT spike (heaven-i35): re-export the challenger engine so integration
 /// tests can reach it — test targets cannot link the crate's own optional

@@ -1,0 +1,25 @@
+# NEGATIVE: same self-loop as retry_self_loop, but the loop place declares
+# `capacity` — explicit loop control, never flagged.
+[net]
+name = "retry-with-capacity"
+terminal = ["done"]
+
+[net.initial]
+job = 1
+
+[place.job]
+capacity = 1
+[place.done]
+evidence = true
+
+[transition.poll]
+kind = "det"
+expect_exit = 0
+in = ["job"]
+out = ["job"]
+
+[transition.finish]
+kind = "det"
+expect_exit = 0
+in = ["job"]
+out = ["done"]

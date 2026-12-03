@@ -1,0 +1,15 @@
+
+[net]
+name = "uncertain-stuck"
+version = "0.1.0"
+terminal = []
+
+[place.x]
+[place.y]
+
+[transition.send]
+kind = "det"
+expect_exit = 124
+outcome = "unknown"
+in = ["x"]
+out = ["y"]

@@ -99,3 +99,31 @@
   Unresolved: two TypeSafe REVIEW_REQUIRED findings await user veto window (none received); hegel-vs-proptest spike (i35); teg open; register reconstruction fidelity unknown until tm0 runs.
   
   Previous entry: 00c2b306fe8d9e8143ed4ac18e7f8b1d241ef845cf91918924fa308d2bdcef0d (superseded — CI + experiment suite + stage-2 now exist). (supersedes 00c2b306fe8d9e8143ed4ac18e7f8b1d241ef845cf91918924fa308d2bdcef0d)
+- 2026-12-03T15:17:06Z [id:ea7bae47463bea459d2427f25538a7e502f63e6ca0e1c1a50c3339f4ffbfa732] (#resume-heaven-lnm) Format: 1
+  Timestamp: 2026-12-03T15:17:06Z
+  Repo: cv:charly-vibes/heaven (/var/home/sasha/para/areas/dev/gh/charly/heaven)
+  Branch: main
+  HEAD: 7ee94ed
+  Session: 01a23c60-3b1c-7067-8a2b-32ac092d1713
+  Previous entry: none
+  
+  Task: check chatgpt conv 6b117af6 (heaven as portable skill runtime + MCP proposal) -> RO5U review -> wai research -> ticket heaven-lnm; then full issue-review of the bd tracker + apply all fixes.
+  
+  Objective: record the chatgpt MCP-runtime investigation with review-backed confidence; bring tracker to READY_TO_WORK hygiene.
+  
+  Phase: commit — everything landed and pushed (e5efa90 docs/research, 7ee94ed tracker fixes). No claims in progress; worktree clean except .pretender churn (tracked-dirty, owned by heaven-bhq, deliberately untouched).
+  
+  Current state:
+  - Research: .wai/projects/heaven/research/2026-12-03-check-chatgpt-6b117af6-heaven-as-portable-skill-runtime.md (tags ro5u-reviewed, date-checked:2026-12-03).
+  - RO5U review: .wai/resources/heaven-ro5u-review-2026-12-03-mcp-runtime-proposal-check.md (0 CRITICAL / 1 HIGH / 3 MED / 4 LOW; verdict NEEDS_REVISION, fixes landed). TypeSafe jev-1.14.0: CORR-001 verified @ 0.27 < gate 0.8 -> REVIEW_REQUIRED (escalated to human).
+  - Source transcript: catitas corpus data/raw/_conversations/chatgpt/6b117af6-4aa0-83e8-a50d-82f2808fc11a/transcript.md (synced this session); zip artifact 372905B sha256-prefix 80a81e51229eda0a pinned to NO repo revision - source design is README-level, unverified.
+  
+  Ticket heaven-lnm (P2, design, files+base_commit set): 1) ONLINE-verify MCP 2026-07-28 spec claims (stateless init removal, MRTR, Tasks ext, MCP Apps SEP-1865, deprecations, Rust SDK beta) + free-plan matrix (Claude Free 1 custom MCP connector; Gemini US-only; ChatGPT Free none). 2) Record sequencing decision vs heaven-j1l v0.2 (default defer, no displacement). 3) HITL-GATED: heaven-mcp openspec proposal only after explicit human green-light (see HITL note in ticket).
+  
+  Exact next action: AFK line per notes/afk-implementation-plan.org -> heaven-bhq is next ready (P1 step 0); heaven-lnm step 1 whenever a networked session is available.
+  
+  Constraints/authorization: do not start heaven-mcp proposal without human green-light; MCP claims are date-stamped and unverified - cite spec sections when verifying; tracker edits this session are complete (metadata.files+base_commit x20, complexity grades, ordering edges nq4->syb / fxh->xes / pzq->xes, multi-run protocol notes on syb/pzq/v26/8l9/78l, bhq clarification, j1l umbrella note).
+  
+  Validation: PASS 0 re-run clean (no missing files/estimates/stale anchors; complexity coverage complete); bd dep cycles none; bd ready = bhq, j1l, i35, lnm, teg; git push succeeded (main in sync).
+  
+  Blockers/unknowns: heaven-lnm step 1 needs network; step 3 needs HITL; MCP spec details + provider plan limits may have drifted since the conversation - verify, do not trust the transcript.

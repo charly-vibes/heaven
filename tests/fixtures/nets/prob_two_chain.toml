@@ -1,0 +1,27 @@
+
+[net]
+name = "two-prob-chain"
+version = "0.1.0"
+terminal = ["done"]
+
+[net.initial]
+task = 1
+
+[place.task]
+capacity = 1
+[place.a]
+capacity = 1
+[place.done]
+capacity = 1
+
+[transition.first]
+kind = "prob"
+p = 0.5
+in = ["task"]
+out = ["a"]
+
+[transition.second]
+kind = "prob"
+p = 0.5
+in = ["a"]
+out = ["done"]

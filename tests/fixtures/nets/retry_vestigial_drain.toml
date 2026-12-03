@@ -1,0 +1,33 @@
+# POSITIVE (sketch oracle): a budget place is DECLARED but not wired into the
+# loop — `exhaust_budget` is not a loop transition, so the drain bounds
+# nothing. The loop's only control is still the implicit ceiling.
+[net]
+name = "retry-vestigial-drain"
+terminal = ["done"]
+
+[net.initial]
+job = 1
+retry_budget = 1
+
+[place.job]
+[place.retry_budget]
+[place.done]
+evidence = true
+
+[transition.poll]
+kind = "det"
+expect_exit = 0
+in = ["job"]
+out = ["job"]
+
+[transition.exhaust_budget]
+kind = "det"
+expect_exit = 0
+in = ["retry_budget"]
+out = []
+
+[transition.finish]
+kind = "det"
+expect_exit = 0
+in = ["job"]
+out = ["done"]

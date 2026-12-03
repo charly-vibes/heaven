@@ -1,0 +1,14 @@
+
+[net]
+name = "bad-p"
+version = "0.1.0"
+terminal = ["done"]
+
+[net.initial]
+task = 1
+
+[transition.submit]
+kind = "prob"
+p = 1.5
+in = ["task"]
+out = ["done"]

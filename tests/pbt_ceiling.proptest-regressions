@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 2f5f61dd63fc6f40e0e778696814bab9d9f36854d2bd6e7ad4b25f7a421cccb8 # shrinks to net = NetDoc { net: NetMeta { name: "r", version: "0.1.0", terminal: [], initial: {"p2": 1} }, place: {"p0": Place { capacity: None, evidence: false, gate: None, port: None }}, transition: {"t_0": Transition { kind: Det, expect_exit: Some(0), judges: ["judge-a"], p: Some(0.5), outcome: None, from: [], to: ["p3", "p0"] }, "t_1": Transition { kind: Det, expect_exit: Some(0), judges: ["judge-a"], p: Some(0.5), outcome: None, from: ["p0", "p0"], to: ["p1", "p0"] }, "t_2": Transition { kind: Det, expect_exit: Some(0), judges: ["judge-a"], p: Some(0.5), outcome: None, from: ["p2"], to: ["p2", "p2"] }}, port: {} }

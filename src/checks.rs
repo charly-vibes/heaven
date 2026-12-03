@@ -28,6 +28,10 @@ pub enum FindingKind {
     ReplayMismatch,
     /// Composition conflict at an undeclared seam.
     MergeConflict,
+    /// A fired operation's remote outcome is unresolved (declared
+    /// `outcome = "unknown"`): it may have taken effect remotely, so
+    /// reconciliation is owed before a duplicative retry.
+    UnknownOutcome,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -53,7 +57,7 @@ impl FindingKind {
             | FindingKind::ReplayMismatch
             | FindingKind::MergeConflict => 3,
             FindingKind::DanglingArc => 4,
-            FindingKind::UnreachableTerminal => 6,
+            FindingKind::UnreachableTerminal | FindingKind::UnknownOutcome => 6,
         }
     }
 }
