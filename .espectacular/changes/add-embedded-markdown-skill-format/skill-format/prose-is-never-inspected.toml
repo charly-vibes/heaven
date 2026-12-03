@@ -1,5 +1,5 @@
 id = "prose-is-never-inspected"
-description = "prose-only diffs produce identical findings"
+description = "prose-is-never-inspected: lint_prose_does_not_change_findings — identical findings for prose-only diffs; prose_untouched"
 archetype = "SA"
 status = "active"
 superseded_by = ""

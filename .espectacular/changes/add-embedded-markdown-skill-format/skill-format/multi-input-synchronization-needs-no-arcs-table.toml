@@ -1,5 +1,5 @@
 id = "multi-input-synchronization-needs-no-arcs-table"
-description = "In cell with two places compiles to two consumed tokens"
+description = "multi-input-synchronization-needs-no-arcs-table: compile_multi_input_transition — In cell with two places compiles to two consumed tokens"
 archetype = "SA"
 status = "active"
 superseded_by = ""

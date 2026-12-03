@@ -1,5 +1,5 @@
 id = "transition-row-shape-is-fixed"
-description = "missing Step citation is a row-shape finding"
+description = "transition-row-shape-is-fixed: lint_missing_step_citation_fires — exit 4; row_shape names row ID and column"
 archetype = "SA"
 status = "active"
 superseded_by = ""

@@ -1,5 +1,5 @@
 id = "coverage-obligations"
-description = "coverage rule obligations enforced"
+description = "coverage-obligations: lint_coverage_obligations — exit 4; coverage (sem scenarios, evidence assertions, requirement tracing)"
 archetype = "SA"
 status = "active"
 superseded_by = ""

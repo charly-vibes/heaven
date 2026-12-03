@@ -1,5 +1,5 @@
 id = "dangling-reference-is-a-finding"
-description = "dangling ref finding names citing row, exit 4"
+description = "dangling-reference-is-a-finding: lint_dangling_reference_fires — exit 4; total_refs ([[...]] and #anchor)"
 archetype = "SA"
 status = "active"
 superseded_by = ""

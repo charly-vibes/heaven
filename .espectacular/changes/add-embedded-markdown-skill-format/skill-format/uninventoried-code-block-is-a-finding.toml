@@ -1,5 +1,5 @@
 id = "uninventoried-code-block-is-a-finding"
-description = "anonymous fenced block finding"
+description = "uninventoried-code-block-is-a-finding: lint_anonymous_code_block_fires — exit 4; resource_roles"
 archetype = "SA"
 status = "active"
 superseded_by = ""

@@ -1,5 +1,5 @@
 id = "check-on-markdown-equals-check-on-its-compiled-toml"
-description = "check md == check compiled toml"
+description = "check-on-markdown-equals-check-on-its-compiled-toml: check_markdown_equivalent_to_toml — byte-identical findings; compile preserves row IDs as net names"
 archetype = "SA"
 status = "active"
 superseded_by = ""

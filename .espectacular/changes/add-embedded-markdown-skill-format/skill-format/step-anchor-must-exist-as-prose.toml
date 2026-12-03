@@ -1,5 +1,5 @@
 id = "step-anchor-must-exist-as-prose"
-description = "untaught step anchor finding"
+description = "step-anchor-must-exist-as-prose: lint_untaught_step_fires — exit 4; step_anchors"
 archetype = "SA"
 status = "active"
 superseded_by = ""

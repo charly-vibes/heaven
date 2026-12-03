@@ -1,0 +1,9 @@
+id = "header-only-tables-are-valid"
+description = "header-only-tables-are-valid: lint_header_only_tables_valid — exit 0; table presence mandatory, rows optional"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_header_only_tables_valid", timeout_seconds = 60 }]

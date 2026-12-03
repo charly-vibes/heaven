@@ -1,5 +1,5 @@
 id = "rule-set"
-description = "executed rule set is exactly the seven named rules"
+description = "rule-set: lint_rule_set_is_exact — executed rule set is exactly the eight named rules (frontmatter_valid, unique_id, total_refs, vocab, row_shape, step_anchors, resource_roles, coverage)"
 archetype = "SA"
 status = "active"
 superseded_by = ""

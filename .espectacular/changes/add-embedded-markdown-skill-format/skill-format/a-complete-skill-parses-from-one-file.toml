@@ -1,5 +1,5 @@
 id = "a-complete-skill-parses-from-one-file"
-description = "complete skill fixture parses with all tables"
+description = "a-complete-skill-parses-from-one-file: parses_complete_skill_fixture — exit 0; parse extracts all six tables and every anchor"
 archetype = "SA"
 status = "active"
 superseded_by = ""

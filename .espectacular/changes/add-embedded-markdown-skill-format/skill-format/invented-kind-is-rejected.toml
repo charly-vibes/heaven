@@ -1,5 +1,5 @@
 id = "invented-kind-is-rejected"
-description = "invented requirement kind rejected naming allowed set"
+description = "invented-kind-is-rejected: lint_invented_kind_fires — exit 4; vocab names the allowed set"
 archetype = "SA"
 status = "active"
 superseded_by = ""

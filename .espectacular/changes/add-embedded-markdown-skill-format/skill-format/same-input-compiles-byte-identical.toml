@@ -1,5 +1,5 @@
 id = "same-input-compiles-byte-identical"
-description = "compile deterministic with digest"
+description = "same-input-compiles-byte-identical: compile_is_deterministic — byte-identical output with SHA-256 digest + format version header"
 archetype = "SA"
 status = "active"
 superseded_by = ""

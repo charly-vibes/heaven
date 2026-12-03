@@ -1,0 +1,9 @@
+id = "malformed-input-is-a-parse-failure"
+description = "malformed-input-is-a-parse-failure: lint_malformed_input_is_parse_failure — exit 2; parse failure precedes all rules"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_malformed_input_is_parse_failure", timeout_seconds = 60 }]

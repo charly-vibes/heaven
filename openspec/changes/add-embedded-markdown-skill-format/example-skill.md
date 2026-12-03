@@ -2,7 +2,9 @@
 
 This is the v1 format applied to the verification-before-completion skill
 (the kernel's worked example). This file is the format's living
-documentation: every rule in `specs/skill-format/spec.md` is visible here.
+documentation: every rule in `specs/skill-format/spec.md` is visible
+here. The frontmatter block sits after this note for readability; a
+real SKILL.md carries it at byte 0.
 
 ---
 id: verification-before-completion
@@ -35,11 +37,11 @@ itself.
 
 ## Transitions
 
-| ID          | Kind | In           | Out         | Expect exit | Judges                      | Guard        | Step                    | Implements    |
-|-------------|------|--------------|-------------|------------:|-----------------------------|--------------|-------------------------|---------------|
-| run-tests   | det  | implemented  | tests-green | 0           | —                           | —            | [[STEP-001]]            | [[REQ-001]]   |
-| claim-done  | sem  | tests-green  | self-claim  | —           | human, independent-evaluator | [[REQ-002]] | [[STEP-002]]            | [[REQ-002]]   |
-| sign-off    | det  | self-claim   | verified    | 0           | —                           | —            | [[STEP-003]]            | [[REQ-003]]   |
+| ID          | Kind | In           | Out         | Expect exit | p   | Judges                      | Guard        | Step                    | Implements    |
+|-------------|------|--------------|-------------|------------:|----:|-----------------------------|--------------|-------------------------|---------------|
+| run-tests   | det  | implemented  | tests-green | 0           | —   | —                           | —            | [[STEP-001]]            | [[REQ-001]]   |
+| claim-done  | sem  | tests-green  | self-claim  | —           | —   | human, independent-evaluator | [[REQ-002]] | [[STEP-002]]            | [[REQ-002]]   |
+| sign-off    | det  | self-claim   | verified    | 0           | —   | —                           | —            | [[STEP-003]]            | [[REQ-003]]   |
 
 ## Ports
 

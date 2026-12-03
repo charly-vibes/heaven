@@ -38,6 +38,13 @@ the thing worth checking.
 
 - Cross-file `[[wiki-links]]` (v0.2; v1 is single-file).
 - Read/inhibitor arcs, stochastic `prob` solving, PNML export.
+- Merged markdown output from `merge` (v1 emits TOML; splicing deferred
+  with cross-file links — design D13).
+- Advisory (non-blocking) lint rules — D12 reserves the kernel's class-6
+  slot; admission is argued when a genuine smell rule appears.
+- Modeling heaven's own dev workflow as a SKILL.md (design D15: the
+  tdd-ro5 pipeline contract owns that process; two sources of truth
+  would be the anti-pattern this format kills).
 - Progressive-disclosure table (declared in the research as needed; v1
   keeps the table set tight).
 - Self-hosting: heaven's own spec written in the heaven format (v0.2 goal;

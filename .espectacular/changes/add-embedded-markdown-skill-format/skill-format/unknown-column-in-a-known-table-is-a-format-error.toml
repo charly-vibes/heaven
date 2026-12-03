@@ -1,0 +1,9 @@
+id = "unknown-column-in-a-known-table-is-a-format-error"
+description = "unknown-column-in-a-known-table-is-a-format-error: lint_unknown_column_fires — exit 4; row_shape names table, row ID, and column"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_unknown_column_fires", timeout_seconds = 60 }]

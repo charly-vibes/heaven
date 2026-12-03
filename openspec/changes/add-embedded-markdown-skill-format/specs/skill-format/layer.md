@@ -15,7 +15,7 @@ the layer. -->
 |----|------|------|-----------|
 | frontmatter_valid | invariant | `frontmatter has id, kind==skill, version, statement; statement matches one of the 5 EARS patterns` | [[skill.format.layer]] |
 | unique_id | invariant | `∀ row id and prose anchor ∈ file: unique across the file` | [[skill.format.layer]] |
-| total_refs | invariant | `∀ [[ref]] ∈ Guard, Step, Implements, Verifies: resolves(ref)` — no dangling reference | [[skill.format.layer]] |
+| total_refs | invariant | `∀ [[ref]] ∈ Guard, Step, Implements, Verifies: resolves(ref) ∧ ∀ #anchor ∈ Resource.Reference: resolves(anchor)` — no dangling reference | [[skill.format.layer]] |
 | vocab_closed | invariant | `transition.kind ∈ {det, prob, sem} ∧ requirement.kind ∈ {safety, consistency, reporting, epistemic, evidence, failure-handling} ∧ port.role ∈ {in, out, io} ∧ resource.role ∈ {source, script, test, reference, config}` | [[skill.format.layer]] |
 | det_row_shape | invariant | `∀ t where kind==det: expect_exit declared` — kernel invariant re-surfaced at the markdown layer; likewise `sem → judges`, `prob → p ∈ [0,1]` | [[skill.format.layer]] |
 | step_anchors_resolve | invariant | `∀ t.step: the anchor exists as prose (`### [STEP-…]` or `**[REQ-…]**` form) — the net may not enforce a step the prose never teaches` | [[skill.format.layer]] |
@@ -46,6 +46,9 @@ the layer. -->
 | compile | linted | compiled | [[skill.format.layer.compile_deterministic]] ∧ [[skill.format.layer.prose_untouched]] |
 | check | compiled | checked | [[skill.format.layer.honest_unknown]] ∧ [[skill.format.layer.one_execution_path]] |
 | enforce | checked | enforced | [[skill.format.layer.one_execution_path]] |
+
+<!-- `enforced` is reserved for v0.2 harness-hook enforcement; no v1
+command transitions it. -->
 
 ## Properties
 

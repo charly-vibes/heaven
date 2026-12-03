@@ -1,5 +1,5 @@
 id = "honest-unknown-passes-through-compilation"
-description = "budget UNKNOWN passthrough on markdown"
+description = "honest-unknown-passes-through-compilation: check_markdown_budget_unknown — exit 0, outcome unknown, no findings; honest_unknown"
 archetype = "SA"
 status = "active"
 superseded_by = ""

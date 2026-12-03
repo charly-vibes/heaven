@@ -1,5 +1,5 @@
 id = "semantic-transition-without-scenario-coverage"
-description = "uncovered sem transition finding"
+description = "semantic-transition-without-scenario-coverage: lint_uncovered_sem_fires — exit 4; coverage (sem transition without scenario)"
 archetype = "SA"
 status = "active"
 superseded_by = ""

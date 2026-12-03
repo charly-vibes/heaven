@@ -67,17 +67,21 @@ explicit non-mechanical marking; silent absence is a finding.
 `check/diagram/replay/merge` detect input kind by frontmatter presence:
 markdown → compile → act; TOML → act. No `compile` step is ever required
 in a workflow; `heaven compile` exists for artifact emission (digest +
-format version header) and interchange. Findings from the markdown path
-carry row IDs in witnesses; the compiled path carries kernel IDs.
+format version header) and interchange. Compilation preserves row IDs
+as the net's place and transition names, so both input paths report
+identical finding witnesses.
 
 ### D7 — Lint rules are named, unit-tested modules
 
 specodelic's checker pattern at v1 scale: one module per rule
-(`frontmatter`, `refs`, `vocab`, `anchors`, `resources`, `coverage`),
+(`frontmatter`, `refs`, `vocab`, `row_shape`, `anchors`, `resources`,
+`coverage`),
 each with fixture fixtures (materialize → `rule_fired` assertions), run in
 a fixed partial order (frontmatter → refs → everything else). Prose is
 never inspected outside anchors (specodelic `prose_untouched`) — the
-linter reads structure, not rationale.
+linter reads structure, not rationale. Seven modules carry eight named
+rules (`refs` splits into `unique_id` + `total_refs`); the executable
+`rule-set` contract is the registry of truth for the inventory (D11).
 
 ### D8 — Parser: markdown-native, not regex
 
@@ -107,10 +111,85 @@ in `examples/skills/verification/SKILL.md`; CI asserts
 `check skill.md` ≡ `check compiled.toml`. TOML stays accepted (machine
 interchange + fixtures), so nothing breaks.
 
+## Decisions from the design grill (2026-12-03)
+
+### D9 — Lint errors hard-gate the markdown path
+
+Markdown-path commands (`compile`, `check`, `diagram`, `replay`,
+`merge`) run lint first; any lint error aborts before compile/kernel
+work — exit 4, findings name row IDs. Compile on a non-conforming doc is
+impossible by construction; the kernel never adjudicates a contract the
+format layer already rejected. Warnings never abort (no warning channel
+exists at v1 — see D12). Alternative rejected: kernel findings attached
+to a malformed net = two truth sources in one run and exit-code
+ambiguity for callers.
+
+### D10 — EARS statement grammar adopted verbatim
+
+The frontmatter `statement` must match exactly one of specodelic's five
+EARS patterns; shape-only grammar checking, word choice in slots never
+judged; the finding witness lists the five accepted shapes. Corpus
+grounding (catitas 6b0fa884/6b0fa3cb/6b107020): the conversations never
+designed a skill-native grammar — free-form intent prose was pre-linter
+practice (EDN `:intent`, the experimental `renew` `## Intent`), and the
+authored layer was already named "Specodelic-inspired." Requirements
+table cells stay free prose (must/shall modality, no EARS). Verbatim
+adoption also pre-pays v0.2 `extract` (WHEN/WHILE/IF/WHERE as anchors).
+
+### D11 — One fixture, three projections
+
+Correspondence law across `spec.md` scenarios (17, espectacular-bound),
+`layer.md` properties (~16, spk-bound), and cargo tests (17 flags):
+cargo tests are the executable truth; each layer stays total *within*
+itself (`ah check --run-tests`; `spk lint`), cross-layer 1:1 is
+explicitly not required (`rule-set` and `prose-is-never-inspected` are
+property-less; `duplicate_id_fires` is contract-less; coverage
+obligations bundle). The `rule-set` contract is the registry of truth
+for the rule inventory; when this prose disagrees with it, the prose is
+amended in the same commit. Drift alarm = the existing gate stack; no
+new correspondence linter at v1.
+
+### D12 — Kernel severity discipline at the format layer
+
+Every lint finding is class 4 (structural) → exit 4; zero findings →
+exit 0. Unparseable *input* (broken table, malformed frontmatter) is
+exit 2 — parse failure, not a finding. An unparseable cell in an
+invariant-bearing column (Judges, Implements, In/Out) is a class-4
+finding naming the row — the row-shape invariant cannot be proven. No
+advisory channel at v1; the kernel's class-6 slot (UnreachableTerminal
+precedent) is reserved for a future rule that earns it. The earlier
+"lint warns on unparseable cells" risk note meant fail-loud — resolved
+here as labeled findings, never soft passes.
+
+### D13 — merge accepts markdown, emits TOML
+
+v1 `merge` compiles markdown inputs and emits merged TOML exactly as
+the kernel does today. Markdown→markdown output needs table splicing —
+deferred with cross-file links to v0.2. Merge is composition, not
+authoring.
+
+### D14 — Roadmap ticket pruned at archive time
+
+heaven-j1l loses "markdown authoring format" (shipped here) when this
+change archives; retains prob solver, extract, PNML, harness-hook
+enforcement, DoctorCheck integration. Reordering those by leverage is
+the v0.2 focus conversation — separate session.
+
+### D15 — CI dogfoods the product, not the process
+
+`just ci` runs `heaven lint` + `heaven check` on
+`examples/skills/verification/SKILL.md` as repo gates — the 4.2
+equivalence test doubles as a smoke gate the README can cite ("this
+repo's CI runs heaven on its own skill"). The five fixture skills stay
+cargo-internal. Heaven's own dev workflow is *not* modeled as a skill
+at v1 — it would duplicate wai's tdd-ro5 pipeline contract (two sources
+of truth for one process, the exact anti-pattern this format kills);
+revisit only if harness-hook enforcement makes the pipeline a heaven
+consumer.
+
 ## Open questions
 
-- Should `merge` accept two SKILL.md files and emit a merged SKILL.md?
-  v1: accept markdown, emit TOML (merged markdown needs table splicing —
-  deferred with cross-file links in v0.2).
-- EARS pattern set: adopt specodelic's five patterns verbatim (likely —
-  fleet consistency beats local taste).
+- ~~merge output format~~ → resolved (D13).
+- ~~EARS pattern set~~ → resolved (D10).
+- Admission criteria for an advisory-class (class-6) lint rule — argued
+  when a genuine smell rule appears, not before.

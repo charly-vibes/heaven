@@ -5,31 +5,15 @@
       "rule_key": "function_lines_max",
       "role": "app",
       "area": "src",
-      "count": 42,
+      "count": 49,
       "distinct_files": 6,
-      "distinct_days": 1
-    },
-    {
-      "rule_key": "cognitive_max",
-      "role": "app",
-      "area": "src",
-      "count": 24,
-      "distinct_files": 4,
       "distinct_days": 1
     },
     {
       "rule_key": "mut_ratio",
       "role": "app",
       "area": "src",
-      "count": 24,
-      "distinct_files": 4,
-      "distinct_days": 1
-    },
-    {
-      "rule_key": "nesting_max",
-      "role": "app",
-      "area": "src",
-      "count": 24,
+      "count": 28,
       "distinct_files": 4,
       "distinct_days": 1
     },
@@ -37,7 +21,7 @@
       "rule_key": "abc_max",
       "role": "app",
       "area": "src",
-      "count": 24,
+      "count": 28,
       "distinct_files": 4,
       "distinct_days": 1
     },
@@ -45,7 +29,23 @@
       "rule_key": "cyclomatic_max",
       "role": "app",
       "area": "src",
-      "count": 24,
+      "count": 28,
+      "distinct_files": 4,
+      "distinct_days": 1
+    },
+    {
+      "rule_key": "cognitive_max",
+      "role": "app",
+      "area": "src",
+      "count": 28,
+      "distinct_files": 4,
+      "distinct_days": 1
+    },
+    {
+      "rule_key": "nesting_max",
+      "role": "app",
+      "area": "src",
+      "count": 28,
       "distinct_files": 4,
       "distinct_days": 1
     }

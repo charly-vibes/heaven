@@ -1,5 +1,5 @@
 id = "non-ears-statement-is-rejected-at-the-format-layer"
-description = "non-EARS statement rejected, exit 4"
+description = "non-ears-statement-is-rejected-at-the-format-layer: lint_non_ears_statement_fires — exit 4; frontmatter_valid witness lists accepted EARS shapes"
 archetype = "SA"
 status = "active"
 superseded_by = ""

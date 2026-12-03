@@ -1,5 +1,5 @@
 id = "det-without-expected-exit-is-a-row-level-format-error"
-description = "det without expect_exit rejected, exit 4"
+description = "det-without-expected-exit-is-a-row-level-format-error: lint_det_without_expect_exit_fires — exit 4; row_shape"
 archetype = "SA"
 status = "active"
 superseded_by = ""

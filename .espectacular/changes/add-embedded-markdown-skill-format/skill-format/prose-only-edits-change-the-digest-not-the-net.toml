@@ -1,5 +1,5 @@
 id = "prose-only-edits-change-the-digest-not-the-net"
-description = "prose edit changes digest only"
+description = "prose-only-edits-change-the-digest-not-the-net: compile_prose_edit_keeps_net — net body unchanged, digest changes"
 archetype = "SA"
 status = "active"
 superseded_by = ""

@@ -30,7 +30,9 @@ The Transitions table SHALL carry, per row: ID, Kind, In,
 Out, Expect exit, Judges, p, Guard, Step, and Implements. The In and Out
 cells hold comma-separated place IDs; Guard holds prose or `[[REQ-id]]`
 citations; Step cites the prose anchor teaching the step; Implements
-cites the Requirements the transition enforces.
+cites the Requirements the transition enforces. Conditional cells are
+required by Kind and em-dash elsewhere: Expect exit on `det` rows,
+Judges on `sem` rows, `p` on `prob` rows.
 
 #### Scenario: Multi-input synchronization needs no arcs table
 
@@ -43,6 +45,30 @@ cites the Requirements the transition enforces.
 - **WHEN** a Transitions row omits a required column value (e.g. no Step
   citation)
 - **THEN** lint reports a row-shape finding naming the row ID and column
+
+### Requirement: Every table's schema is fixed
+
+The Places table SHALL carry columns ID, Token type, Initial, Evidence,
+and Description; Ports: ID, Role, Capacity, Description; Scenarios: ID,
+Given, When, Then, But, and Verifies; Resources: ID, Role, Reference,
+and Description. A known table with an unknown column is a format
+error, never a warning. The fixed table set is always present —
+header-only tables are valid where the machine is unused — never
+omitted.
+
+#### Scenario: Unknown column in a known table is a format error
+
+- **WHEN** a row of a known table declares a column outside that
+  table's fixed schema
+- **THEN** lint reports a `row_shape` finding naming the table, row ID,
+  and offending column, and exits 4
+
+#### Scenario: Header-only tables are valid
+
+- **WHEN** a skill uses no ports or external resources and its Ports
+  and Resources tables carry only the header row
+- **THEN** lint and compile succeed — table presence is mandatory, rows
+  are not
 
 ### Requirement: Vocabularies are closed sets
 
@@ -67,10 +93,13 @@ columns in known tables are format errors, never warnings.
 
 ### Requirement: Stable IDs join prose and tables
 
-Row IDs and prose anchors (`**[REQ-001]**`, `### [STEP-002] Run preflight`)
-SHALL be unique across the file, and every `[[...]]` reference SHALL
-resolve to a declared row or anchor. A Guard or Step pointing at an
-undeclared ID is a referential-integrity finding, never silently kept.
+Row IDs and prose anchors (`**[REQ-001]**`, `### [STEP-002] Run preflight`,
+`<a id="report-template"></a>`) SHALL be unique across the file, and every
+`[[...]]` reference SHALL resolve to a declared row or anchor. A Guard or
+Step pointing at an undeclared ID is a referential-integrity finding,
+never silently kept. A Resource Reference cell of the form `#anchor`
+SHALL resolve to a declared anchor; dangling `#anchor` references are
+`total_refs` findings.
 
 #### Scenario: Dangling reference is a finding
 
@@ -87,18 +116,23 @@ undeclared ID is a referential-integrity finding, never silently kept.
 
 ### Requirement: Format linter with kernel-discipline findings
 
-`heaven lint <SKILL.md>` SHALL run the named format rules over the file's
-structure — never inspecting rationale prose — reporting findings with
-kind, epistemic label, and witness. Exit codes: 0 clean; 4 malformed
-shape; 3 contract violation (provenance/gate findings surfaced from the
-compiled net); 2 usage.
+`heaven lint <SKILL.md>` SHALL run the named format rules over the
+file's structure — never inspecting rationale prose — reporting
+findings with kind, epistemic label, and witness. Exit codes: 0 clean;
+4 malformed shape; 2 usage (parse failures short-circuit before any
+rule runs; non-markdown input is refused with a hint naming `check`).
+Kernel-level findings are never lint findings — on the markdown path
+they surface through `check`, which lints first.
 
 #### Scenario: Rule set
 
 - **WHEN** lint runs on any skill file
 - **THEN** the executed rule set is exactly: frontmatter_valid,
-  unique_id, total_refs, closed vocabularies, step_anchors,
-  resource_roles, coverage — each reported under its own rule name
+  unique_id, total_refs, vocab, row_shape, step_anchors, resource_roles,
+  coverage — each reported under its own rule name in the finding's
+  kind. Layer constraint ids (e.g. `code_blocks_inventoried`) are
+  spec-model identities joined to rules by the contracts, never a
+  second rule registry.
 
 #### Scenario: Prose is never inspected
 
@@ -119,6 +153,13 @@ compiled net); 2 usage.
   cites a Requirement it Implements
 - **THEN** lint reports a `coverage` finding — semantic contracts need
   behavior examples
+
+#### Scenario: Malformed input is a parse failure
+
+- **WHEN** the input has a broken table row or frontmatter that is not
+  valid YAML
+- **THEN** lint exits 2 with a parse-failure envelope naming the line —
+  no rule runs on unparseable structure
 
 #### Scenario: Coverage obligations
 
@@ -157,8 +198,9 @@ Exit-code and envelope contracts of v0.1 are unchanged.
 
 - **WHEN** `heaven check skill.md` and `heaven check compiled.toml` run on
   corresponding inputs
-- **THEN** both report the same outcome, states, and findings modulo
-  finding witnesses carrying markdown row IDs
+- **THEN** both report byte-identical results — same outcome, states,
+  and findings (kind, label, witness) — because compilation preserves
+  row IDs as the net's place and transition names
 
 #### Scenario: Honest UNKNOWN passes through compilation
 
