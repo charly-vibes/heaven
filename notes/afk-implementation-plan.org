@@ -87,6 +87,9 @@ ticket per session (context discipline).
 - Kernel v0.1 frozen as compile target: exit contract 0/3/4/6/2; TOML stays
   interchange. Lint reads structure, never prose; lint exit contract 0/4/2.
 - Compile preserves row IDs => byte-identical md==toml findings.
-- lefthook absent: beads pre-commit hook chained at .beads/hooks/pre-commit;
-  pretender gate chained after it. Not an AFK blocker.
+- Gates wired 2026-12-03 via `ddl init --gates` (idempotent): lefthook pre-commit
+  runs sad check, bd hooks, ah check, pretender gate, spk lint; pre-push runs
+  ah check. Beads stamped `no-db: true` — .beads/issues.jsonl is the source of
+  truth; after ANY bd change: `bd export -o .beads/issues.jsonl && git add -f
+  .beads/issues.jsonl && git commit`.
 - Verification anchor for prob solver: 0.874329 (research conv 3c25ea53).

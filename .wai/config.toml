@@ -2,8 +2,8 @@ plugins = []
 
 [project]
 name = "heaven"
-version = "2026.12.1"
+version = "2026.11.17"
 description = ""
-tool_commit = "23db9e9"
+tool_commit = "5a9a135"
 
 [llm]
