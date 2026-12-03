@@ -63,8 +63,17 @@ ticket per session (context discipline).
    `lane=afk` tickets (`bd show <id>`): design-lane tickets (heaven-i35,
    heaven-lnm) are out of AFK scope — heaven-lnm is additionally HITL-gated.
 3. *Pipeline:* `wai pipeline current --json`; if none active for this work,
-   `wai pipeline start tdd-ro5 --topic="<ticket>"`. RED precedes production
-   edits; refactor lands in separate commits.
+   `wai pipeline start tdd-ro5 --topic="<ticket>"` — 9 steps: orient, plan,
+   red, green, refactor, ro5u-review, fix-review, quality-ledger, ship-close.
+   Each ticket carries a PIPELINE note (`bd show <id>`) encoding its
+   RED/GREEN test shapes and start command. RED precedes production edits;
+   refactor lands in separate commits. Gates inside the pipeline:
+   ro5u-review max_critical=0; green/refactor/fix-review/ship-close run the
+   tests-pass oracle. *ship-close is a HUMAN checkpoint* (`wai pipeline
+   approve` after reviewing ship evidence): an AFK run parks there per the
+   stop conditions once all oracles are green and its work is pushed; the
+   next session runs `wai pipeline approve` and closes the pipeline. Umbrella
+   heaven-j1l is never pipeline-started (closes last).
 4. *Execute:* work the change's tasks.md top-down, ticking `- [x]` as slices
    land. For propose-first tickets: `openspec propose` (validate --strict),
    then implement from the new change; update THIS plan's table afterward.
