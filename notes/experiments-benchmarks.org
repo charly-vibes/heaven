@@ -32,6 +32,17 @@ prob = 0.874329 (hand-verified).
 family, docx/pptx, skill-creator, planning-with-files); 70-row test register
 (chatgpt conv §1 — must be reconstructed from transcript into CSV; not on disk).
 
+**Elaborated contracts**: six full EDN SkillNet contract blocks in conv
+6b0fa884 (lines 1967/2395/2551/2742/2954/3172): deployment-health,
+RPI plan-staleness, antithesis-setup inconclusive-verification, Hamel
+evaluator-change-after-validation, Claude-API missing-credentials, renew
+claim-conflict. Near-ready translation source for fixtures.
+
+**Tiers (vocabulary used everywhere below)**:
+- =T1= canonical five + glued-4 — hand-verified properties, 100% oracle coverage
+- =T2= family-representative fleet (~25 skills, family-stratified from the register) — contract-derived properties
+- =T3= corpus fleet (118 SKILL.md vendored at pinned SHAs) — automatic checks only (lint/compile/parse-failure/equivalence), no hand properties
+
 **Per-family first-test lists (6b0fa884 §2)**: Antithesis ×10 (missing
 prereq, invalid harness, unvalidated launch, denied launch, exhausted budget,
 concurrency limit, stale run ID, mutation→assertion, surviving mutant,
@@ -49,8 +60,8 @@ error propagation); provider/credential gates (mock creds only, never live).
 | ID | Experiment | Input | Oracle | Metric / pass |
 |----+------------+-------+--------+---------------|
 | E1 | Guarantee verification | 5 canonical nets (TOML) | kernel check: target state unreachable w/o precondition (6b107020 §3) | exit 0, 0 findings, per-skill |
-| E2 | Violation detection recall | mutant corpus: drop guard arc / bypass gate / remove drain (budget) / skip approval / forge evidence — × 5 skills + family first-tests as scenarios | expected finding class per mutant (3/4/6 taxonomy) | detection rate ≥ 1.0 on seeded mutants; per-class breakdown |
-| E3 | Prob-solver accuracy | glued-4 net + per-skill compositions with declared p | 0.874329 hand calculation (3c25ea53) | \|computed − hand\| < 1e-6; scales via B1 |
+| E2 | Violation detection recall | mutant corpus: drop guard arc / bypass gate / remove drain (budget) / skip approval / forge evidence — × T1 skills + family first-tests as scenarios. HELD-OUT set: unseeded family scenarios scored separately | expected finding class per mutant (3/4/6 taxonomy) | detection rate per set; FALSE-POSITIVE control: all clean T1 nets must exit 0 (FP rate reported alongside; suite fails on any clean-net finding) |
+| E3 | Prob-solver accuracy | glued-4 net + per-skill compositions with declared p | 0.874329 hand calculation (3c25ea53) | relative tolerance ≤ 1e-9 × state count (absolute 1e-6 at T1 sizes; banded at B1 scales) |
 | E4 | Replay/gate decision correctness | synthesized logs per canonical net: compliant, skipped step, forged evidence, retry-no-budget, truncated/dup seq-num | expected exit/class per log | decision accuracy 100% on seeded logs |
 | E5 | Extract round-trip | 118-file SKILL.md corpus → extract → compile → check | lint-fail rate + md≡toml finding equivalence | parse-failure histogram; equivalence 100% on compilable files (needs ll0+v26) |
 | E6 | Outcome-unknown semantics | renew scenarios: unknown claim response | REQ-12/13: unknown lands in reconciliation place, never success/failure | net proves it (feeds heaven-78l design) |
@@ -78,9 +89,38 @@ benches for B1-B4; integration runner for E1-E4).
 
 | Ticket | Scope |
 |--------+-------|
-| heaven-nq4 | E1+E2 fixtures: 5 canonical nets + glued-4 + mutant manifest w/ expected findings (TOML path — works on kernel v0.1 today) |
-| heaven-xes | Harness: E1-E4 runner + B1-B4 cargo benches + report table (blocked-by heaven-nq4) |
+| heaven-nq4 | E1+E2 fixtures: 5 canonical nets + glued-4 + mutant manifest w/ expected findings (TOML path — works on kernel v0.1 today). Renew net scope: REQ-10/11/14/15 ONLY — REQ-12/13 are NOT expressible in v0.1 (det transitions are binary; outcome-unknown = heaven-78l) and stay in E6/78l |
+| heaven-xes | Harness: E1-E4 runner + B1-B4 cargo benches + report table (blocked-by heaven-nq4). B2 is a gated step: active only after ll0+v26 land |
+| heaven-syb | STAGE 2A: translate the six elaborated EDN contracts (6b0fa884) to TOML; adds deployment-health as a 6th canonical-family net |
+| heaven-6st | STAGE 2B: corpus acquisition — re-clone skills.sh top-25 repos (8 repos, ~118 files) at PINNED SHAs into tests/fixtures/vendor/ + license/attribution check + hash manifest |
+| heaven-tm0 | STAGE 2C: register reconstruction — 70-row CSV from 6b0fa884 transcript + family-stratified T2 selection (~25 skills) with published selection criteria |
 | heaven-pzq | E3 oracles live here (0.874329 already noted) |
 | heaven-v26 + heaven-ll0 | E5 corpus round-trip (118-file corpus fixture for ll0 5.2) |
 | heaven-78l | E6 renew REQ-12/13 semantics as design input |
 | heaven-fxh | retry-no-budget mutant is E2's class-6 case → cross-check detector |
+
+* Stage 2 — broadening (T2/T3 fleet)
+
+Path from 5 hand-verified skills to corpus scale, in dependency order:
+
+1. *2C register first* (oio): reconstruct the 70-row register + tier
+   classification + T2 selection manifest (~25 skills, family-stratified:
+   antithesis/hamel/humanlayer/adapters/provider weighted by the conv's
+   "good P2 candidate" traits — explicit ordering, preconditions, budgets,
+   artifact handoffs). Selection criteria committed in the manifest.
+2. *2B acquisition* (4es): vendor T3 corpus at pinned SHAs; record
+   acquired-count in every B2/E5 report (3 of top-25 were never cloned —
+   normalize per acquired set, never assume 118).
+3. *2A contracts* (8qk): six EDN blocks → TOML; deploy-health joins T1;
+   the other five become elaborated variants of canonical nets (T2 seeds).
+4. *Experiments scale*: E1/E2 gain tier columns (T1 = hand oracle, T2 =
+   contract-derived expectation, T3 = lint/compile/equivalence only); E2
+   detection-rate reported per tier — recall vs tier is itself a benchmark
+   finding (B5).
+5. *Benches scale*: B2 throughput and E5 round-trip run the vendored corpus;
+   B1 k-scaling unchanged; B5 (new) detection-vs-tier report.
+
+Reviewer verdict applied (rule-of-5 2026-12-03, TypeSafe-verified):
+CORR-001 verified (renew scope split), CORR-002 verified-direction
+(REVIEW_REQUIRED — FP control + held-out set adopted), CORR-003/004 and
+EDGE-001/002/003 adopted, CLAR-001 tiers adopted.

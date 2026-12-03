@@ -28,6 +28,9 @@ and explicit stop conditions.
 | GHA workflow for just ci             | n/a (mechanical)                     | heaven-22l   | yes       |
 | Skill fixtures (catitas corpus E1/E2)| notes/experiments-benchmarks.org     | heaven-nq4   | yes       |
 | Experiment runner + benches          | notes/experiments-benchmarks.org     | heaven-xes   | yes       |
+| Stage 2A EDN contract translation    | notes/experiments-benchmarks.org     | heaven-syb   | yes       |
+| Stage 2B corpus acquisition (T3)     | notes/experiments-benchmarks.org     | heaven-6st   | yes       |
+| Stage 2C register + T2 selection     | notes/experiments-benchmarks.org     | heaven-tm0   | yes       |
 | v0.2 umbrella                      | n/a                                  | heaven-j1l   | closes last |
 
 heaven-tgd closed as dup of heaven-ll0 (2026-12-03). heaven-lgv (e2e-seam)
@@ -39,7 +42,7 @@ already closed; task 4.1 of 3tt is satisfied on that point.
 2. heaven-3tt  (after bhq)
 3. heaven-ll0  (after 3tt + bhq)
 4. heaven-cri, heaven-v26, heaven-8l9, heaven-nq4 (after ll0/bhq per graph); heaven-fxh, heaven-78l, heaven-pzq, heaven-qzj, heaven-2hp, heaven-xes (after 3tt/nq4)
-5. heaven-i35 (PBT spike, any time; design lane) · heaven-teg (any time; independent)
+5. heaven-i35 (PBT spike, any time; design lane) · heaven-teg (any time; independent) · heaven-syb/6st/tm0 (stage-2 fleet, after bhq)
 6. heaven-j1l  (umbrella; closes when all children close)
 
 `bd ready` at any moment yields exactly the runnable set. Run strictly one
