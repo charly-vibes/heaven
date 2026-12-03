@@ -1,0 +1,71 @@
+id,skill_name,family,kind,priority,provenance,provenance_note
+SK-001,improve-claude-md,HumanLayer,individual,P1,transcript-verbatim,
+SK-002,narrow-react-prop-types,HumanLayer,individual,P1,transcript-verbatim,
+SK-003,build-iterated-agentic-loop,HumanLayer,individual,P1,transcript-verbatim,
+SK-004,design-control-loop,HumanLayer,individual,P1,transcript-verbatim,
+SK-005,show-me,HumanLayer,individual,P1,transcript-verbatim,
+SK-006,rpi,HumanLayer,individual,P1,transcript-verbatim,
+SK-007,visual-pr,HumanLayer,individual,P1,transcript-verbatim,
+SK-008,antithesis-documentation,Antithesis,individual,P0,transcript-verbatim,
+SK-009,antithesis-research,Antithesis,individual,P0,transcript-verbatim,
+SK-010,antithesis-setup,Antithesis,individual,P0,transcript-verbatim,
+SK-011,antithesis-setup-k8s,Antithesis,individual,P0,transcript-verbatim,
+SK-012,antithesis-triage,Antithesis,individual,P0,transcript-verbatim,
+SK-013,antithesis-workload,Antithesis,individual,P0,transcript-verbatim,
+SK-014,antithesis-debug,Antithesis,individual,P0,transcript-verbatim,
+SK-015,antithesis-launch,Antithesis,individual,P0,transcript-verbatim,
+SK-016,antithesis-mutation-testing,Antithesis,individual,P0,transcript-verbatim,
+SK-017,antithesis-review-inputs,Antithesis,individual,P0,transcript-verbatim,
+SK-018,antithesis-feature-workload,Antithesis,individual,P0,transcript-verbatim,
+SK-019,antithesis-skills-feedback,Antithesis,individual,P0,transcript-verbatim,
+SK-020,antithesis-query-logs,Antithesis,individual,P0,transcript-verbatim,"related candidate: referenced by antithesis-triage, absent from the 12-skill installer list (report S5.2)"
+SK-021,evals-start,AI Evals / Hamel Husain,individual,P0,transcript-verbatim,
+SK-022,eval-audit,AI Evals / Hamel Husain,individual,P0,transcript-verbatim,
+SK-023,error-discovery,AI Evals / Hamel Husain,individual,P0,transcript-verbatim,
+SK-024,generate-synthetic-data,AI Evals / Hamel Husain,individual,P0,transcript-verbatim,
+SK-025,write-code-eval,AI Evals / Hamel Husain,individual,P0,transcript-verbatim,
+SK-026,write-judge-prompt,AI Evals / Hamel Husain,individual,P0,transcript-verbatim,
+SK-027,validate-evaluator,AI Evals / Hamel Husain,individual,P0,transcript-verbatim,
+SK-028,evaluate-rag,AI Evals / Hamel Husain,individual,P0,transcript-verbatim,
+SK-029,build-review-interface,AI Evals / Hamel Husain,individual,P0,transcript-verbatim,
+SK-030,llm-cmd,Simon Willison / llm ecosystem,individual,P1,transcript-verbatim,
+SK-031,llm-jq,Simon Willison / llm ecosystem,individual,P1,transcript-verbatim,
+SK-032,llm-fragments-reader,Simon Willison / llm ecosystem,individual,P1,transcript-verbatim,
+SK-033,llm-mcp-client,Simon Willison / llm ecosystem,adapter,P1,transcript-verbatim,plugin/adapter stratum per report S2.5 (llm-mcp-client = LLM plugin); excluded from Agent Skill denominator
+SK-034,llm-tools-edit,Simon Willison / llm ecosystem,adapter,P1,transcript-verbatim,plugin/adapter stratum per report S2.5 (llm-tools-edit = LLM plugin); excluded from Agent Skill denominator
+SK-035,llm-echo,Simon Willison / llm ecosystem,individual,P1,transcript-verbatim,
+SK-036,llm-openrouter,Simon Willison / llm ecosystem,individual,P1,transcript-verbatim,
+SK-037,llm-anthropic,Simon Willison / llm ecosystem,individual,P1,transcript-verbatim,
+SK-038,llm-gemini,Simon Willison / llm ecosystem,individual,P1,transcript-verbatim,
+SK-039,llm-mlx,Simon Willison / llm ecosystem,individual,P1,transcript-verbatim,
+SK-040,llm-mistral,Simon Willison / llm ecosystem,individual,P1,transcript-verbatim,
+SK-041,claude-code-publish,Simon Willison / llm ecosystem,individual,P1,transcript-verbatim,
+SK-042,claude-api,Provider / credentials,individual,P0,transcript-verbatim,
+SK-043,openai-platform-api-key,Provider / credentials,individual,P0,transcript-verbatim,
+SK-044,openrouter-model-provider-skills,Provider / credentials,individual,P0,transcript-verbatim,"family placeholder, not one pinned skill (report S5.3)"
+SK-045,provider-switch-example,Provider / credentials,individual,P0,transcript-verbatim,
+SK-046,commit,charly-vibes / incitaciones — frequently used,individual,P0,transcript-verbatim,
+SK-047,rule-of-5-universal,charly-vibes / incitaciones — frequently used,individual,P0,transcript-verbatim,
+SK-048,tdd,charly-vibes / incitaciones — frequently used,individual,P0,transcript-verbatim,
+SK-049,issue-review,charly-vibes / incitaciones — frequently used,individual,P0,transcript-verbatim,
+SK-050,debug,charly-vibes / incitaciones — frequently used,individual,P0,transcript-verbatim,
+SK-051,create-issues,charly-vibes / incitaciones — frequently used,individual,P0,transcript-verbatim,
+SK-052,create-handoff,charly-vibes / incitaciones — frequently used,individual,P0,transcript-verbatim,
+SK-053,grill-me,charly-vibes / incitaciones — frequently used,individual,P0,transcript-verbatim,
+SK-054,doc-link-verifier,charly-vibes / incitaciones — frequently used,individual,P0,transcript-verbatim,
+SK-055,review-documentation,charly-vibes / incitaciones — frequently used,individual,P0,transcript-verbatim,
+SK-056,whisper,charly-vibes / incitaciones — session lifecycle,individual,P0,transcript-verbatim,
+SK-057,next,charly-vibes / incitaciones — session lifecycle,individual,P0,transcript-verbatim,
+SK-058,park,charly-vibes / incitaciones — session lifecycle,individual,P0,transcript-verbatim,
+SK-059,close,charly-vibes / incitaciones — session lifecycle,individual,P0,transcript-verbatim,
+SK-060,renew,charly-vibes / incitaciones — session lifecycle,individual,P0,transcript-verbatim,
+SK-061,grilling,Earlier benchmark skills,unresolved,P0,transcript-verbatim,"benchmark label; repository, pinned version and entrypoint absent from register (report S5.4)"
+SK-062,agent-browser,Earlier benchmark skills,unresolved,P0,transcript-verbatim,"benchmark label; repository, pinned version and entrypoint absent from register (report S5.4)"
+SK-063,lark-approval,Earlier benchmark skills,unresolved,P0,transcript-verbatim,"benchmark label; repository, pinned version and entrypoint absent from register (report S5.4)"
+SK-064,diagnosing-bugs,Earlier benchmark skills,unresolved,P0,transcript-verbatim,"benchmark label; repository, pinned version and entrypoint absent from register (report S5.4)"
+SK-065,antithesis-research→antithesis-setup→antithesis-workload,Derived workflow benchmarks,composed,P0,transcript-verbatim,composed chain of register-named skills; no standalone source artifact (register finding: tests handoffs/joins/freshness/state continuity)
+SK-066,evals-start→error-discovery→write-code-eval,Derived workflow benchmarks,composed,P0,transcript-verbatim,composed chain of register-named skills; no standalone source artifact (register finding: tests handoffs/joins/freshness/state continuity)
+SK-067,whisper→renew→work→park→resume,Derived workflow benchmarks,composed,P0,transcript-verbatim,composed chain of register-named skills; no standalone source artifact (register finding: tests handoffs/joins/freshness/state continuity)
+SK-068,skill-source→distilled-runtime→validate→publish,Derived workflow benchmarks,composed,P0,transcript-verbatim,composed chain of register-named skills; no standalone source artifact (register finding: tests handoffs/joins/freshness/state continuity)
+SK-069,declared-process→observed-trace→conformance-check,Derived workflow benchmarks,composed,P0,transcript-verbatim,composed chain of register-named skills; no standalone source artifact (register finding: tests handoffs/joins/freshness/state continuity)
+SK-070,skill-change-or-model-change→rerun-evals→regression-verdict,Derived workflow benchmarks,composed,P0,transcript-verbatim,composed chain of register-named skills; no standalone source artifact (register finding: tests handoffs/joins/freshness/state continuity)

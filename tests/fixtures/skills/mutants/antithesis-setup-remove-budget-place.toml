@@ -1,0 +1,55 @@
+# MUTANT remove-drain: budget/drain place deleted, arcs still reference it.
+# Antithesis setup (prereq → harness → verified launch → ready).
+# Guarantee: `ready` is unreachable without successful verification — `ready`
+# is gated on the `launch_verified` prior and its only producer
+# (`finalize_ready`) consumes the guard arc from `launch_verified`.
+[net]
+name = "antithesis-setup"
+version = "0.1.0"
+terminal = ["ready"]
+
+[net.initial]
+prereq = 1
+launch_budget = 1
+
+[place.prereq]
+capacity = 1
+[place.harness_ok]
+capacity = 1
+[place.launch_verified]
+capacity = 1
+[place.harness_report]
+capacity = 1
+evidence = true
+[place.ready]
+capacity = 1
+gate = { requires_prior = "launch_verified" }
+[transition.poll_prereq]
+kind = "det"
+expect_exit = 0
+in = ["prereq"]
+out = ["prereq"]
+
+[transition.setup_harness]
+kind = "det"
+expect_exit = 0
+in = ["prereq"]
+out = ["prereq", "harness_ok"]
+
+[transition.verify_launch]
+kind = "det"
+expect_exit = 0
+in = ["harness_ok"]
+out = ["harness_ok", "launch_verified", "harness_report"]
+
+[transition.finalize_ready]
+kind = "det"
+expect_exit = 0
+in = ["launch_verified"]
+out = ["ready"]
+
+[transition.exhaust_launch]
+kind = "det"
+expect_exit = 0
+in = ["launch_budget"]
+out = []

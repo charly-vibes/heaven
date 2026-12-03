@@ -15,21 +15,32 @@ name = "glued-4"
 version = "0.1.0"
 terminal = ["verified"]
 
+[net.initial]
+task = 1
+
 [place.task]
+capacity = 1
 [place.red]
+capacity = 1
 [place.tests_green]
 evidence = true
 capacity = 1
 [place.tests_green.port]
 role = "io"
 [place.self_claim]
+capacity = 1
 [place.self_claim.port]
 role = "io"
 [place.stage1_ok]
+capacity = 1
 [place.review_ok]
+capacity = 1
 [place.branch_clean]
+capacity = 1
 [place.merged]
+capacity = 1
 [place.verified]
+capacity = 1
 gate = { requires_prior = "tests_green" }
 [place.verified.port]
 role = "io"

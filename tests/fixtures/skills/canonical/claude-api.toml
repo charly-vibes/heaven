@@ -8,15 +8,25 @@ name = "claude-api"
 version = "0.1.0"
 terminal = ["submitted"]
 
+[net.initial]
+client = 1
+retry_budget = 1
+
 [place.client]
+capacity = 1
 [place.credentials]
+capacity = 1
 evidence = true
 [place.request_validated]
+capacity = 1
 [place.submitted]
+capacity = 1
 gate = { requires_prior = "credentials" }
 [place.api_response]
+capacity = 1
 evidence = true
 [place.retry_budget]
+capacity = 1
 # Drain place: spent retries leave the net (retry-no-budget removes it).
 
 [transition.poll_client]

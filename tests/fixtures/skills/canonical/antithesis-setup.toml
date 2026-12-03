@@ -7,14 +7,24 @@ name = "antithesis-setup"
 version = "0.1.0"
 terminal = ["ready"]
 
+[net.initial]
+prereq = 1
+launch_budget = 1
+
 [place.prereq]
+capacity = 1
 [place.harness_ok]
+capacity = 1
 [place.launch_verified]
+capacity = 1
 [place.harness_report]
+capacity = 1
 evidence = true
 [place.ready]
+capacity = 1
 gate = { requires_prior = "launch_verified" }
 [place.launch_budget]
+capacity = 1
 # Drain place: spent launch attempts leave the net (retry-no-budget removes it).
 
 [transition.poll_prereq]

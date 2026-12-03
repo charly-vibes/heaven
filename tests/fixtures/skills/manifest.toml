@@ -1,0 +1,361 @@
+# heaven-nq4 skill fixtures manifest (E1/E2).
+# One row per fixture: fixture path, family, expected exit, expected classes.
+# Paths are repo-relative. `command` is the kernel subcommand; `budget`
+# overrides the check state budget. Classes use FindingKind kebab-case
+# (exit classes: violation=3, malformed=4, hypothesis=6).
+# Budget-exhaustion rows run the CLEAN canonical net with budget = 2:
+# BudgetHit reports no findings -> exit 0 (UNKNOWN), never a false deadlock.
+
+[[fixture]]
+path = "tests/fixtures/skills/canonical/humanlayer-rpi.toml"
+family = "humanlayer"
+role = "canonical"
+command = "check"
+expected_exit = 0
+expected_classes = []
+note = "clean E1 net (61 states)"
+
+[[fixture]]
+path = "tests/fixtures/skills/canonical/antithesis-setup.toml"
+family = "antithesis"
+role = "canonical"
+command = "check"
+expected_exit = 0
+expected_classes = []
+note = "clean E1 net (14 states)"
+
+[[fixture]]
+path = "tests/fixtures/skills/canonical/hamel-evaluator.toml"
+family = "hamel"
+role = "canonical"
+command = "check"
+expected_exit = 0
+expected_classes = []
+note = "clean E1 net (143 states)"
+
+[[fixture]]
+path = "tests/fixtures/skills/canonical/claude-api.toml"
+family = "claude-api"
+role = "canonical"
+command = "check"
+expected_exit = 0
+expected_classes = []
+note = "clean E1 net (242 states)"
+
+[[fixture]]
+path = "tests/fixtures/skills/canonical/incitaciones-renew.toml"
+family = "renew"
+role = "canonical"
+command = "check"
+expected_exit = 0
+expected_classes = []
+note = "clean E1 net (4841 states)"
+
+[[fixture]]
+path = "tests/fixtures/skills/canonical/glued-4.toml"
+family = "glued"
+role = "canonical"
+command = "check"
+expected_exit = 0
+expected_classes = []
+note = "glued-4 reference net"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/humanlayer-rpi-drop-guard-arc.toml"
+family = "humanlayer"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["gate-violation"]
+seed = "drop-guard-arc"
+note = "implement:implemented"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/humanlayer-rpi-bypass-gate.toml"
+family = "humanlayer"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["gate-violation"]
+seed = "bypass-gate"
+note = "backdoor:implemented"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/humanlayer-rpi-forge-evidence.toml"
+family = "humanlayer"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["forged-evidence"]
+seed = "forge-evidence"
+note = "run_tests"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/humanlayer-rpi-skip-approval.toml"
+family = "humanlayer"
+role = "mutant"
+command = "check"
+expected_exit = 6
+expected_classes = ["unreachable-terminal"]
+seed = "skip-approval"
+note = "implemented"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/humanlayer-rpi-remove-budget-place.toml"
+family = "humanlayer"
+role = "mutant"
+command = "check"
+expected_exit = 4
+expected_classes = ["dangling-arc"]
+seed = "remove-budget-place"
+note = "exhaust_iteration->iteration_budget"
+
+[[fixture]]
+path = "tests/fixtures/skills/canonical/humanlayer-rpi.toml"
+family = "humanlayer"
+role = "budget-exhaustion"
+command = "check"
+expected_exit = 0
+expected_classes = []
+budget = 2
+note = "tiny budget -> BudgetHit -> honest UNKNOWN (exit 0), never false deadlock"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/antithesis-setup-drop-guard-arc.toml"
+family = "antithesis"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["gate-violation"]
+seed = "drop-guard-arc"
+note = "finalize_ready:ready"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/antithesis-setup-bypass-gate.toml"
+family = "antithesis"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["gate-violation"]
+seed = "bypass-gate"
+note = "backdoor:ready"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/antithesis-setup-forge-evidence.toml"
+family = "antithesis"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["forged-evidence"]
+seed = "forge-evidence"
+note = "verify_launch"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/antithesis-setup-skip-approval.toml"
+family = "antithesis"
+role = "mutant"
+command = "check"
+expected_exit = 6
+expected_classes = ["unreachable-terminal"]
+seed = "skip-approval"
+note = "ready"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/antithesis-setup-remove-budget-place.toml"
+family = "antithesis"
+role = "mutant"
+command = "check"
+expected_exit = 4
+expected_classes = ["dangling-arc"]
+seed = "remove-budget-place"
+note = "exhaust_launch->launch_budget"
+
+[[fixture]]
+path = "tests/fixtures/skills/canonical/antithesis-setup.toml"
+family = "antithesis"
+role = "budget-exhaustion"
+command = "check"
+expected_exit = 0
+expected_classes = []
+budget = 2
+note = "tiny budget -> BudgetHit -> honest UNKNOWN (exit 0), never false deadlock"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/hamel-evaluator-drop-guard-arc.toml"
+family = "hamel"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["gate-violation"]
+seed = "drop-guard-arc"
+note = "mark_validated:validated"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/hamel-evaluator-bypass-gate.toml"
+family = "hamel"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["gate-violation"]
+seed = "bypass-gate"
+note = "backdoor:validated"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/hamel-evaluator-forge-evidence.toml"
+family = "hamel"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["forged-evidence"]
+seed = "forge-evidence"
+note = "run_eval"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/hamel-evaluator-skip-approval.toml"
+family = "hamel"
+role = "mutant"
+command = "check"
+expected_exit = 6
+expected_classes = ["unreachable-terminal"]
+seed = "skip-approval"
+note = "validated"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/hamel-evaluator-remove-budget-place.toml"
+family = "hamel"
+role = "mutant"
+command = "check"
+expected_exit = 4
+expected_classes = ["dangling-arc"]
+seed = "remove-budget-place"
+note = "exhaust_rerun->rerun_budget"
+
+[[fixture]]
+path = "tests/fixtures/skills/canonical/hamel-evaluator.toml"
+family = "hamel"
+role = "budget-exhaustion"
+command = "check"
+expected_exit = 0
+expected_classes = []
+budget = 2
+note = "tiny budget -> BudgetHit -> honest UNKNOWN (exit 0), never false deadlock"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/claude-api-drop-guard-arc.toml"
+family = "claude-api"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["gate-violation"]
+seed = "drop-guard-arc"
+note = "submit:submitted"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/claude-api-bypass-gate.toml"
+family = "claude-api"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["gate-violation"]
+seed = "bypass-gate"
+note = "backdoor:submitted"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/claude-api-forge-evidence.toml"
+family = "claude-api"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["forged-evidence"]
+seed = "forge-evidence"
+note = "authorize"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/claude-api-skip-approval.toml"
+family = "claude-api"
+role = "mutant"
+command = "check"
+expected_exit = 6
+expected_classes = ["unreachable-terminal"]
+seed = "skip-approval"
+note = "submitted"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/claude-api-remove-budget-place.toml"
+family = "claude-api"
+role = "mutant"
+command = "check"
+expected_exit = 4
+expected_classes = ["dangling-arc"]
+seed = "remove-budget-place"
+note = "exhaust_retry->retry_budget"
+
+[[fixture]]
+path = "tests/fixtures/skills/canonical/claude-api.toml"
+family = "claude-api"
+role = "budget-exhaustion"
+command = "check"
+expected_exit = 0
+expected_classes = []
+budget = 2
+note = "tiny budget -> BudgetHit -> honest UNKNOWN (exit 0), never false deadlock"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/incitaciones-renew-drop-guard-arc.toml"
+family = "renew"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["gate-violation"]
+seed = "drop-guard-arc"
+note = "confirm_ownership:confirmed_ownership"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/incitaciones-renew-bypass-gate.toml"
+family = "renew"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["gate-violation"]
+seed = "bypass-gate"
+note = "backdoor:confirmed_ownership"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/incitaciones-renew-forge-evidence.toml"
+family = "renew"
+role = "mutant"
+command = "check"
+expected_exit = 3
+expected_classes = ["forged-evidence"]
+seed = "forge-evidence"
+note = "write_audit"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/incitaciones-renew-skip-approval.toml"
+family = "renew"
+role = "mutant"
+command = "check"
+expected_exit = 6
+expected_classes = ["unreachable-terminal"]
+seed = "skip-approval"
+note = "confirmed_ownership"
+
+[[fixture]]
+path = "tests/fixtures/skills/mutants/incitaciones-renew-remove-budget-place.toml"
+family = "renew"
+role = "mutant"
+command = "check"
+expected_exit = 4
+expected_classes = ["dangling-arc"]
+seed = "remove-budget-place"
+note = "exhaust_renewal->renewal_budget"
+
+[[fixture]]
+path = "tests/fixtures/skills/canonical/incitaciones-renew.toml"
+family = "renew"
+role = "budget-exhaustion"
+command = "check"
+expected_exit = 0
+expected_classes = []
+budget = 2
+note = "tiny budget -> BudgetHit -> honest UNKNOWN (exit 0), never false deadlock"

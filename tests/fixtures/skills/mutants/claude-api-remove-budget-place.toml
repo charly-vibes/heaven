@@ -1,0 +1,63 @@
+# MUTANT remove-drain: budget/drain place deleted, arcs still reference it.
+# Claude API (client → authorize + validate → submit → response).
+# Guarantee: `submission` is unreachable without authorization and request
+# validation — `submitted` is gated on the `credentials` prior and its only
+# producer (`submit`) consumes guard arcs from both `request_validated` and
+# `credentials`.
+[net]
+name = "claude-api"
+version = "0.1.0"
+terminal = ["submitted"]
+
+[net.initial]
+client = 1
+retry_budget = 1
+
+[place.client]
+capacity = 1
+[place.credentials]
+capacity = 1
+evidence = true
+[place.request_validated]
+capacity = 1
+[place.submitted]
+capacity = 1
+gate = { requires_prior = "credentials" }
+[place.api_response]
+capacity = 1
+evidence = true
+[transition.poll_client]
+kind = "det"
+expect_exit = 0
+in = ["client"]
+out = ["client"]
+
+[transition.authorize]
+kind = "det"
+expect_exit = 0
+in = ["client"]
+out = ["client", "credentials"]
+
+[transition.validate_request]
+kind = "det"
+expect_exit = 0
+in = ["client"]
+out = ["client", "request_validated"]
+
+[transition.submit]
+kind = "det"
+expect_exit = 0
+in = ["request_validated", "credentials"]
+out = ["submitted"]
+
+[transition.receive_response]
+kind = "det"
+expect_exit = 0
+in = ["submitted"]
+out = ["submitted", "api_response"]
+
+[transition.exhaust_retry]
+kind = "det"
+expect_exit = 0
+in = ["retry_budget"]
+out = []

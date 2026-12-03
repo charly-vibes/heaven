@@ -8,13 +8,22 @@ name = "humanlayer-rpi"
 version = "0.1.0"
 terminal = ["implemented"]
 
+[net.initial]
+request = 1
+iteration_budget = 1
+
 [place.request]
+capacity = 1
 [place.plan]
+capacity = 1
 [place.implemented]
+capacity = 1
 gate = { requires_prior = "plan" }
 [place.tests_pass]
+capacity = 1
 evidence = true
 [place.iteration_budget]
+capacity = 1
 # Drain place: spent iterations leave the net (retry-no-budget removes it).
 
 [transition.poll_request]

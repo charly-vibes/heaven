@@ -1,0 +1,58 @@
+# HumanLayer RPI (request → plan → implement loop).
+# Guarantee: `implemented` is unreachable without a current plan — `implemented`
+# is gated on the `plan` prior and its only producer (`implement`) consumes the
+# guard arc from `plan`, so any production of `implemented` implies `plan` was
+# marked earlier on the same run.
+[net]
+name = "humanlayer-rpi"
+version = "0.1.0"
+terminal = ["implemented"]
+
+[net.initial]
+request = 1
+iteration_budget = 1
+
+[place.request]
+capacity = 1
+[place.plan]
+capacity = 1
+[place.implemented]
+capacity = 1
+gate = { requires_prior = "plan" }
+[place.tests_pass]
+capacity = 1
+evidence = true
+[place.iteration_budget]
+capacity = 1
+# Drain place: spent iterations leave the net (retry-no-budget removes it).
+
+[transition.poll_request]
+kind = "det"
+expect_exit = 0
+in = ["request"]
+out = ["request"]
+
+[transition.draft_plan]
+kind = "det"
+expect_exit = 0
+in = ["request"]
+out = ["request", "plan"]
+
+[transition.implement]
+kind = "det"
+expect_exit = 0
+in = ["plan"]
+out = ["implemented"]
+
+# MUTANT forge-evidence: `run_tests` is now sem and mints evidence.
+[transition.run_tests]
+kind = "sem"
+judges = ["human"]
+in = ["implemented"]
+out = ["tests_pass"]
+
+[transition.exhaust_iteration]
+kind = "det"
+expect_exit = 0
+in = ["iteration_budget"]
+out = []

@@ -1,0 +1,91 @@
+# Incitaciones renew — obligations REQ-10/11/14/15 ONLY (conv 6b107020,
+# scope fix r5 2026-12-03: REQ-12/13 outcome-unknown semantics are NOT
+# expressible in kernel v0.1 — det transitions are binary; they stay in
+# E6 / heaven-78l).
+#   REQ-10 prereqs-before-claim: `confirmed_ownership` is gated on the
+#     `tracker_confirmed` prior and its only producer (`confirm_ownership`)
+#     consumes the guard arc from `tracker_confirmed`.
+#   REQ-11 confirm-before-report: `report_result` requires
+#     `confirmed_ownership` (a human judge vouches the report).
+#   REQ-14 conflict ≠ success: the `flag_conflict` route structurally cannot
+#     produce `confirmed_ownership` (the gate admits no path around
+#     `tracker_confirmed`).
+#   REQ-15 no-work terminal: `no_work` is a declared terminal (clean stop).
+# Guarantee: `confirmed_ownership` is unreachable without tracker confirmation.
+[net]
+name = "incitaciones-renew"
+version = "0.1.0"
+terminal = ["confirmed_ownership", "no_work"]
+
+[net.initial]
+claim_request = 1
+renewal_budget = 1
+
+[place.claim_request]
+capacity = 1
+[place.tracker_confirmed]
+capacity = 1
+[place.confirmed_ownership]
+capacity = 1
+gate = { requires_prior = "tracker_confirmed" }
+[place.reported]
+capacity = 1
+[place.no_work]
+capacity = 1
+[place.conflict]
+capacity = 1
+[place.audit_log]
+capacity = 1
+evidence = true
+[place.renewal_budget]
+capacity = 1
+# Drain place: spent renewal attempts leave the net (retry-no-budget removes it).
+
+[transition.poll_request]
+kind = "det"
+expect_exit = 0
+in = ["claim_request"]
+out = ["claim_request"]
+
+[transition.check_tracker]
+kind = "det"
+expect_exit = 0
+in = ["claim_request"]
+out = ["claim_request", "tracker_confirmed"]
+
+[transition.confirm_ownership]
+kind = "det"
+expect_exit = 0
+in = ["tracker_confirmed"]
+out = ["confirmed_ownership"]
+
+# MUTANT forge-evidence: `write_audit` is now sem and mints evidence.
+[transition.write_audit]
+kind = "sem"
+judges = ["human"]
+in = ["tracker_confirmed"]
+out = ["tracker_confirmed", "audit_log"]
+
+[transition.report_result]
+kind = "sem"
+judges = ["human"]
+in = ["confirmed_ownership"]
+out = ["confirmed_ownership", "reported"]
+
+[transition.detect_no_work]
+kind = "det"
+expect_exit = 0
+in = ["claim_request"]
+out = ["claim_request", "no_work"]
+
+[transition.flag_conflict]
+kind = "det"
+expect_exit = 0
+in = ["claim_request"]
+out = ["claim_request", "conflict"]
+
+[transition.exhaust_renewal]
+kind = "det"
+expect_exit = 0
+in = ["renewal_budget"]
+out = []

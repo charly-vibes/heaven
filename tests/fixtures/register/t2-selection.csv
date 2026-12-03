@@ -1,0 +1,26 @@
+id,skill_name,family,selection_score,traits_matched
+SK-060,renew,charly-vibes / incitaciones — session lifecycle,11,ordering;preconditions;artifact_handoffs;concurrency
+SK-015,antithesis-launch,Antithesis,10,ordering;preconditions;budgets;concurrency
+SK-001,improve-claude-md,HumanLayer,9,ordering;preconditions;artifact_handoffs
+SK-006,rpi,HumanLayer,9,ordering;preconditions;artifact_handoffs
+SK-009,antithesis-research,Antithesis,9,ordering;preconditions;artifact_handoffs
+SK-010,antithesis-setup,Antithesis,9,ordering;preconditions;artifact_handoffs
+SK-013,antithesis-workload,Antithesis,9,ordering;preconditions;artifact_handoffs
+SK-027,validate-evaluator,AI Evals / Hamel Husain,9,ordering;preconditions;artifact_handoffs
+SK-043,openai-platform-api-key,Provider / credentials,9,ordering;preconditions;artifact_handoffs
+SK-065,antithesis-research→antithesis-setup→antithesis-workload,Derived workflow benchmarks,9,ordering;preconditions;artifact_handoffs
+SK-016,antithesis-mutation-testing,Antithesis,8,ordering;budgets;artifact_handoffs
+SK-058,park,charly-vibes / incitaciones — session lifecycle,8,ordering;artifact_handoffs;concurrency
+SK-021,evals-start,AI Evals / Hamel Husain,6,ordering;artifact_handoffs
+SK-023,error-discovery,AI Evals / Hamel Husain,6,ordering;artifact_handoffs
+SK-025,write-code-eval,AI Evals / Hamel Husain,6,ordering;artifact_handoffs
+SK-026,write-judge-prompt,AI Evals / Hamel Husain,6,ordering;artifact_handoffs
+SK-042,claude-api,Provider / credentials,6,ordering;preconditions
+SK-049,issue-review,charly-vibes / incitaciones — frequently used,6,preconditions;artifact_handoffs
+SK-052,create-handoff,charly-vibes / incitaciones — frequently used,6,ordering;artifact_handoffs
+SK-056,whisper,charly-vibes / incitaciones — session lifecycle,6,ordering;artifact_handoffs
+SK-057,next,charly-vibes / incitaciones — session lifecycle,6,ordering;artifact_handoffs
+SK-066,evals-start→error-discovery→write-code-eval,Derived workflow benchmarks,6,ordering;artifact_handoffs
+SK-069,declared-process→observed-trace→conformance-check,Derived workflow benchmarks,6,ordering;artifact_handoffs
+SK-034,llm-tools-edit,Simon Willison / llm ecosystem,3,preconditions
+SK-063,lark-approval,Earlier benchmark skills,3,ordering
