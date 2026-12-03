@@ -24,6 +24,7 @@ and explicit stop conditions.
 | PNML export                        | idea only                            | heaven-qzj   | propose-first |
 | Genesis DoctorCheck                | idea only                            | heaven-2hp   | propose-first |
 | ddl catalog + tap registration     | n/a (mechanical)                     | heaven-teg   | yes       |
+| PBT engine spike (hegel vs proptest) | hegel.dev research in ticket body   | heaven-i35   | yes (design lane) |
 | v0.2 umbrella                      | n/a                                  | heaven-j1l   | closes last |
 
 heaven-tgd closed as dup of heaven-ll0 (2026-12-03). heaven-lgv (e2e-seam)
@@ -35,7 +36,7 @@ already closed; task 4.1 of 3tt is satisfied on that point.
 2. heaven-3tt  (after bhq)
 3. heaven-ll0  (after 3tt + bhq)
 4. heaven-cri, heaven-v26, heaven-8l9 (after ll0); heaven-fxh, heaven-78l, heaven-pzq, heaven-qzj, heaven-2hp (after 3tt)
-5. heaven-teg  (any time; independent)
+5. heaven-i35 (PBT spike, any time; design lane) · heaven-teg (any time; independent)
 6. heaven-j1l  (umbrella; closes when all children close)
 
 `bd ready` at any moment yields exactly the runnable set. Run strictly one
@@ -93,3 +94,13 @@ ticket per session (context discipline).
   truth; after ANY bd change: `bd export -o .beads/issues.jsonl && git add -f
   .beads/issues.jsonl && git commit`.
 - Verification anchor for prob solver: 0.874329 (research conv 3c25ea53).
+- PBT: layer.md law properties (port-merge identity/associativity, replay
+  determinism, TOKEN_CEILING boundedness) have NO property tests today.
+  spk compile emits proptest artifacts (the ecosystem default); hegel-rust
+  (hegeltest v0.54.3, Hypothesis-lineage, Antithesis) is the challenger —
+  spike heaven-i35 decides; default = proptest.
+- Ticket metadata schema (ddl-stamped, write-once in .beads/config.yaml):
+  every issue requires metadata lane ∈ {afk, hitl, design, review} and
+  estimate_minutes ∈ [5, 240]; bd refuses create/update otherwise. All
+  tickets stamped 2026-12-03 (i35=design/120, rest=afk). New tickets must
+  pass --metadata '{"lane":...,"estimate_minutes":...}'.
