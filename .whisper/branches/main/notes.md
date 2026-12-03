@@ -60,7 +60,7 @@
   
   Previous entry: 09c1a6d5d70c0296d7f75a8dd66eb1e6b1805fffed39db6d8146014d1313363e (superseded — state fully replaced; counts 20->28, kernel change added, pushed through a493332+643ec9e). (supersedes 09c1a6d5d70c0296d7f75a8dd66eb1e6b1805fffed39db6d8146014d1313363e)
 - 2026-12-03T12:54:39Z [id:00c2b306fe8d9e8143ed4ac18e7f8b1d241ef845cf91918924fa308d2bdcef0d] (#resume-heaven-format) Format: 1
-  2026-12-03T17:35:00Z [heaven (github.com/charly-vibes/heaven) main @ 81de9c3] resume-heaven-format (pi session 01a23be3)
+  2026-12-03T17:35:00Z [heaven (github.com/charly-vibes/heaven) main @ 81de9c3] resume-heaven-format (pi session 01a23be3) (superseded by 8e0b264c70d01f762bcdfdc3f2e94dd2b3ff49635863ed739889dbc801fdc5b3)
   
   Task: AFK autonomous-implementation readiness for the v1 line (user ask: ensure all specs have well-defined tickets + plan AFK implementation). Session was planning/hygiene, not code: both openspec changes still unimplemented.
   
@@ -79,3 +79,23 @@
   Unresolved: lefthook install targeted .beads/hooks via core.hooksPath (working); heaven-22l ci.yml not yet written; hegel-vs-proptest undecided (i35); teg open.
   
   Previous entry: b6404b1a6b833abb972a00347caf6d4eb3ae6f72ace87ba44da06847c53eba1b (superseded — state fully replaced: tickets+deps+gates+plan now exist; spec-complete facts carried forward). (supersedes b6404b1a6b833abb972a00347caf6d4eb3ae6f72ace87ba44da06847c53eba1b)
+- 2026-12-03T14:46:03Z [id:8e0b264c70d01f762bcdfdc3f2e94dd2b3ff49635863ed739889dbc801fdc5b3] (#resume-heaven-format) Format: 1
+  2026-12-03T18:42:00Z [heaven (github.com/charly-vibes/heaven) main @ 2c1f339] resume-heaven-format (pi session 01a23be3)
+  
+  Task: continue the AFK-readiness line — CI setup (done), experiment/benchmark suite from the catitas corpus (done), rule-of-5 review + stage-2 broadening (done). No production code written; all work is tickets + notes + workflow YAML.
+  
+  Phase: planning complete, gates live; implementation not started (heaven-bhq is still step 0).
+  
+  State since 00c2b306 (pushed through 81de9c3..2c1f339; origin up to date): (1) CI: .github/workflows/ci.yml landed — just ci (fmt/clippy -D warnings/test/pretender) + spk lint + ah check on PRs/main; first run 47121453016 GREEN, heaven-22l closed with run id as evidence. From 3tt slice 1.1 the spec-gates step upgrades to ah check --run-tests (cargo runner config lands there). (2) Experiment suite: notes/experiments-benchmarks.org — mined 4 catitas convs (6b0fa3cb, 6b0fa884, 6b107020, claude 3c25ea53): five canonical skills w/ guarantee properties, glued-4 net (64 states, prob oracle 0.874329), SIX elaborated EDN SkillNet contract blocks (transcript lines ~1967/2395/2551/2742/2954/3172), 70-row register (transcript-only), 118-file corpus. Experiments E1-E6 (E1 guarantees, E2 mutant detection + FALSE-POSITIVE control + held-out unseeded set, E3 prob accuracy, E4 replay/gate decisions, E5 extract round-trip, E6 outcome-unknown via renew REQ-12/13) + benches B1-B5 (B5 = detection-vs-tier). Tier model: T1 canonical (hand oracles) / T2 family fleet ~25 / T3 corpus 118. Tickets: heaven-nq4 (T1 fixtures, renew net REQ-10/11/14/15 ONLY — REQ-12/13 inexpressible in v0.1), heaven-xes (harness, blocked-by nq4), heaven-syb (2A EDN translation), heaven-6st (2B pinned-SHA corpus vendoring + license), heaven-tm0 (2C register + T2 selection manifest). (3) Rule-of-5 review with TypeSafe verification: CORR-001 (renew scope) verified @0.83; CORR-002 + EDGE-001 below 0.8 gate = REVIEW_REQUIRED, escalated to user 2026-12-03, NO veto received — adopted in note + ticket bodies; user then said "commit and /next" without objection.
+  
+  Exact next action: AFK run 1 = heaven-bhq (claim; gitignore + git rm --cached .pretender/history/ + .pretender/last-check.json; commit). Then run 2 = heaven-3tt per notes/afk-implementation-plan.org protocol.
+  
+  Constraints: kernel v0.1 frozen (exit 0/3/4/6/2); lint structural-only 0/4/2; 50 contract TOMLs red-by-design under --run-tests until slices land; ticket metadata schema requires --metadata '{"lane":...,"estimate_minutes":N}' on bd create; push standing-authorized for green-gated runs (unobjected).
+  
+  Ownership: all open tickets unclaimed; bhq next (P1); bd-primary note parked on heaven-bhq.
+  
+  Validation: everything committed/pushed through lefthook gates; ddl doctor beads checks pass; ci.yml run green; cargo test not run this session beyond just ci in ci-setup turn (green).
+  
+  Unresolved: two TypeSafe REVIEW_REQUIRED findings await user veto window (none received); hegel-vs-proptest spike (i35); teg open; register reconstruction fidelity unknown until tm0 runs.
+  
+  Previous entry: 00c2b306fe8d9e8143ed4ac18e7f8b1d241ef845cf91918924fa308d2bdcef0d (superseded — CI + experiment suite + stage-2 now exist). (supersedes 00c2b306fe8d9e8143ed4ac18e7f8b1d241ef845cf91918924fa308d2bdcef0d)
