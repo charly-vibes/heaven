@@ -23,7 +23,10 @@ fn roles_compatible(a: &str, b: &str) -> bool {
 
 /// Glue two net documents along shared declared ports.
 pub fn merge(a: &NetDoc, b: &NetDoc) -> Result<NetDoc, Vec<Finding>> {
-    let mut conflicts: Vec<Finding> = Vec::new();
+    let conflicts = [place_conflicts(a, b), transition_conflicts(a, b)].concat();
+    if !conflicts.is_empty() {
+        return Err(conflicts);
+    }
 
     for (name, pa) in &a.place {
         if let Some(pb) = b.place.get(name) {

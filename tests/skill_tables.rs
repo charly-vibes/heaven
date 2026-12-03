@@ -34,7 +34,7 @@ fn complete_skill_parses() {
     assert_eq!(claim.kind, "sem");
     assert_eq!(claim.judges, vec!["human", "independent-evaluator"]);
     assert_eq!(claim.implements, vec!["REQ-002"]);
-    assert_eq!(claim.step.as_deref(), Some("[[STEP-002]]"));
+    assert_eq!(claim.prose.step.as_deref(), Some("[[STEP-002]]"));
 
     // Places evidence typing.
     let tests_green = find_place(&doc, "tests-green");

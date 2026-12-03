@@ -132,38 +132,7 @@ impl NetDoc {
         let doc: NetDoc =
             toml::from_str(text).map_err(|e| crate::HeavenError::Parse(e.to_string()))?;
         for (name, t) in &doc.transition {
-            match t.kind {
-                Kind::Det if t.expect_exit.is_none() => {
-                    return Err(crate::HeavenError::Parse(format!(
-                        "transition `{name}`: kind \"det\" requires expect_exit"
-                    )));
-                }
-                Kind::Sem if t.judges.is_empty() => {
-                    return Err(crate::HeavenError::Parse(format!(
-                        "transition `{name}`: kind \"sem\" requires non-empty judges"
-                    )));
-                }
-                Kind::Prob => match t.p {
-                    None => {
-                        return Err(crate::HeavenError::Parse(format!(
-                            "transition `{name}`: kind \"prob\" requires p"
-                        )));
-                    }
-                    Some(p) if !(0.0..=1.0).contains(&p) => {
-                        return Err(crate::HeavenError::Parse(format!(
-                            "transition `{name}`: prob p must be within [0, 1], got {p}"
-                        )));
-                    }
-                    Some(_) => {}
-                },
-                _ => {}
-            }
-            if t.outcome.as_deref().is_some_and(|o| o != "unknown") {
-                return Err(crate::HeavenError::Parse(format!(
-                    "transition `{name}`: outcome must be \"unknown\", got \"{}\"",
-                    t.outcome.as_deref().unwrap_or_default()
-                )));
-            }
+            validate_transition(name, t)?;
         }
         Ok(doc)
     }

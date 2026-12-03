@@ -1,7 +1,5 @@
-//! RED-first integration tests for heaven's doctor checks.
-//!
-//! Each check is exercised for its pass and fail path using tempdir
-//! repository states — never by mutating this repo.
+//! RED-first integration tests for heaven's doctor checks: tempdir repo
+//! states for pass and fail paths — never mutating this repo.
 
 use std::fs;
 use std::path::Path;
@@ -15,15 +13,16 @@ struct TempRepo(tempfile::TempDir);
 
 impl TempRepo {
     fn new() -> Self {
-        Self(tempfile::tempdir().expect("tempdir"))
+        let dir = tempfile::tempdir().expect("tempdir");
+        assert!(dir.path().is_dir(), "tempdir exists on creation");
+        Self(dir)
     }
 
     fn path(&self) -> &Path {
         self.0.path()
     }
 
-    /// Writes one repo file; the (path, content) pair is bundled into a
-    /// single tuple parameter, mirroring `common::cli::Fixture`.
+    /// Writes one repo file; mirrors `common::cli::Fixture`'s pair bundle.
     fn write(&self, entry: (&str, &str)) {
         let (rel, content) = entry;
         let p = self.path().join(rel);

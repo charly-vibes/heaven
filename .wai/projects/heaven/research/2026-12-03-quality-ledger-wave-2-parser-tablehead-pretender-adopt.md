@@ -47,3 +47,27 @@ before the 20-line event dump settled it in one step.
   matrix-completeness asserts (its sibling parser fixes now ours).
 - Wave-1 standard "test side clean" relaxed to "test side baselined" for the 5
   residual file-level heuristic findings — revisit only if pretender adds metrics.
+
+## Remediation follow-up (same day, "fix all" round)
+
+The 68 wave-2 adoptions were then FIXED, not kept: six task agents refactored
+pnml, doctor, cli (split into cli/), merge, checks, model, prob (split into
+prob/: mod/rational/engine/solver), retry; src/skill.rs (1012 lines) was split
+into skill/{mod,error,ears,front,cells,rows,parse,table}.rs with the 253-line
+event loop decomposed (void mutators 9→3). TransitionRow's guard/step cells
+bundled into RowProse (field limit); skill_tables test updated.
+
+- Result: gate 16 known / 0 new; clippy 0; 22/22 test targets; `ears_shapes`
+  fold bug caught and fixed by tests (try_fold must adopt the absolute pos).
+- Adoption now holds ONLY 16 live residuals: reach.rs + replay.rs (kernel
+  files; refactor agent died on a provider 429, resets 2026-12-07 — file as
+  bd follow-up), doctor_checks (file_lines 304 + 2 lazy_cluster on
+  legitimately-uniform integration tests), skill_fixture + skill_parse
+  lazy_cluster (fingerprint (cyclo,cog,asserts) re-forms clusters; multiple
+  substantive differentiations landed first: matrix-completeness asserts,
+  column-name mentions, fixture-presence asserts).
+- pretender quirk worth an upstream report: equality flags (mut_ratio 0 > 0,
+  lazy_cluster 3 > 3) — `>` comparison behaves as `>=`.
+- Committee division of labor: no file had two owners; integration conflicts
+  were compile-transients only; CliFix's "9 residual failures" cleared once
+  peers landed — full battery re-run before ship.

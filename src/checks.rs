@@ -87,6 +87,28 @@ pub fn violated_gates(
     violated
 }
 
+/// Token provenance: only `det` transitions may mint evidence.
+fn forged_evidence(doc: &NetDoc) -> Vec<Finding> {
+    use crate::model::Kind;
+
+    doc.transition
+        .iter()
+        .flat_map(|(tname, t)| {
+            t.to.iter().filter_map(move |p| {
+                let mints = doc.place.get(p).is_some_and(|pl| pl.evidence) && t.kind != Kind::Det;
+                mints.then_some(Finding {
+                    kind: FindingKind::ForgedEvidence,
+                    label: Label::Proved,
+                    witness: format!(
+                        "transition `{tname}` ({}) produces into evidence place `{p}`; only det transitions may mint evidence",
+                        t.kind.kind_text()
+                    ),
+                })
+            })
+        })
+        .collect()
+}
+
 /// Well-formedness + provenance checks (dangling arcs, forged evidence).
 /// Gate violations and deadlocks are path properties — see `reach::explore`.
 pub fn static_checks(doc: &crate::model::NetDoc) -> Vec<Finding> {

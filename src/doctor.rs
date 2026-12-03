@@ -35,47 +35,47 @@ impl DoctorCheck for BeadsExport {
                 "bd export",
             )]);
         }
-
         let text = std::fs::read_to_string(&export)?;
-        let mut export_rows = 0usize;
-        for (i, line) in text.lines().enumerate() {
-            if line.trim().is_empty() {
-                continue;
-            }
-            let parsed: serde_json::Result<serde_json::Value> = serde_json::from_str(line);
-            match parsed {
-                Ok(v) if v.get("id").is_some() => export_rows += 1,
-                _ => {
-                    return Ok(vec![LintResult::new(
-                        format!(
-                            ".beads/issues.jsonl line {} is not a JSON object with an id",
-                            i + 1
-                        ),
-                        Severity::Error,
-                    )]);
-                }
-            }
+        let export_rows = match export_row_count(&text) {
+            Ok(rows) => rows,
+            Err(findings) => return Ok(findings),
+        };
+        if let Some(finding) = bd_mismatch_finding(export_rows) {
+            return Ok(vec![finding]);
         }
+        Ok(vec![])
+    }
+}
 
-        // Count comparison only when bd itself succeeds; a missing or
-        // erroring bd (or a non-repo tempdir) is not a heaven finding.
-        if let Ok(output) = Command::new("bd").arg("list").arg("--json").output()
-            && output.status.success()
-            && let Ok(list) = serde_json::from_slice::<serde_json::Value>(&output.stdout)
-        {
-            let bd_rows = list.as_array().map_or(0, |a| a.len());
-            if bd_rows != export_rows {
-                return Ok(vec![LintResult::new(
+/// Count non-empty JSONL rows with an `id`, or the error finding for the first bad line.
+fn export_row_count(text: &str) -> Result<usize, Vec<LintResult>> {
+    let mut rows = 0usize;
+    for (i, line) in text.lines().enumerate() {
+        if line.trim().is_empty() {
+            continue;
+        }
+        let parsed: serde_json::Result<serde_json::Value> = serde_json::from_str(line);
+        match parsed {
+            Ok(v) if v.get("id").is_some() => rows += 1,
+            _ => {
+                return Err(vec![LintResult::new(
                     format!(
                         ".beads/issues.jsonl has {} rows but bd list reports {}",
                         export_rows, bd_rows
                     ),
-                    Severity::Warning,
+                    Severity::Error,
                 )]);
             }
         }
+    }
+    Ok(rows)
+}
 
-        Ok(vec![])
+/// `bd list` row-count mismatch; `None` when bd is missing, errors, or unparsable.
+fn bd_mismatch_finding(export_rows: usize) -> Option<LintResult> {
+    let output = Command::new("bd").arg("list").arg("--json").output().ok()?;
+    if !output.status.success() {
+        return None;
     }
 }
 
@@ -102,31 +102,41 @@ impl DoctorCheck for EspectacularConfig {
                 "espectacular init",
             )]);
         }
-
         let text = std::fs::read_to_string(&config)?;
-        let value: toml::Value = match text.parse() {
+        let value = match parse_toml(&text, ".espectacular/config.toml") {
             Ok(v) => v,
-            Err(e) => {
-                return Ok(vec![LintResult::new(
-                    format!(".espectacular/config.toml does not parse: {}", e),
-                    Severity::Error,
-                )]);
-            }
+            Err(findings) => return Ok(findings),
         };
-
-        let runners_nonempty = value
-            .get("runners")
-            .and_then(|r| r.as_table())
-            .is_some_and(|t| !t.is_empty());
-        if !runners_nonempty {
-            return Ok(vec![LintResult::new(
-                ".espectacular/config.toml has no [runners] entries",
-                Severity::Warning,
-            )]);
+        if let Some(finding) = empty_runners_finding(&value) {
+            return Ok(vec![finding]);
         }
-
         Ok(vec![])
     }
+}
+
+/// Parse TOML text, mapping parse failures to an error finding for `label`.
+fn parse_toml(text: &str, label: &str) -> Result<toml::Value, Vec<LintResult>> {
+    text.parse().map_err(|e| {
+        vec![LintResult::new(
+            format!("{} does not parse: {}", label, e),
+            Severity::Error,
+        )]
+    })
+}
+
+/// Warning finding when `[runners]` is absent or empty; `None` on a pass.
+fn empty_runners_finding(value: &toml::Value) -> Option<LintResult> {
+    let has_runners = value
+        .get("runners")
+        .and_then(|r| r.as_table())
+        .is_some_and(|t| !t.is_empty());
+    if has_runners {
+        return None;
+    }
+    Some(LintResult::new(
+        ".espectacular/config.toml has no [runners] entries",
+        Severity::Warning,
+    ))
 }
 
 // ── CI workflow gate pipeline ─────────────────────────────────────────
@@ -152,7 +162,6 @@ impl DoctorCheck for CiWorkflow {
                 "add the CI workflow running just ci",
             )]);
         }
-
         let text = std::fs::read_to_string(&workflow)?;
         let runs_gate = text.lines().any(|l| l.contains("just ci"));
         if !runs_gate {
@@ -161,7 +170,6 @@ impl DoctorCheck for CiWorkflow {
                 Severity::Warning,
             )]);
         }
-
         Ok(vec![])
     }
 }
@@ -189,55 +197,40 @@ impl DoctorCheck for FixtureManifest {
                 "restore the fixture manifest",
             )]);
         }
-
         let text = std::fs::read_to_string(&manifest)?;
-        let value: toml::Value = match text.parse() {
+        let value = match parse_toml(&text, "tests/fixtures/skills/manifest.toml") {
             Ok(v) => v,
-            Err(e) => {
-                return Ok(vec![LintResult::new(
-                    format!("tests/fixtures/skills/manifest.toml does not parse: {}", e),
-                    Severity::Error,
-                )]);
-            }
+            Err(findings) => return Ok(findings),
         };
+        Ok(fixture_findings(&value, repo_root))
+    }
+}
 
-        let mut findings = Vec::new();
-        if let Some(rows) = value.get("fixture").and_then(|f| f.as_array()) {
-            for (i, row) in rows.iter().enumerate() {
-                let required = [
-                    ("path", false),
-                    ("command", false),
-                    ("expected_exit", false),
-                ];
-                for (key, _) in &required {
-                    if row.get(*key).is_none() {
-                        findings.push(LintResult::new(
-                            format!("manifest row {} is missing `{}`", i + 1, key),
-                            Severity::Error,
-                        ));
-                    }
-                }
-                if let Some(path) = row.get("path").and_then(|p| p.as_str())
-                    && !repo_root.join(path).exists()
-                {
-                    findings.push(LintResult::new(
-                        format!(
-                            "manifest row {} references missing fixture: {}",
-                            i + 1,
-                            path
-                        ),
-                        Severity::Error,
-                    ));
-                }
-            }
-        } else {
+/// Findings over the manifest's `[[fixture]]` rows; warns when rows are absent.
+fn fixture_findings(value: &toml::Value, repo_root: &Path) -> Vec<LintResult> {
+    let Some(rows) = value.get("fixture").and_then(|f| f.as_array()) else {
+        return vec![LintResult::new(
+            "manifest declares no [[fixture]] rows",
+            Severity::Warning,
+        )];
+    };
+    let mut findings = Vec::new();
+    for (i, row) in rows.iter().enumerate() {
+        findings.extend(manifest_row_findings(row, i, repo_root));
+    }
+    findings
+}
+
+/// Findings for one manifest row: required keys present and fixture on disk.
+fn manifest_row_findings(row: &toml::Value, index: usize, repo_root: &Path) -> Vec<LintResult> {
+    let mut findings = Vec::new();
+    for key in ["path", "command", "expected_exit"] {
+        if row.get(key).is_none() {
             findings.push(LintResult::new(
-                "manifest declares no [[fixture]] rows",
-                Severity::Warning,
+                format!("manifest row {} is missing `{}`", index + 1, key),
+                Severity::Error,
             ));
         }
-
-        Ok(findings)
     }
 }
 
