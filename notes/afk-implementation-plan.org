@@ -1,0 +1,92 @@
+#+TITLE: heaven — AFK autonomous implementation plan
+#+DATE: 2026-12-03
+#+HEAD: planned at 216503a; ticket graph in .beads/issues.jsonl is the source of truth
+
+* Goal
+
+Every spec/change has exactly one well-defined ticket; an autonomous agent can
+run them end-to-end unattended, in dependency order, with hard validation gates
+and explicit stop conditions.
+
+* Coverage audit (2026-12-03)
+
+| Work item                          | Spec/change                          | Ticket       | AFK-ready |
+|------------------------------------+--------------------------------------+--------------+-----------|
+| Kernel net behavior contract tests | openspec/changes/spec-kernel-net-behavior (14 req / 22 scenarios / 22 contracts) | heaven-3tt   | yes       |
+| Markdown skill format (v1 line)    | openspec/changes/add-embedded-markdown-skill-format (9 req / 28 scenarios / 28 contracts, D1-D15) | heaven-ll0   | yes       |
+| Pretender churn tidy               | n/a (mechanical)                     | heaven-bhq   | yes       |
+| Gate command (v0.2, tier T2)       | design in ticket body; change NOT scaffolded | heaven-8l9   | propose-first |
+| Sketch tables Invariants/Effects/Evidence | idea only                     | heaven-cri   | propose-first |
+| Retry-loop-without-budget checker  | idea only (soundness sketch in body) | heaven-fxh   | propose-first |
+| Outcome-unknown modeling           | idea only (concrete case in body)    | heaven-78l   | propose-first |
+| Prob solver                        | idea only (oracle 0.874329)          | heaven-pzq   | propose-first |
+| Extract (SKILL.md -> draft net)    | idea only                            | heaven-v26   | propose-first |
+| PNML export                        | idea only                            | heaven-qzj   | propose-first |
+| Genesis DoctorCheck                | idea only                            | heaven-2hp   | propose-first |
+| ddl catalog + tap registration     | n/a (mechanical)                     | heaven-teg   | yes       |
+| v0.2 umbrella                      | n/a                                  | heaven-j1l   | closes last |
+
+heaven-tgd closed as dup of heaven-ll0 (2026-12-03). heaven-lgv (e2e-seam)
+already closed; task 4.1 of 3tt is satisfied on that point.
+
+* Dependency order (encoded in bd)
+
+1. heaven-bhq  (tidy; nothing blocks it)
+2. heaven-3tt  (after bhq)
+3. heaven-ll0  (after 3tt + bhq)
+4. heaven-cri, heaven-v26, heaven-8l9 (after ll0); heaven-fxh, heaven-78l, heaven-pzq, heaven-qzj, heaven-2hp (after 3tt)
+5. heaven-teg  (any time; independent)
+6. heaven-j1l  (umbrella; closes when all children close)
+
+`bd ready` at any moment yields exactly the runnable set. Run strictly one
+ticket per session (context discipline).
+
+* Per-run protocol (every ticket, including propose-first ones)
+
+1. *Orient:* renew skill — git status must be clean except known churn;
+   read ticket + its openspec change (if any) fully.
+2. *Claim:* `bd update <id> --claim`; note branch = main.
+3. *Pipeline:* `wai pipeline current --json`; if none active for this work,
+   `wai pipeline start tdd-ro5 --topic="<ticket>"`. RED precedes production
+   edits; refactor lands in separate commits.
+4. *Execute:* work the change's tasks.md top-down, ticking `- [x]` as slices
+   land. For propose-first tickets: `openspec propose` (validate --strict),
+   then implement from the new change; update THIS plan's table afterward.
+5. *Gates (all green, in order):*
+   - `cargo test`
+   - `ah check --run-tests` (red is BY DESIGN only until a change's
+     contract-test slice lands; green required from that slice onward)
+   - `spk lint openspec/specs openspec/changes` (and layer.md files)
+   - `openspec validate --strict` on touched changes
+   - `just ci` (fmt, clippy -D warnings, tests + dogfooded example gates)
+6. *Archive:* if the change's final task says so (3tt 4.1, ll0 7.2), run the
+   openspec-archive-change skill — syncs specs/ to openspec/specs/, closes the
+   ticket, applies the recorded side effects (j1l prune at ll0 archive).
+7. *Close:* `bd close <id>` with a one-line result note.
+8. *Sync:* `bd export -o .beads/issues.jsonl && git add -f
+   .beads/issues.jsonl && git commit` (global gitignore excludes .beads/ — a
+   plain `git add` silently no-ops; use -f).
+9. *Push:* green gates => `git pull --rebase && git push` (standing
+   authorization per repo AGENTS.md session-completion mandate). ANY gate red
+   => do NOT push; park a whisper handoff note and stop.
+
+* Stop conditions (halt the run, park handoff, do not improvise)
+
+- Unresolved test failures after two fix attempts.
+- Conflicting requirements between ticket, spec, and code reality.
+- A gate that cannot go green without semantics outside the change's scope.
+- Context approaching ~40%: recommend `wai close` + `/clear`, next run picks
+  up via renew.
+
+* Known context (so AFK runs do not rediscover)
+
+- 50 contract TOMLs (28 skill-format + 22 kernel-net-behavior) are declared,
+  not implemented; `ah check` green structurally; `--run-tests` red BY DESIGN
+  until each change's test slice. Cargo runner must be configured in
+  `.espectacular/config.toml [runners]` — 3tt slice 1.1 lands it first.
+- Kernel v0.1 frozen as compile target: exit contract 0/3/4/6/2; TOML stays
+  interchange. Lint reads structure, never prose; lint exit contract 0/4/2.
+- Compile preserves row IDs => byte-identical md==toml findings.
+- lefthook absent: beads pre-commit hook chained at .beads/hooks/pre-commit;
+  pretender gate chained after it. Not an AFK blocker.
+- Verification anchor for prob solver: 0.874329 (research conv 3c25ea53).
