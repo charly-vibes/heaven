@@ -1,0 +1,9 @@
+id = "replay-on-markdown-equals-replay-on-its-compiled-toml"
+description = "replay-on-markdown-equals-replay-on-its-compiled-toml: replay_markdown_equivalent_to_toml — same findings against the same JSONL log"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "replay_markdown_equivalent_to_toml", timeout_seconds = 60 }]

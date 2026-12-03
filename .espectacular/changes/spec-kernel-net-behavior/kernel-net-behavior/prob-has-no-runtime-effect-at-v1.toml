@@ -1,0 +1,9 @@
+id = "prob-has-no-runtime-effect-at-v1"
+description = "prob-has-no-runtime-effect-at-v1: prob_inert_at_v1 — ordinary firing; no probability claims"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "prob_inert_at_v1", timeout_seconds = 60 }]

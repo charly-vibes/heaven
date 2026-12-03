@@ -1,0 +1,9 @@
+id = "det-without-an-expect-exit-cell-is-a-parse-error"
+description = "det-without-an-expect-exit-cell-is-a-parse-error: parse_det_requires_expect_exit — exit 2 parse error naming the transition"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "parse_det_requires_expect_exit", timeout_seconds = 60 }]

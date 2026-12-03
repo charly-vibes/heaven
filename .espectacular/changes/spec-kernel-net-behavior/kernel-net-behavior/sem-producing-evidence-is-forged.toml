@@ -1,0 +1,9 @@
+id = "sem-producing-evidence-is-forged"
+description = "sem-producing-evidence-is-forged: forged_evidence_sem_mint — ForgedEvidence proved; stands on unknown outcome"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "forged_evidence_sem_mint", timeout_seconds = 60 }]

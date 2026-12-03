@@ -142,9 +142,9 @@ adoption also pre-pays v0.2 `extract` (WHEN/WHILE/IF/WHERE as anchors).
 
 ### D11 — One fixture, three projections
 
-Correspondence law across `spec.md` scenarios (26, espectacular-bound —
+Correspondence law across `spec.md` scenarios (28, espectacular-bound —
 every scenario carries a declared contract), `layer.md` properties (15,
-spk-bound), and cargo tests (26 flags): cargo tests are the executable
+spk-bound), and cargo tests (28 flags): cargo tests are the executable
 truth; each layer stays total *within* itself (`ah check --run-tests`;
 `spk lint`), cross-layer 1:1 is explicitly not required (`rule-set` and
 `prose-is-never-inspected` are property-less; coverage obligations

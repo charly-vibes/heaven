@@ -1,0 +1,9 @@
+id = "diagram-renders-without-findings"
+description = "diagram-renders-without-findings: diagram_renders_exit0 — dot and mermaid render read-only, exit 0"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "diagram_renders_exit0", timeout_seconds = 60 }]

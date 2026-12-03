@@ -1,0 +1,9 @@
+id = "multi-input-synchronization-consumes-from-each"
+description = "multi-input-synchronization-consumes-from-each: firing_multi_input_sync — one firing consumes from every input"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "firing_multi_input_sync", timeout_seconds = 60 }]

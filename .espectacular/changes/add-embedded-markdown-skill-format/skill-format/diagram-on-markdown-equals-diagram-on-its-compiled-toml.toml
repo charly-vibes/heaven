@@ -1,0 +1,9 @@
+id = "diagram-on-markdown-equals-diagram-on-its-compiled-toml"
+description = "diagram-on-markdown-equals-diagram-on-its-compiled-toml: diagram_markdown_equivalent_to_toml — same rendered net; row IDs are the rendered names"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "diagram_markdown_equivalent_to_toml", timeout_seconds = 60 }]

@@ -1,0 +1,9 @@
+id = "complementary-roles-glue"
+description = "complementary-roles-glue: merge_complementary_glue — out+in glue; fused place keeps a's declaration"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "merge_complementary_glue", timeout_seconds = 60 }]

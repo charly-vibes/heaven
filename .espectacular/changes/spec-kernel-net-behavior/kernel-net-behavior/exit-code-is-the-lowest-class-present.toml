@@ -1,0 +1,9 @@
+id = "exit-code-is-the-lowest-class-present"
+description = "exit-code-is-the-lowest-class-present: exit_lowest_class_wins — class 3 and 6 present -> exit 3"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "exit_lowest_class_wins", timeout_seconds = 60 }]

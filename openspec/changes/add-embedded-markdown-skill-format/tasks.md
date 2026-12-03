@@ -78,7 +78,7 @@
 
 ## 7. Correspondence wiring
 
-- [ ] 7.1 Implement the 26 declared contract tests (names in
+- [ ] 7.1 Implement the 28 declared contract tests (names in
       `.espectacular/changes/add-embedded-markdown-skill-format/skill-format/`);
       `ah check --changes add-embedded-markdown-skill-format --run-tests`
       must stay green from slice 2 onward — specodelic layer.md properties

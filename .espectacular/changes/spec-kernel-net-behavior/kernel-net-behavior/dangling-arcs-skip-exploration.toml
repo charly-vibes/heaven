@@ -1,0 +1,9 @@
+id = "dangling-arcs-skip-exploration"
+description = "dangling-arcs-skip-exploration: dangling_skips_exploration — outcome skipped, DanglingArc proved, exit 4"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "dangling_skips_exploration", timeout_seconds = 60 }]

@@ -59,7 +59,9 @@ is not normative — column membership is.
 The Requirements table SHALL carry columns ID, Requirement, and Kind —
 the Requirement cell is free prose (must/shall modality, no EARS); the
 Places table SHALL carry columns ID, Token type, Initial, Evidence, and
-Description; Ports: ID, Role, Capacity, Description; Scenarios: ID,
+Description — Token type is authoring documentation at v1: never
+compiled, never linted (the Types table defers to a later revision);
+Ports: ID, Role, Capacity, Description; Scenarios: ID,
 Given, When, Then, But, and Verifies; Resources: ID, Role, Reference,
 and Description. Cell values are typed per column, mirroring the
 kernel: Initial and Capacity are non-negative integers, Expect exit is
@@ -243,7 +245,10 @@ recording the source SHA-256 and the format version (the constant
 with a `.compiled.toml` suffix unless `--out` names another. Ports rows
 compile to the inline `port` declaration on their named place. The
 compiled artifact is derived state — never a hand-maintained source of
-truth.
+truth. A compiled file is untrusted interchange: the digest header is a
+comment the kernel never verifies, so derived artifacts are recompiled
+from source, never hand-edited (a hand-edited compiled file would
+silently diverge from its source).
 
 #### Scenario: Same input compiles byte-identical
 
@@ -285,3 +290,16 @@ Exit-code and envelope contracts of v0.1 are unchanged.
 - **THEN** both emit byte-identical merged TOML — composition glues the
   same port places with the same roles (markdown output remains
   deferred per D13)
+
+#### Scenario: replay on markdown equals replay on its compiled TOML
+
+- **WHEN** `heaven replay skill.md log.jsonl` and `heaven replay
+  compiled.toml log.jsonl` run on corresponding inputs
+- **THEN** both report the same findings against the same JSONL log — the
+  runtime gate accepts the authored format directly
+
+#### Scenario: diagram on markdown equals diagram on its compiled TOML
+
+- **WHEN** `heaven diagram skill.md` and `heaven diagram compiled.toml`
+  render corresponding inputs
+- **THEN** both render the same net — row IDs are the rendered names

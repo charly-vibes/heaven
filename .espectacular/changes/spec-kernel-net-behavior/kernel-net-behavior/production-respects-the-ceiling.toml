@@ -1,0 +1,9 @@
+id = "production-respects-the-ceiling"
+description = "production-respects-the-ceiling: firing_ceiling_respected — disabled at ceiling; no marking exceeds a ceiling"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "firing_ceiling_respected", timeout_seconds = 60 }]

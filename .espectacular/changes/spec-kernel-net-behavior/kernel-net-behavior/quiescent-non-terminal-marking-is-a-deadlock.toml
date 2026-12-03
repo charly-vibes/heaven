@@ -1,0 +1,9 @@
+id = "quiescent-non-terminal-marking-is-a-deadlock"
+description = "quiescent-non-terminal-marking-is-a-deadlock: deadlock_proved_witness — class 3 proved with firing-sequence witness"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "deadlock_proved_witness", timeout_seconds = 60 }]

@@ -1,0 +1,9 @@
+id = "exhausted-exploration-reports-states"
+description = "exhausted-exploration-reports-states: check_exhausted_reports_states — outcome exhausted with explored state count"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "check_exhausted_reports_states", timeout_seconds = 60 }]

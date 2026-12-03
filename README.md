@@ -31,7 +31,7 @@ A skill's net splits into three cooperating layers:
 
 | Layer | Transition kind | What the net enforces |
 |---|---|---|
-| Deterministic process | `det` (declared `expect_exit`) | ordering, gates, retry budgets, terminal states |
+| Deterministic process | `det` (declared `expect_exit`) | ordering, gates, terminal states |
 | Probabilistic execution | `prob` (declared `p` — a guess, not a measurement) | explicit uncertainty |
 | Semantic evaluation | `sem` (declared `judges`) | a judge must vouch; the agent cannot vouch for itself |
 
@@ -46,6 +46,9 @@ Key contracts:
 - **Honest UNKNOWN** — exploration is bounded; budget exhaustion reports
   `outcome: "unknown"` with exit 0 and claims *nothing*. Violations carry a
   kind, an epistemic label (`proved`/`hypothesis`), and a witness.
+- **Budgets are modeled, not built in** — a retry budget is an ordinary
+  place that drains (a capacity bound); the kernel enforces capacities,
+  never retry policies.
 
 ## Commands
 
