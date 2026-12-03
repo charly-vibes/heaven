@@ -1,6 +1,7 @@
 #+TITLE: heaven — AFK autonomous implementation plan
 #+DATE: 2026-12-03
 #+HEAD: planned at 216503a; ticket graph in .beads/issues.jsonl is the source of truth
+#+UPDATE: 2026-12-03 synced to 7ee94ed — nq4 dep corrected (bhq only; body says "kernel v0.1 path — no markdown format needed"), heaven-lnm added to audit as design-lane HITL exclusion, heaven-22l marked closed, GHA known-context refreshed
 
 * Goal
 
@@ -25,7 +26,8 @@ and explicit stop conditions.
 | Genesis DoctorCheck                | idea only                            | heaven-2hp   | propose-first |
 | ddl catalog + tap registration     | n/a (mechanical)                     | heaven-teg   | yes       |
 | PBT engine spike (hegel vs proptest) | hegel.dev research in ticket body   | heaven-i35   | yes (design lane) |
-| GHA workflow for just ci             | n/a (mechanical)                     | heaven-22l   | yes       |
+| MCP 2026-07-28 spec verify + heaven-mcp proposal | ticket body; research record in .wai | heaven-lnm | no — design lane; network + HITL-gated |
+| GHA workflow for just ci             | n/a (mechanical)                     | heaven-22l   | done (closed 2026-12-03) |
 | Skill fixtures (catitas corpus E1/E2)| notes/experiments-benchmarks.org     | heaven-nq4   | yes       |
 | Experiment runner + benches          | notes/experiments-benchmarks.org     | heaven-xes   | yes       |
 | Stage 2A EDN contract translation    | notes/experiments-benchmarks.org     | heaven-syb   | yes       |
@@ -35,14 +37,19 @@ and explicit stop conditions.
 
 heaven-tgd closed as dup of heaven-ll0 (2026-12-03). heaven-lgv (e2e-seam)
 already closed; task 4.1 of 3tt is satisfied on that point.
+heaven-22l closed 2026-12-03 (ci.yml green, run 47121453016). heaven-lnm is
+out of the AFK line (lane=design; steps 1–2 need network, step 3 HITL-gated —
+no heaven-mcp proposal without explicit human green-light). It carries only a
+`related` edge to j1l, so it shows in `bd ready` — the run protocol filters
+claims by lane.
 
 * Dependency order (encoded in bd)
 
 1. heaven-bhq  (tidy; nothing blocks it)
 2. heaven-3tt  (after bhq)
 3. heaven-ll0  (after 3tt + bhq)
-4. heaven-cri, heaven-v26, heaven-8l9, heaven-nq4 (after ll0/bhq per graph); heaven-fxh, heaven-78l, heaven-pzq, heaven-qzj, heaven-2hp, heaven-xes (after 3tt/nq4)
-5. heaven-i35 (PBT spike, any time; design lane) · heaven-teg (any time; independent) · heaven-syb/6st/tm0 (stage-2 fleet, after bhq)
+4. heaven-cri, heaven-v26, heaven-8l9 (after ll0/bhq per graph) · heaven-nq4 (after bhq ONLY — no ll0 edge in bd, and its body says "kernel v0.1 path — no markdown format needed"; graph is authoritative) · heaven-fxh, heaven-78l, heaven-pzq, heaven-qzj, heaven-2hp (after 3tt) · heaven-xes (after fxh + pzq + nq4)
+5. heaven-i35 (PBT spike, any time; design lane) · heaven-teg (any time; independent) · heaven-syb (after bhq + nq4), heaven-6st/tm0 (after bhq) — stage-2 fleet
 6. heaven-j1l  (umbrella; closes when all children close)
 
 `bd ready` at any moment yields exactly the runnable set. Run strictly one
@@ -52,7 +59,9 @@ ticket per session (context discipline).
 
 1. *Orient:* renew skill — git status must be clean except known churn;
    read ticket + its openspec change (if any) fully.
-2. *Claim:* `bd update <id> --claim`; note branch = main.
+2. *Claim:* `bd update <id> --claim`; note branch = main. Claim only
+   `lane=afk` tickets (`bd show <id>`): design-lane tickets (heaven-i35,
+   heaven-lnm) are out of AFK scope — heaven-lnm is additionally HITL-gated.
 3. *Pipeline:* `wai pipeline current --json`; if none active for this work,
    `wai pipeline start tdd-ro5 --topic="<ticket>"`. RED precedes production
    edits; refactor lands in separate commits.
@@ -105,12 +114,14 @@ ticket per session (context discipline).
   spk compile emits proptest artifacts (the ecosystem default); hegel-rust
   (hegeltest v0.54.3, Hypothesis-lineage, Antithesis) is the challenger —
   spike heaven-i35 decides; default = proptest.
-- GHA: only pretender.yml (SARIF) exists — cargo test never runs remotely.
-  heaven-22l adds ci.yml running just ci; add `ah check --run-tests` to it
-  once the cargo runner is configured (3tt slice 1.1). Until then the only
-  remote signal on main is pretender.
+- GHA: ci.yml landed 2026-12-03 (heaven-22l closed; first run 47121453016
+  GREEN) — just ci + spk lint + ah check on PRs/main; pretender.yml (SARIF)
+  also exists. Add `ah check --run-tests` to ci.yml once the cargo runner is
+  configured (3tt slice 1.1).
 - Ticket metadata schema (ddl-stamped, write-once in .beads/config.yaml):
   every issue requires metadata lane ∈ {afk, hitl, design, review} and
   estimate_minutes ∈ [5, 240]; bd refuses create/update otherwise. All
-  tickets stamped 2026-12-03 (i35=design/120, rest=afk). New tickets must
+  tickets stamped 2026-12-03 (i35=design/120; lnm=design/30 — not
+  AFK-runnable: network for steps 1–2, HITL green-light for step 3;
+  rest=afk). New tickets must
   pass --metadata '{"lane":...,"estimate_minutes":...}'.
