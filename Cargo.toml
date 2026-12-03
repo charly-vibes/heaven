@@ -18,7 +18,7 @@ path = "src/main.rs"
 
 [dependencies]
 # Genesis suite — shared CLI/AIX infrastructure (envelope, format, doctor)
-genesis-vibes = "0.16"
+genesis-vibes = "0.17"
 
 clap = { version = "4", features = ["derive"] }
 clap_complete = "4"
