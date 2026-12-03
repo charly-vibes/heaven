@@ -1,0 +1,10 @@
+[net]
+name = "clasher"
+[place.seam]
+[place.fixed]
+
+[transition.fix]
+kind = "det"
+expect_exit = 0
+in = ["seam"]
+out = ["fixed"]

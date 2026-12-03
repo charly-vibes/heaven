@@ -1,0 +1,11 @@
+[net]
+name = "author"
+[place.a]
+[place.seam]
+port = { role = "out" }
+
+[transition.submit]
+kind = "det"
+expect_exit = 0
+in = ["a"]
+out = ["seam"]

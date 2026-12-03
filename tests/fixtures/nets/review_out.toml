@@ -1,0 +1,13 @@
+[net]
+name = "author"
+terminal = []
+
+[place.a]
+[place.review_finding]
+port = { role = "out" }
+
+[transition.submit]
+kind = "det"
+expect_exit = 0
+in = ["a"]
+out = ["review_finding"]

@@ -1,0 +1,6 @@
+[net]
+name = "s"
+[place.a]
+[transition.t]
+kind = "sem"
+in = ["a"]

@@ -1,0 +1,87 @@
+# Glued-4 reference net: TDD + verification-before-completion + two-stage
+# review + finishing-the-branch, fused via same-named declared ports.
+# Research anchors (3c25ea53): 64 states clean exploration; prob oracle
+# 0.874329 (hand-verified). Prob edges declare p values — parsed at v1, no
+# runtime effect.
+# Fusion notes (src/merge.rs glue rules): seam places carry matching port
+# declarations; the fused place `tests_green` keeps the TDD side's capacity
+# (capacity = 1). Transition names are unique across the four source nets.
+# Guarantee: `verified` is unreachable without det-minted test evidence —
+# `verified` is gated on the `tests_green` prior, and every route to
+# `sign_off` passes through `claim_done`, which requires `tests_green`
+# (minted only by the det `run_tests`).
+[net]
+name = "glued-4"
+version = "0.1.0"
+terminal = ["verified"]
+
+[place.task]
+[place.red]
+[place.tests_green]
+evidence = true
+capacity = 1
+[place.tests_green.port]
+role = "io"
+[place.self_claim]
+[place.self_claim.port]
+role = "io"
+[place.stage1_ok]
+[place.review_ok]
+[place.branch_clean]
+[place.merged]
+[place.verified]
+gate = { requires_prior = "tests_green" }
+[place.verified.port]
+role = "io"
+
+# --- TDD ---
+[transition.write_failing_test]
+kind = "det"
+expect_exit = 0
+in = ["task"]
+out = ["task", "red"]
+
+[transition.run_tests]
+kind = "det"
+expect_exit = 0
+in = ["red"]
+out = ["red", "tests_green"]
+
+# --- verification-before-completion (evidence only from det runs) ---
+[transition.claim_done]
+kind = "sem"
+judges = ["human", "independent-evaluator"]
+in = ["tests_green"]
+out = ["self_claim"]
+
+# --- two-stage review ---
+[transition.peer_review]
+kind = "det"
+expect_exit = 0
+in = ["self_claim"]
+out = ["self_claim", "stage1_ok"]
+
+[transition.human_review]
+kind = "sem"
+judges = ["human"]
+in = ["stage1_ok"]
+out = ["stage1_ok", "review_ok"]
+
+# --- finishing-the-branch ---
+[transition.check_branch]
+kind = "det"
+expect_exit = 0
+in = ["review_ok"]
+out = ["review_ok", "branch_clean"]
+
+[transition.merge_branch]
+kind = "prob"
+p = 0.9
+in = ["branch_clean"]
+out = ["branch_clean", "merged"]
+
+[transition.sign_off]
+kind = "det"
+expect_exit = 0
+in = ["merged"]
+out = ["merged", "verified"]

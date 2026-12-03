@@ -1,0 +1,6 @@
+[net]
+name = "p"
+[place.a]
+[transition.t]
+kind = "prob"
+in = ["a"]

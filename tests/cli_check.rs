@@ -1,281 +1,257 @@
 //! End-to-end CLI tests: genesis envelope contract, exit codes, format.
 
-use assert_cmd::Command;
+mod common;
+
+use common::cli::{Fixture, sandbox, write_net};
+use common::nets;
 use predicates::str::contains;
-use std::io::Write;
 
-fn heaven() -> Command {
-    Command::cargo_bin("heaven").expect("heaven binary")
+fn heaven() -> assert_cmd::Command {
+    common::cli::heaven()
 }
 
-fn write_net(dir: &std::path::Path, name: &str, content: &str) -> std::path::PathBuf {
-    let p = dir.join(name);
-    std::fs::write(&p, content).expect("write net");
-    p
+/// Captures the raw stdout of an `Assert` as a lossy UTF-8 string.
+fn stdout_of(assert: &assert_cmd::assert::Assert) -> String {
+    String::from_utf8_lossy(&assert.get_output().stdout).into_owned()
 }
-
-const CLEAN_NET: &str = r#"
-[net]
-name = "ok"
-version = "0.1.0"
-terminal = ["done"]
-
-[place.a]
-[place.b]
-[place.done]
-evidence = true
-
-[transition.go]
-kind = "det"
-expect_exit = 0
-in = ["a"]
-out = ["b"]
-
-[transition.finish]
-kind = "det"
-expect_exit = 0
-in = ["b"]
-out = ["done"]
-"#;
-
-const DEADLOCK_NET: &str = r#"
-[net]
-name = "stuck"
-terminal = []
-
-[place.x]
-[place.y]
-
-[transition.stuck]
-kind = "det"
-expect_exit = 0
-in = ["x"]
-out = ["y"]
-"#;
 
 // === version contract ===
 
 #[test]
 fn version_json_emits_envelope() {
-    heaven()
-        .args(["--version", "--json"])
-        .assert()
-        .success()
-        .stdout(contains("\"ok\":true"))
+    let out = heaven().args(["--version", "--json"]).assert().success();
+    let stdout = stdout_of(&out);
+    out.stdout(contains("\"ok\":true"))
         .stdout(contains("heaven"));
+    assert!(
+        stdout.contains("\"ok\":true") && stdout.contains("heaven"),
+        "version envelope on stdout: {stdout}"
+    );
 }
 
 // === check ===
 
 #[test]
 fn check_clean_net_exit_zero_json_envelope() {
-    let dir = tempfile::tempdir().unwrap();
-    let net = write_net(dir.path(), "ok.toml", CLEAN_NET);
-    heaven()
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "ok.toml",
+            content: nets::CLEAN,
+        },
+    );
+    let out = heaven()
         .arg("--json")
-        .args(["check", net.to_str().unwrap()])
+        .args(["check", &net])
         .assert()
-        .success()
-        .stdout(contains("\"ok\":true"))
+        .success();
+    let stdout = stdout_of(&out);
+    out.stdout(contains("\"ok\":true"))
         .stdout(contains("\"outcome\":\"exhausted\""));
+    assert!(
+        stdout.contains("\"ok\":true") && stdout.contains("\"outcome\":\"exhausted\""),
+        "clean check envelope: {stdout}"
+    );
 }
 
 #[test]
 fn check_deadlock_exit_three() {
-    let dir = tempfile::tempdir().unwrap();
-    let net = write_net(dir.path(), "stuck.toml", DEADLOCK_NET);
-    heaven()
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "stuck.toml",
+            content: nets::DEADLOCK,
+        },
+    );
+    let out = heaven()
         .arg("--json")
-        .args(["check", net.to_str().unwrap()])
+        .args(["check", &net])
         .assert()
-        .code(3)
-        .stdout(contains("deadlock"));
+        .code(3);
+    let stdout = stdout_of(&out);
+    out.stdout(contains("deadlock"));
+    assert!(
+        stdout.contains("deadlock"),
+        "deadlock named on stdout: {stdout}"
+    );
 }
 
 #[test]
 fn check_malformed_net_exit_two_json_error_envelope() {
-    let dir = tempfile::tempdir().unwrap();
-    let net = write_net(dir.path(), "bad.toml", "not toml at all ]]");
-    heaven()
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "bad.toml",
+            content: "not toml at all ]]",
+        },
+    );
+    let out = heaven()
         .arg("--json")
-        .args(["check", net.to_str().unwrap()])
+        .args(["check", &net])
         .assert()
-        .failure()
-        .stdout(contains("\"ok\":false"));
+        .failure();
+    let stdout = stdout_of(&out);
+    out.stdout(contains("\"ok\":false"));
+    assert!(
+        stdout.contains("\"ok\":false"),
+        "error envelope on stdout: {stdout}"
+    );
 }
 
 #[test]
 fn check_budget_exhaustion_exit_zero_unknown() {
-    let dir = tempfile::tempdir().unwrap();
-    let growth_net = r#"
-[net]
-name = "growth"
-terminal = []
-
-[net.initial]
-a = 1
-
-[place.a]
-[place.b]
-
-[transition.gen]
-kind = "det"
-expect_exit = 0
-in = ["a"]
-out = ["a", "b"]
-"#;
-    let net = write_net(dir.path(), "growth.toml", growth_net);
-    heaven()
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "growth.toml",
+            content: nets::GROWTH,
+        },
+    );
+    let out = heaven()
         .arg("--json")
-        .args(["check", net.to_str().unwrap(), "--budget", "5"])
+        .args(["check", &net, "--budget", "5"])
         .assert()
-        .success()
-        .stdout(contains("\"outcome\":\"unknown\""))
+        .success();
+    let stdout = stdout_of(&out);
+    out.stdout(contains("\"outcome\":\"unknown\""))
         .stdout(contains("\"token_ceiling\":8"));
+    assert!(
+        stdout.contains("\"outcome\":\"unknown\"") && stdout.contains("\"token_ceiling\":8"),
+        "unknown outcome honest on stdout: {stdout}"
+    );
 }
 
 #[test]
 fn check_budget_hit_still_reports_static_facts() {
     // RO5U-H2: forged evidence is a static proved fact, independent of the
     // exploration budget — it must surface (exit 3) even on UNKNOWN reach.
-    let dir = tempfile::tempdir().unwrap();
-    let forged_growth = r#"
-[net]
-name = "forge-growth"
-terminal = []
-
-[net.initial]
-a = 1
-
-[place.a]
-[place.b]
-[place.done]
-evidence = true
-
-[transition.claim]
-kind = "sem"
-judges = ["human"]
-in = ["a"]
-out = ["done"]
-
-[transition.gen]
-kind = "det"
-expect_exit = 0
-in = ["a"]
-out = ["a", "b"]
-"#;
-    let net = write_net(dir.path(), "forge.toml", forged_growth);
-    heaven()
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "forge.toml",
+            content: nets::CLI_FORGE,
+        },
+    );
+    let out = heaven()
         .arg("--json")
-        .args(["check", net.to_str().unwrap(), "--budget", "3"])
+        .args(["check", &net, "--budget", "3"])
         .assert()
-        .code(3)
-        .stdout(contains("\"outcome\":\"unknown\""))
+        .code(3);
+    let stdout = stdout_of(&out);
+    out.stdout(contains("\"outcome\":\"unknown\""))
         .stdout(contains("forged-evidence"));
+    assert!(
+        stdout.contains("\"outcome\":\"unknown\"") && stdout.contains("forged-evidence"),
+        "static facts surface on UNKNOWN: {stdout}"
+    );
 }
 
 // === diagram ===
 
 #[test]
 fn diagram_dot_to_stdout() {
-    let dir = tempfile::tempdir().unwrap();
-    let net = write_net(dir.path(), "ok.toml", CLEAN_NET);
-    heaven()
-        .args(["diagram", net.to_str().unwrap()])
-        .assert()
-        .success()
-        .stdout(contains("digraph"))
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "ok.toml",
+            content: nets::CLEAN,
+        },
+    );
+    let out = heaven().args(["diagram", &net]).assert().success();
+    let stdout = stdout_of(&out);
+    out.stdout(contains("digraph"))
         .stdout(contains("doublecircle"));
-}
-
-// === replay ===
-
-#[test]
-fn replay_valid_log_exit_zero() {
-    let dir = tempfile::tempdir().unwrap();
-    let net = write_net(dir.path(), "ok.toml", CLEAN_NET);
-    let log = dir.path().join("log.jsonl");
-    let mut f = std::fs::File::create(&log).unwrap();
-    writeln!(f, r#"{{"transition":"go","exit":0}}"#).unwrap();
-    writeln!(f, r#"{{"transition":"finish","exit":0}}"#).unwrap();
-
-    heaven()
-        .arg("--json")
-        .args(["replay", net.to_str().unwrap(), log.to_str().unwrap()])
-        .assert()
-        .success()
-        .stdout(contains("\"ok\":true"));
-}
-
-#[test]
-fn replay_forged_completion_exit_three() {
-    let dir = tempfile::tempdir().unwrap();
-    let net = write_net(dir.path(), "ok.toml", CLEAN_NET);
-    let log = dir.path().join("log.jsonl");
-    let mut f = std::fs::File::create(&log).unwrap();
-    writeln!(f, r#"{{"transition":"finish","exit":0}}"#).unwrap();
-
-    heaven()
-        .arg("--json")
-        .args(["replay", net.to_str().unwrap(), log.to_str().unwrap()])
-        .assert()
-        .code(3)
-        .stdout(contains("replay-mismatch"));
-}
-
-// === merge ===
-
-#[test]
-fn merge_via_cli_writes_glued_net() {
-    let dir = tempfile::tempdir().unwrap();
-    let a = write_net(
-        dir.path(),
-        "a.toml",
-        r#"
-[net]
-name = "author"
-[place.a]
-[place.seam]
-port = { role = "out" }
-
-[transition.submit]
-kind = "det"
-expect_exit = 0
-in = ["a"]
-out = ["seam"]
-"#,
+    assert!(
+        stdout.contains("digraph") && stdout.contains("doublecircle"),
+        "DOT render on stdout: {stdout}"
     );
-    let b = write_net(
-        dir.path(),
-        "b.toml",
-        r#"
-[net]
-name = "reviewer"
-[place.seam]
-port = { role = "in" }
-[place.fixed]
+}
 
-[transition.fix]
-kind = "det"
-expect_exit = 0
-in = ["seam"]
-out = ["fixed"]
-"#,
+// === Contract tests: spec-kernel-net-behavior (CLI behavior) ===
+
+#[test]
+fn envelope_piped_json() {
+    // Piped stdout autodetects JSON: the envelope carries the run facts.
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "ok.toml",
+            content: nets::CLEAN,
+        },
     );
-    let out = dir.path().join("glued.toml");
-    heaven()
+    // assert_cmd pipes stdout (not a TTY), so no --json flag is passed.
+    let out = heaven().args(["check", &net]).assert().success();
+    let stdout = stdout_of(&out);
+    out.stdout(contains("\"ok\":true"))
+        .stdout(contains("\"outcome\""))
+        .stdout(contains("\"states\""))
+        .stdout(contains("\"budget\""))
+        .stdout(contains("\"token_ceiling\":8"))
+        .stdout(contains("\"findings\""));
+    assert!(
+        stdout.contains("\"ok\":true")
+            && stdout.contains("\"outcome\"")
+            && stdout.contains("\"states\"")
+            && stdout.contains("\"budget\"")
+            && stdout.contains("\"token_ceiling\":8")
+            && stdout.contains("\"findings\""),
+        "piped JSON envelope: {stdout}"
+    );
+}
+
+#[test]
+fn check_exhausted_reports_states() {
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "ok.toml",
+            content: nets::CLEAN,
+        },
+    );
+    let out = heaven()
         .arg("--json")
-        .args([
-            "merge",
-            a.to_str().unwrap(),
-            b.to_str().unwrap(),
-            "--out",
-            out.to_str().unwrap(),
-        ])
+        .args(["check", &net])
         .assert()
-        .success()
-        .stdout(contains("author+reviewer"));
-    let glued = std::fs::read_to_string(&out).unwrap();
-    assert!(glued.contains("author+reviewer"));
-    assert!(glued.contains("fixed"));
+        .success();
+    let stdout = stdout_of(&out);
+    out.stdout(contains("\"outcome\":\"exhausted\""))
+        .stdout(contains("\"states\":3"));
+    assert!(
+        stdout.contains("\"outcome\":\"exhausted\"") && stdout.contains("\"states\":3"),
+        "state count reported: {stdout}"
+    );
+}
+
+#[test]
+fn check_budget_unknown_exit0() {
+    // Budget exhaustion claims nothing: outcome unknown, no exploration
+    // findings, and exit 0 — never a clean pass, but not a failure either.
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "growth.toml",
+            content: nets::GROWTH,
+        },
+    );
+    let out = heaven()
+        .arg("--json")
+        .args(["check", &net, "--budget", "5"])
+        .assert()
+        .code(0);
+    let stdout = stdout_of(&out);
+    out.stdout(contains("\"outcome\":\"unknown\""))
+        .stdout(contains("\"findings\":[]"));
+    assert!(
+        stdout.contains("\"outcome\":\"unknown\"") && stdout.contains("\"findings\":[]"),
+        "UNKNOWN claims no findings: {stdout}"
+    );
 }

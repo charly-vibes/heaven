@@ -1,0 +1,11 @@
+[net]
+name = "dangling"
+terminal = []
+
+[place.a]
+
+[transition.t]
+kind = "det"
+expect_exit = 0
+in = ["a"]
+out = ["ghost"]

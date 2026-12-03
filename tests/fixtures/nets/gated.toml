@@ -1,0 +1,30 @@
+[net]
+name = "gated"
+terminal = ["done"]
+
+[net.initial]
+a = 2
+
+[place.a]
+[place.prior]
+[place.gated]
+gate = { requires_prior = "prior" }
+[place.done]
+
+[transition.get_prior]
+kind = "det"
+expect_exit = 0
+in = ["a"]
+out = ["prior"]
+
+[transition.bypass]
+kind = "det"
+expect_exit = 0
+in = ["a"]
+out = ["gated"]
+
+[transition.finish]
+kind = "det"
+expect_exit = 0
+in = ["gated"]
+out = ["done"]

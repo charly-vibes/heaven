@@ -1,0 +1,6 @@
+[net]
+name = "bad"
+terminal = []
+
+[place.a]
+surprise = true

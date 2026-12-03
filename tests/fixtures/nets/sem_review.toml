@@ -1,0 +1,12 @@
+[net]
+name = "review"
+terminal = ["done"]
+
+[place.a]
+[place.done]
+
+[transition.approve]
+kind = "sem"
+judges = ["human-reviewer"]
+in = ["a"]
+out = ["done"]

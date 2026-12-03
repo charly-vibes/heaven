@@ -15,6 +15,14 @@ pub mod model;
 pub mod reach;
 pub mod replay;
 
+/// PBT spike (heaven-i35): re-export the challenger engine so integration
+/// tests can reach it — test targets cannot link the crate's own optional
+/// dependencies. Inert unless `--features spike-hegel`. The hegeltest
+/// *package*'s lib target is named `hegel` (like genesis-vibes → `genesis`),
+/// so re-export it under the package name the tests use.
+#[cfg(feature = "spike-hegel")]
+pub use hegel as hegeltest;
+
 /// Top-level error type.
 #[derive(Debug, thiserror::Error)]
 pub enum HeavenError {

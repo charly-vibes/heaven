@@ -1,0 +1,4 @@
+[net]
+name = "bad"
+[place.a]
+surprise = true

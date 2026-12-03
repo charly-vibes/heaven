@@ -1,0 +1,15 @@
+[net]
+name = "growth"
+terminal = []
+
+[net.initial]
+a = 1
+
+[place.a]
+[place.b]
+
+[transition.gen]
+kind = "det"
+expect_exit = 0
+in = ["a"]
+out = ["a", "b"]

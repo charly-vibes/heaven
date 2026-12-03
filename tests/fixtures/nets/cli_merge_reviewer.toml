@@ -1,0 +1,11 @@
+[net]
+name = "reviewer"
+[place.seam]
+port = { role = "in" }
+[place.fixed]
+
+[transition.fix]
+kind = "det"
+expect_exit = 0
+in = ["seam"]
+out = ["fixed"]

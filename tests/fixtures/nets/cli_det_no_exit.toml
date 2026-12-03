@@ -1,0 +1,6 @@
+[net]
+name = "late"
+[place.a]
+[transition.finish]
+kind = "det"
+in = ["a"]

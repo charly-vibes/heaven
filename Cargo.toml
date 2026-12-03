@@ -26,8 +26,18 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 toml = "0.8"
+# PBT spike challenger — optional (bin crate: never compiled unless --features spike-hegel)
+hegeltest = { version = "0.54", optional = true }
 
 [dev-dependencies]
 assert_cmd = "2"
 predicates = "3"
 tempfile = "3"
+proptest = "1"
+
+[features]
+# PBT engine spike (heaven-i35): hegel-rust challenger behind a feature gate
+# so the default `cargo test` never compiles it. Optional dep lives in
+# [dependencies] because cargo forbids optional dev-dependencies; as a bin
+# crate nothing ships unless the feature is on.
+spike-hegel = ["dep:hegeltest"]

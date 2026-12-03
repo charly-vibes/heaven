@@ -1,0 +1,13 @@
+[net]
+name = "reviewer"
+terminal = []
+
+[place.review_finding]
+port = { role = "in" }
+[place.fixed]
+
+[transition.fix]
+kind = "det"
+expect_exit = 0
+in = ["review_finding"]
+out = ["fixed"]

@@ -1,0 +1,50 @@
+[net]
+name = "splitpath"
+terminal = ["gated"]
+
+[net.initial]
+a = 1
+
+[place.a]
+[place.prior]
+[place.c]
+[place.c2]
+[place.b]
+[place.gated]
+gate = { requires_prior = "prior" }
+
+[transition.a_earn]
+kind = "det"
+expect_exit = 0
+in = ["a"]
+out = ["a", "prior"]
+
+[transition.b_move]
+kind = "det"
+expect_exit = 0
+in = ["a", "prior"]
+out = ["b"]
+
+[transition.c_step]
+kind = "det"
+expect_exit = 0
+in = ["a"]
+out = ["c"]
+
+[transition.d_step]
+kind = "det"
+expect_exit = 0
+in = ["c"]
+out = ["c2"]
+
+[transition.e_step]
+kind = "det"
+expect_exit = 0
+in = ["c2"]
+out = ["b"]
+
+[transition.violate]
+kind = "det"
+expect_exit = 0
+in = ["b"]
+out = ["gated"]

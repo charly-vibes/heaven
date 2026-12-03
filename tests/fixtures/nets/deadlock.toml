@@ -1,0 +1,12 @@
+[net]
+name = "stuck"
+terminal = []
+
+[place.x]
+[place.y]
+
+[transition.stuck]
+kind = "det"
+expect_exit = 0
+in = ["x"]
+out = ["y"]

@@ -1,0 +1,17 @@
+[net]
+name = "sync"
+terminal = ["b"]
+
+[net.initial]
+a = 1
+c = 1
+
+[place.a]
+[place.b]
+[place.c]
+
+[transition.both]
+kind = "det"
+expect_exit = 0
+in = ["a", "c"]
+out = ["b"]

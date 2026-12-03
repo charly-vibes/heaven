@@ -1,0 +1,57 @@
+# Hamel evaluator (dataset → references + criteria → eval → validated).
+# Guarantee: `validated` is unreachable without reference evidence and
+# acceptance criteria — `validated` is gated on the `reference_evidence` prior
+# and its only producer (`mark_validated`) consumes guard arcs from both
+# `eval_report` and `reference_evidence` (and `eval_report` itself requires
+# `acceptance_criteria`).
+[net]
+name = "hamel-evaluator"
+version = "0.1.0"
+terminal = ["validated"]
+
+[place.dataset]
+[place.reference_evidence]
+evidence = true
+[place.acceptance_criteria]
+[place.eval_report]
+evidence = true
+[place.validated]
+gate = { requires_prior = "reference_evidence" }
+[place.rerun_budget]
+# Drain place: spent eval reruns leave the net (retry-no-budget removes it).
+
+[transition.poll_dataset]
+kind = "det"
+expect_exit = 0
+in = ["dataset"]
+out = ["dataset"]
+
+[transition.collect_references]
+kind = "det"
+expect_exit = 0
+in = ["dataset"]
+out = ["dataset", "reference_evidence"]
+
+[transition.define_criteria]
+kind = "det"
+expect_exit = 0
+in = ["dataset"]
+out = ["dataset", "acceptance_criteria"]
+
+[transition.run_eval]
+kind = "det"
+expect_exit = 0
+in = ["acceptance_criteria"]
+out = ["acceptance_criteria", "eval_report"]
+
+[transition.mark_validated]
+kind = "det"
+expect_exit = 0
+in = ["eval_report", "reference_evidence"]
+out = ["validated"]
+
+[transition.exhaust_rerun]
+kind = "det"
+expect_exit = 0
+in = ["rerun_budget"]
+out = []

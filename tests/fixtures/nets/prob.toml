@@ -1,0 +1,12 @@
+[net]
+name = "probnet"
+terminal = ["b"]
+
+[place.a]
+[place.b]
+
+[transition.gamble]
+kind = "prob"
+p = 0.5
+in = ["a"]
+out = ["b"]

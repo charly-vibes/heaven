@@ -1,0 +1,21 @@
+[net]
+name = "ok"
+version = "0.1.0"
+terminal = ["done"]
+
+[place.a]
+[place.b]
+[place.done]
+evidence = true
+
+[transition.go]
+kind = "det"
+expect_exit = 0
+in = ["a"]
+out = ["b"]
+
+[transition.finish]
+kind = "det"
+expect_exit = 0
+in = ["b"]
+out = ["done"]

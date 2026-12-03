@@ -1,0 +1,7 @@
+[net]
+name = "p2"
+[place.a]
+[transition.t]
+kind = "prob"
+p = 1.5
+in = ["a"]

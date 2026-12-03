@@ -3,3 +3,4 @@
 
 [tools]
 wai = "2026.12.1"          # crates.io: wai-cli — pipeline/session tooling behind .wai/
+heaven = "0.1.0"           # self (crate: heaven-cli, bin: heaven) — pre-release, not yet on crates.io

@@ -1,0 +1,16 @@
+[net]
+name = "both"
+terminal = ["done"]
+
+[net.initial]
+x = 1
+
+[place.x]
+[place.y]
+[place.done]
+
+[transition.stuck]
+kind = "det"
+expect_exit = 0
+in = ["x"]
+out = ["y"]
