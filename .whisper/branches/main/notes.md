@@ -40,7 +40,7 @@
   Ownership: heaven-ll0 open, unclaimed (parked note current, resume point fdb2722). Also open: heaven-j1l (v0.2 roadmap — prune "markdown authoring format" at archive per D14), heaven-teg (ddl catalog registration). Untracked .whisper/ was committed in 8ed89ee (harmless session notes).
   
   Previous entry: none superseded (prior 2026-12-03T00:43Z entry retained as history; this entry supersedes its state in substance).
-- 2026-12-03T12:28:33Z [id:b6404b1a6b833abb972a00347caf6d4eb3ae6f72ace87ba44da06847c53eba1b] (#resume-heaven-format) 2026-12-03T12:28:10Z [heaven (github.com/charly-vibes/heaven) main @ 643ec9e] resume-heaven-format
+- 2026-12-03T12:28:33Z [id:b6404b1a6b833abb972a00347caf6d4eb3ae6f72ace87ba44da06847c53eba1b] (#resume-heaven-format) 2026-12-03T12:28:10Z [heaven (github.com/charly-vibes/heaven) main @ 643ec9e] resume-heaven-format (superseded by 00c2b306fe8d9e8143ed4ac18e7f8b1d241ef845cf91918924fa308d2bdcef0d)
   
   Task: implement openspec changes add-embedded-markdown-skill-format (bd heaven-ll0, primary) + spec-kernel-net-behavior (bd heaven-3tt); session was spec-first, not implementation.
   
@@ -59,3 +59,23 @@
   Ownership: heaven-ll0 + heaven-3tt open unclaimed (bd notes mirrored 2026-12-03T12:28Z); open also heaven-8l9, heaven-j1l, heaven-teg, tgd dup.
   
   Previous entry: 09c1a6d5d70c0296d7f75a8dd66eb1e6b1805fffed39db6d8146014d1313363e (superseded — state fully replaced; counts 20->28, kernel change added, pushed through a493332+643ec9e). (supersedes 09c1a6d5d70c0296d7f75a8dd66eb1e6b1805fffed39db6d8146014d1313363e)
+- 2026-12-03T12:54:39Z [id:00c2b306fe8d9e8143ed4ac18e7f8b1d241ef845cf91918924fa308d2bdcef0d] (#resume-heaven-format) Format: 1
+  2026-12-03T17:35:00Z [heaven (github.com/charly-vibes/heaven) main @ 81de9c3] resume-heaven-format (pi session 01a23be3)
+  
+  Task: AFK autonomous-implementation readiness for the v1 line (user ask: ensure all specs have well-defined tickets + plan AFK implementation). Session was planning/hygiene, not code: both openspec changes still unimplemented.
+  
+  Phase: planning complete; implementation not started.
+  
+  State since b6404b1 (pushed through de9184a, a140f49, 6d405e0, 81de9c3; origin up to date): ticket graph wired in bd — heaven-tgd closed (dup of ll0); heaven-bhq filed (tidy = AFK step 0, untrack .pretender churn); heaven-j1l decomposed into children heaven-pzq (prob solver, oracle 0.874329), heaven-v26 (extract), heaven-qzj (PNML), heaven-2hp (DoctorCheck); markdown-authoring pruned per D14; hook-enforcement mapped to 8l9. Dependencies: ll0 blocked-by 3tt+bhq; cri/v26/8l9 blocked-by ll0; fxh/78l/pzq/qzj/2hp blocked-by 3tt — bd ready yields the exact runnable set. AFK plan committed at notes/afk-implementation-plan.org (coverage table, per-run protocol: claim→tdd-ro5→RED-first→gates→archive→close→export→push; stop conditions: 2 failed fixes / conflicts / context 40%). ddl init --gates ran: lefthook gates live (pre-commit sad+bd+ah-check+pretender-gate+spk-lint, pre-push ah-check), beads flipped no-db (issues.jsonl source of truth), ticket metadata schema stamped (lane ∈ afk/hitl/design/review + estimate_minutes 5-240 REQUIRED on bd create — pass --metadata; all 14 tickets stamped). Hegel audit: hegel.dev = Hypothesis-lineage PBT (hegeltest v0.54.3, Antithesis); heaven has NO property tests despite layer.md laws (port-merge identity/associativity, replay determinism, TOKEN_CEILING); spk chain default is proptest — spike heaven-i35 decides, default proptest. GHA gap: only pretender.yml (SARIF); cargo test never runs remotely — heaven-22l filed for ci.yml running just ci.
+  
+  Exact next action: AFK run 1 = heaven-bhq (claim, gitignore + git rm --cached .pretender/history/ + .pretender/last-check.json, commit). Then run 2 = heaven-3tt per plan (22 contract tests, configure cargo runner in .espectacular/config.toml [runners] — first mover; ah check --run-tests green from slice 1). Follow notes/afk-implementation-plan.org per-run protocol.
+  
+  Constraints: kernel v0.1 frozen (exit 0/3/4/6/2; TOML interchange); lint reads structure never prose, exit 0/4/2; compile preserves row IDs → byte-identical md==toml findings; no advisory lint rules v1; 50 contract TOMLs declared-not-implemented is BY DESIGN red under --run-tests until slices land. Push standing-authorized for green-gated runs per repo AGENTS.md mandate (plan records this; user has not objected — flip plan section if they do).
+  
+  Ownership: all tickets open/unclaimed; bhq is next (P1). bd-primary note parked on heaven-bhq with the same resume state.
+  
+  Validation: all work committed+pushed through the new lefthook gates (green); ddl doctor beads checks all pass; ah check green structurally; cargo test not run this session (no code changes).
+  
+  Unresolved: lefthook install targeted .beads/hooks via core.hooksPath (working); heaven-22l ci.yml not yet written; hegel-vs-proptest undecided (i35); teg open.
+  
+  Previous entry: b6404b1a6b833abb972a00347caf6d4eb3ae6f72ace87ba44da06847c53eba1b (superseded — state fully replaced: tickets+deps+gates+plan now exist; spec-complete facts carried forward). (supersedes b6404b1a6b833abb972a00347caf6d4eb3ae6f72ace87ba44da06847c53eba1b)

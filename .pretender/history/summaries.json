@@ -5,31 +5,15 @@
       "rule_key": "function_lines_max",
       "role": "app",
       "area": "src",
-      "count": 161,
+      "count": 224,
       "distinct_files": 6,
       "distinct_days": 1
     },
     {
-      "rule_key": "abc_max",
+      "rule_key": "nesting_max",
       "role": "app",
       "area": "src",
-      "count": 92,
-      "distinct_files": 4,
-      "distinct_days": 1
-    },
-    {
-      "rule_key": "cognitive_max",
-      "role": "app",
-      "area": "src",
-      "count": 92,
-      "distinct_files": 4,
-      "distinct_days": 1
-    },
-    {
-      "rule_key": "cyclomatic_max",
-      "role": "app",
-      "area": "src",
-      "count": 92,
+      "count": 128,
       "distinct_files": 4,
       "distinct_days": 1
     },
@@ -37,23 +21,39 @@
       "rule_key": "mut_ratio",
       "role": "app",
       "area": "src",
-      "count": 92,
+      "count": 128,
       "distinct_files": 4,
       "distinct_days": 1
     },
     {
-      "rule_key": "nesting_max",
+      "rule_key": "cyclomatic_max",
       "role": "app",
       "area": "src",
-      "count": 92,
+      "count": 128,
+      "distinct_files": 4,
+      "distinct_days": 1
+    },
+    {
+      "rule_key": "cognitive_max",
+      "role": "app",
+      "area": "src",
+      "count": 128,
+      "distinct_files": 4,
+      "distinct_days": 1
+    },
+    {
+      "rule_key": "abc_max",
+      "role": "app",
+      "area": "src",
+      "count": 128,
       "distinct_files": 4,
       "distinct_days": 1
     }
   ],
   "resolution": {
     "fixed": 0,
-    "still_open": 43,
-    "new": 0,
-    "rate": 0.0
+    "still_open": 0,
+    "new": 43,
+    "rate": null
   }
 }
