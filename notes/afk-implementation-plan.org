@@ -26,6 +26,8 @@ and explicit stop conditions.
 | ddl catalog + tap registration     | n/a (mechanical)                     | heaven-teg   | yes       |
 | PBT engine spike (hegel vs proptest) | hegel.dev research in ticket body   | heaven-i35   | yes (design lane) |
 | GHA workflow for just ci             | n/a (mechanical)                     | heaven-22l   | yes       |
+| Skill fixtures (catitas corpus E1/E2)| notes/experiments-benchmarks.org     | heaven-nq4   | yes       |
+| Experiment runner + benches          | notes/experiments-benchmarks.org     | heaven-xes   | yes       |
 | v0.2 umbrella                      | n/a                                  | heaven-j1l   | closes last |
 
 heaven-tgd closed as dup of heaven-ll0 (2026-12-03). heaven-lgv (e2e-seam)
@@ -36,7 +38,7 @@ already closed; task 4.1 of 3tt is satisfied on that point.
 1. heaven-bhq  (tidy; nothing blocks it)
 2. heaven-3tt  (after bhq)
 3. heaven-ll0  (after 3tt + bhq)
-4. heaven-cri, heaven-v26, heaven-8l9 (after ll0); heaven-fxh, heaven-78l, heaven-pzq, heaven-qzj, heaven-2hp (after 3tt)
+4. heaven-cri, heaven-v26, heaven-8l9, heaven-nq4 (after ll0/bhq per graph); heaven-fxh, heaven-78l, heaven-pzq, heaven-qzj, heaven-2hp, heaven-xes (after 3tt/nq4)
 5. heaven-i35 (PBT spike, any time; design lane) · heaven-teg (any time; independent)
 6. heaven-j1l  (umbrella; closes when all children close)
 

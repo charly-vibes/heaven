@@ -1,0 +1,86 @@
+#+TITLE: heaven — experiments & benchmarks from the catitas skill corpus
+#+DATE: 2026-12-03
+#+HEAD: design artifact for the experiment suite; sources = 4 catitas conversations (ids below)
+
+* Sources (catitas corpus, read-only)
+
+| Conv | Provider | What it defines |
+|------+----------+-----------------|
+| =6b0fa3cb= | chatgpt | 50-skill sample frame; skillnet naming; 14-perspective ontology |
+| =6b0fa884= | chatgpt | 70-row test register + source review: per-family recommended first tests; execution order; evidence protocol (§6/§7) |
+| =6b107020= | chatgpt | five-skill guarantee table; RPI invariant example; =renew= SkillNet contract REQ-01..05 + derived REQ-10..15 |
+| =3c25ea53= | claude  | 118 SKILL.md corpus (8 repos); four-skill glued net (64 states); prob oracle 0.874329; negative register (retry-no-budget → exit 6; tiny-budget false deadlock → now UNKNOWN) |
+
+Access via =catitas locate <id>= / =catitas show= — never edit =raw/=.
+
+* Skill inventory
+
+**Canonical five (guarantee table, 6b107020 §3)** — each has a verifiable
+unreachability property:
+
+1. *HumanLayer RPI* — =implemented= unreachable without a current plan
+2. *Antithesis setup* — =ready= unreachable without successful verification
+3. *Hamel evaluator* — =validated= unreachable without reference evidence + acceptance criteria
+4. *Claude API* — =submission= unreachable without authorization + request validation
+5. *Incitaciones renew* — =confirmed-ownership= unreachable without tracker confirmation; obligations REQ-10..15 (prereqs-before-claim, confirm-before-report, unknown≠success, reconcile-unknown-before-retry, conflict≠success, no-work terminal)
+
+**Glued reference net (3c25ea53)**: TDD + verification-before-completion +
+two-stage review + finishing-the-branch → 64 states, checks clean,
+prob = 0.874329 (hand-verified).
+
+**Corpus scale**: 118 unique SKILL.md (claude conv, 8 repos — incl. grill
+family, docx/pptx, skill-creator, planning-with-files); 70-row test register
+(chatgpt conv §1 — must be reconstructed from transcript into CSV; not on disk).
+
+**Per-family first-test lists (6b0fa884 §2)**: Antithesis ×10 (missing
+prereq, invalid harness, unvalidated launch, denied launch, exhausted budget,
+concurrency limit, stale run ID, mutation→assertion, surviving mutant,
+resumed triage); Hamel ×7 (ambiguous route, split leakage, imbalance, label
+disagreement, judge-prompt change, synthetic-only validation, score w/o
+uncertainty); HumanLayer ×8 (rejected edit, ambiguous target, conflicting
+instructions, out-of-scope edit, partial write, stale read, no diff readback,
+early loop stop); Willison-adapters ×10 security (path traversal, symlink
+escape, duplicate replace, create-existing, MemoryFS isolation, SQLite
+persistence, MCP identity, malicious tool description, unauthorized discovery,
+error propagation); provider/credential gates (mock creds only, never live).
+
+* Experiment matrix
+
+| ID | Experiment | Input | Oracle | Metric / pass |
+|----+------------+-------+--------+---------------|
+| E1 | Guarantee verification | 5 canonical nets (TOML) | kernel check: target state unreachable w/o precondition (6b107020 §3) | exit 0, 0 findings, per-skill |
+| E2 | Violation detection recall | mutant corpus: drop guard arc / bypass gate / remove drain (budget) / skip approval / forge evidence — × 5 skills + family first-tests as scenarios | expected finding class per mutant (3/4/6 taxonomy) | detection rate ≥ 1.0 on seeded mutants; per-class breakdown |
+| E3 | Prob-solver accuracy | glued-4 net + per-skill compositions with declared p | 0.874329 hand calculation (3c25ea53) | \|computed − hand\| < 1e-6; scales via B1 |
+| E4 | Replay/gate decision correctness | synthesized logs per canonical net: compliant, skipped step, forged evidence, retry-no-budget, truncated/dup seq-num | expected exit/class per log | decision accuracy 100% on seeded logs |
+| E5 | Extract round-trip | 118-file SKILL.md corpus → extract → compile → check | lint-fail rate + md≡toml finding equivalence | parse-failure histogram; equivalence 100% on compilable files (needs ll0+v26) |
+| E6 | Outcome-unknown semantics | renew scenarios: unknown claim response | REQ-12/13: unknown lands in reconciliation place, never success/failure | net proves it (feeds heaven-78l design) |
+
+Negative-register lesson baked in: budget exhaustion must yield UNKNOWN
+(class 6), never a false deadlock (3c25ea53 tool bug, fixed).
+
+* Benchmark matrix
+
+| ID | Benchmark | Sizes | Metrics |
+|----+-----------|-------+---------|
+| B1 | Checker/prob scaling | glue k×4 real nets, k=1..16 (states ≈ 64k) | latency, peak RSS, states explored, budget-hit rate vs k |
+| B2 | Corpus throughput | 118 SKILL.md through lint→compile→check | files/s, parse-failure rate, findings histogram |
+| B3 | Ceiling sensitivity | TOKEN_CEILING 8→64→256 on glued-4 | latency, UNKNOWN rate (expect: exhaustion → UNKNOWN, never false deadlock) |
+| B4 | Replay log scaling | synthesized logs 10..10k events | replay latency, memory |
+
+* Evidence protocol (6b0fa884 §7)
+
+Every run records: heaven commit SHA, fixture file + hash, seed, budget
+settings, expected-vs-actual table, raw JSON envelope output. Fixtures live
+under =tests/fixtures/skills/= ; harness under =tests/= or =benches/= (cargo
+benches for B1-B4; integration runner for E1-E4).
+
+* Ticket mapping
+
+| Ticket | Scope |
+|--------+-------|
+| heaven-nq4 | E1+E2 fixtures: 5 canonical nets + glued-4 + mutant manifest w/ expected findings (TOML path — works on kernel v0.1 today) |
+| heaven-xes | Harness: E1-E4 runner + B1-B4 cargo benches + report table (blocked-by heaven-nq4) |
+| heaven-pzq | E3 oracles live here (0.874329 already noted) |
+| heaven-v26 + heaven-ll0 | E5 corpus round-trip (118-file corpus fixture for ll0 5.2) |
+| heaven-78l | E6 renew REQ-12/13 semantics as design input |
+| heaven-fxh | retry-no-budget mutant is E2's class-6 case → cross-check detector |
