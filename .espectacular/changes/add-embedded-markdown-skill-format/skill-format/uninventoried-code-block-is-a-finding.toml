@@ -1,0 +1,9 @@
+id = "uninventoried-code-block-is-a-finding"
+description = "anonymous fenced block finding"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_anonymous_code_block_fires", timeout_seconds = 60 }]

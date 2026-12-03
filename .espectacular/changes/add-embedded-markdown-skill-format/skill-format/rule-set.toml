@@ -1,0 +1,9 @@
+id = "rule-set"
+description = "executed rule set is exactly the seven named rules"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_rule_set_is_exact", timeout_seconds = 60 }]

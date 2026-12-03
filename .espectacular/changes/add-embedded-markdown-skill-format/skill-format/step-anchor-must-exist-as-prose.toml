@@ -1,0 +1,9 @@
+id = "step-anchor-must-exist-as-prose"
+description = "untaught step anchor finding"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_untaught_step_fires", timeout_seconds = 60 }]

@@ -1,0 +1,9 @@
+id = "check-on-markdown-equals-check-on-its-compiled-toml"
+description = "check md == check compiled toml"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "check_markdown_equivalent_to_toml", timeout_seconds = 60 }]

@@ -1,0 +1,9 @@
+id = "dangling-reference-is-a-finding"
+description = "dangling ref finding names citing row, exit 4"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_dangling_reference_fires", timeout_seconds = 60 }]

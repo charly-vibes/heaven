@@ -1,0 +1,9 @@
+id = "multi-input-synchronization-needs-no-arcs-table"
+description = "In cell with two places compiles to two consumed tokens"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "compile_multi_input_transition", timeout_seconds = 60 }]

@@ -60,3 +60,11 @@
 - [ ] 6.1 `just ci` green (fmt, clippy -D warnings, tests)
 - [ ] 6.2 README front-door updated (SKILL.md is canonical; TOML is
       interchange)
+
+## 7. Correspondence wiring
+
+- [ ] 7.1 Implement the 17 declared contract tests (names in
+      `.espectacular/changes/add-embedded-markdown-skill-format/skill-format/`);
+      `ah check --changes add-embedded-markdown-skill-format --run-tests`
+      must stay green from slice 2 onward — specodelic layer.md properties
+      and espectacular contracts are the same fixtures seen twice

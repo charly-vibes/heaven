@@ -1,0 +1,9 @@
+id = "det-without-expected-exit-is-a-row-level-format-error"
+description = "det without expect_exit rejected, exit 4"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_det_without_expect_exit_fires", timeout_seconds = 60 }]

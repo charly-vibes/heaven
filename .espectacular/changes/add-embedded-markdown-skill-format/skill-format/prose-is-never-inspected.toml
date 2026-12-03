@@ -1,0 +1,9 @@
+id = "prose-is-never-inspected"
+description = "prose-only diffs produce identical findings"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_prose_does_not_change_findings", timeout_seconds = 60 }]

@@ -1,0 +1,9 @@
+id = "non-ears-statement-is-rejected-at-the-format-layer"
+description = "non-EARS statement rejected, exit 4"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_non_ears_statement_fires", timeout_seconds = 60 }]

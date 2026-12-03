@@ -1,0 +1,9 @@
+id = "same-input-compiles-byte-identical"
+description = "compile deterministic with digest"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "compile_is_deterministic", timeout_seconds = 60 }]

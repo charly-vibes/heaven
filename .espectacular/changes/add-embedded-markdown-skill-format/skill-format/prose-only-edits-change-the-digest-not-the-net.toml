@@ -1,0 +1,9 @@
+id = "prose-only-edits-change-the-digest-not-the-net"
+description = "prose edit changes digest only"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "compile_prose_edit_keeps_net", timeout_seconds = 60 }]

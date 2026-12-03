@@ -1,0 +1,9 @@
+id = "coverage-obligations"
+description = "coverage rule obligations enforced"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "lint_coverage_obligations", timeout_seconds = 60 }]
