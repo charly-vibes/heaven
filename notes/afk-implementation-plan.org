@@ -25,6 +25,7 @@ and explicit stop conditions.
 | Genesis DoctorCheck                | idea only                            | heaven-2hp   | propose-first |
 | ddl catalog + tap registration     | n/a (mechanical)                     | heaven-teg   | yes       |
 | PBT engine spike (hegel vs proptest) | hegel.dev research in ticket body   | heaven-i35   | yes (design lane) |
+| GHA workflow for just ci             | n/a (mechanical)                     | heaven-22l   | yes       |
 | v0.2 umbrella                      | n/a                                  | heaven-j1l   | closes last |
 
 heaven-tgd closed as dup of heaven-ll0 (2026-12-03). heaven-lgv (e2e-seam)
@@ -99,6 +100,10 @@ ticket per session (context discipline).
   spk compile emits proptest artifacts (the ecosystem default); hegel-rust
   (hegeltest v0.54.3, Hypothesis-lineage, Antithesis) is the challenger —
   spike heaven-i35 decides; default = proptest.
+- GHA: only pretender.yml (SARIF) exists — cargo test never runs remotely.
+  heaven-22l adds ci.yml running just ci; add `ah check --run-tests` to it
+  once the cargo runner is configured (3tt slice 1.1). Until then the only
+  remote signal on main is pretender.
 - Ticket metadata schema (ddl-stamped, write-once in .beads/config.yaml):
   every issue requires metadata lane ∈ {afk, hitl, design, review} and
   estimate_minutes ∈ [5, 240]; bd refuses create/update otherwise. All
