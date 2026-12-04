@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "generator": "0.4.1+render-8f9b24502c676ff2",
+  "ledger_digest": "2d8dafd77a77e062e81ad84dd52ee95745a8049ac8aa4aa921df6459da7163b2",
+  "documents": {
+    "brief.md": {
+      "content_hash": "1599250a77aa4b85ab80987263069d27a3d66a8e274d8aa6b02e7e48327e837d",
+      "blocks": [],
+      "sources": {},
+      "omitted": [
+        {
+          "family": "exploration",
+          "kind": "exploration-brief",
+          "reason": "no-records"
+        }
+      ]
+    },
+    "index.md": {
+      "content_hash": "9abd8aa060486177fe3f1eac22d211bc4282c0acfefd49e9a03155d5dd397215",
+      "blocks": [
+        "orientation.research-map"
+      ],
+      "sources": {
+        "orientation.research-map": [
+          "heaven/Artifact/01f4ecf",
+          "heaven/Artifact/08b7c8a",
+          "heaven/Artifact/0964817",
+          "heaven/Artifact/09c3968",
+          "heaven/Artifact/0cea848",
+          "heaven/Artifact/16ad4ed",
+          "heaven/Artifact/1ae8d93",
+          "heaven/Artifact/1cbbb1f",
+          "heaven/Artifact/21c4ac4",
+          "heaven/Artifact/28e4be9",
+          "heaven/Artifact/2bd9bb6",
+          "heaven/Artifact/46ecfaa",
+          "heaven/Artifact/47366b8",
+          "heaven/Artifact/51d8997",
+          "heaven/Artifact/54aa4b2",
+          "heaven/Artifact/60fe399",
+          "heaven/Artifact/643ec9e",
+          "heaven/Artifact/65d2f87",
+          "heaven/Artifact/6815b49",
+          "heaven/Artifact/6b22488",
+          "heaven/Artifact/6d405e0",
+          "heaven/Artifact/6f9de4e",
+          "heaven/Artifact/78ab17e",
+          "heaven/Artifact/7d0474b",
+          "heaven/Artifact/7ee94ed",
+          "heaven/Artifact/819ae09",
+          "heaven/Artifact/81de9c3",
+          "heaven/Artifact/8219e11",
+          "heaven/Artifact/8ed89ee",
+          "heaven/Artifact/8eea953",
+          "heaven/Artifact/9199802",
+          "heaven/Artifact/9af7d19",
+          "heaven/Artifact/a13a586",
+          "heaven/Artifact/a140f49",
+          "heaven/Artifact/a1ac991",
+          "heaven/Artifact/a493332",
+          "heaven/Artifact/c145b17",
+          "heaven/Artifact/c6913dc",
+          "heaven/Artifact/c6aecfe",
+          "heaven/Artifact/cbc2231",
+          "heaven/Artifact/cd4dc6e",
+          "heaven/Artifact/de9184a",
+          "heaven/Artifact/designs-2026-12-02-green-implemented-all-modules-minimum-correct-mo",
+          "heaven/Artifact/designs-2026-12-02-refactor-extracted-duplicated-gate-check-logic-r",
+          "heaven/Artifact/designs-2026-12-03-green-wave-1-oracles-all-green-just-ci-exit-0",
+          "heaven/Artifact/designs-2026-12-03-refactor-heaven-afk-orchestration-step-refactor",
+          "heaven/Artifact/designs-2026-12-03-refactor-wave-1-tidy-round-landed-pre-verificatio",
+          "heaven/Artifact/e5efa90",
+          "heaven/Artifact/e8e5c2d",
+          "heaven/Artifact/f16c452",
+          "heaven/Artifact/fdb2722",
+          "heaven/Artifact/handoffs-2026-12-02-session-end",
+          "heaven/Artifact/handoffs-2026-12-03-session-end",
+          "heaven/Artifact/plans-2026-12-02-heaven-v0-1-skillnet-kernel-cli-on-genesis-vibes",
+          "heaven/Artifact/plans-2026-12-03-plan-orchestrated-afk-implementation-per-notes-af",
+          "heaven/Artifact/research-2026-12-02-orient-heaven-new-charly-vibes-cli-implementing",
+          "heaven/Artifact/research-2026-12-02-quality-ledger-changed-src-reach-rs-visited-ded",
+          "heaven/Artifact/research-2026-12-02-red-command-cargo-test-tests-kernel-rs-16-fail",
+          "heaven/Artifact/research-2026-12-02-ro5u-fixes-h1-reach-rs-visited-dedup-now-keys-on",
+          "heaven/Artifact/research-2026-12-02-ship-commit-8219e11-full-skillnet-cli-delivery",
+          "heaven/Artifact/research-2026-12-03-check-chatgpt-6b117af6-heaven-as-portable-skill-runtime",
+          "heaven/Artifact/research-2026-12-03-orient-heaven-afk-orchestration-orchestrated-ex",
+          "heaven/Artifact/research-2026-12-03-quality-ledger-wave-1-heaven-afk-orchestration",
+          "heaven/Artifact/research-2026-12-03-quality-ledger-wave-2-parser-tablehead-pretender-adopt",
+          "heaven/Artifact/research-2026-12-03-red-standing-red-by-design-22-contract-tomls-in",
+          "heaven/Artifact/research-2026-12-03-ro5u-fixes-0-critical-0-high-findings-no-code",
+          "heaven/Artifact/research-2026-12-03-ro5u-review-wave-1-pass-0-critical-0-high-1",
+          "heaven/Artifact/research-2026-12-03-ship-wave-1-complete-commits-6f9de4e-a13a586",
+          "heaven/Artifact/research-2026-12-03-spec-add-embedded-markdown-skill-format-openspec"
+        ]
+      },
+      "omitted": []
+    },
+    "overview.md": {
+      "content_hash": "ca69ad6be7fb4570f8a7e43b678e796c21470c6f62bc3e936b995af6f13ada1a",
+      "blocks": [],
+      "sources": {},
+      "omitted": [
+        {
+          "family": "orientation",
+          "kind": "project-overview",
+          "reason": "no-records"
+        }
+      ]
+    },
+    "reuse": {
+      "content_hash": "e4e2027f14b8a876138d8d6e4f550927a632d24042e885daea4717f40591bf74",
+      "blocks": [
+        "reuse-handoff.handoff"
+      ],
+      "sources": {
+        "reuse-handoff.handoff": [
+          "heaven/Artifact/handoffs-2026-12-02-session-end",
+          "heaven/Artifact/handoffs-2026-12-03-session-end"
+        ]
+      },
+      "omitted": [
+        {
+          "family": "reuse-handoff",
+          "kind": "technical-reference",
+          "reason": "no-records"
+        },
+        {
+          "family": "reuse-handoff",
+          "kind": "reproduction-package",
+          "reason": "no-records"
+        },
+        {
+          "family": "reuse-handoff",
+          "kind": "knowledge-brief",
+          "reason": "no-records"
+        }
+      ]
+    },
+    "understanding.md": {
+      "content_hash": "dddfda3e7041c2923aef70ccc334b310bdf42e89e41a137a34e5c05b3a5130ce",
+      "blocks": [],
+      "sources": {},
+      "omitted": [
+        {
+          "family": "understanding",
+          "kind": "findings-and-analysis",
+          "reason": "no-records"
+        },
+        {
+          "family": "understanding",
+          "kind": "decision-record",
+          "reason": "no-records"
+        }
+      ]
+    }
+  }
+}
