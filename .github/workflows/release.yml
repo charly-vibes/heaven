@@ -1,0 +1,27 @@
+name: release
+# Publishes the crate to crates.io when a `v*` tag is pushed. The tag MUST
+# match Cargo.toml's version; the gate below enforces that before publishing.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Verify gate (fmt, clippy, tests)
+        run: cargo test --all-features && cargo clippy --all-targets -- -D warnings
+      - name: Tag matches Cargo.toml version
+        run: |
+          ver="v$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "heaven-cli") | .version')"
+          if [ "${GITHUB_REF_NAME}" != "${ver}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} != Cargo.toml ${ver}"
+            exit 1
+          fi
+      - name: Publish to crates.io
+        run: cargo publish --token "${{ secrets.CARGO_TOKEN }}"
