@@ -8,6 +8,22 @@ repository = "https://github.com/charly-vibes/heaven"
 readme = "README.md"
 keywords = ["llm", "agents", "petri-net", "skills", "cli"]
 categories = ["command-line-utilities", "development-tools"]
+# Agent-workspace dirs: research ledgers, spawn logs (colons break cargo
+# package), tracker exports, experiment notebooks — none ship with the crate.
+exclude = [
+    ".wai",
+    ".whisper",
+    ".beads",
+    ".pretender",
+    ".kaya",
+    "notes",
+    "openspec",
+    "specs",
+    "specs-archive",
+    ".ddl",
+    ".espectacular",
+    "tmp",
+]
 
 [lib]
 name = "heaven"
