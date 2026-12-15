@@ -1,0 +1,24 @@
+All six checks executed from repo root at `a13a586` (matches expected HEAD). Final report:
+
+## Test run report — tdd-ro5-2026-12-03-heaven-afk-orchestration, step **green**
+
+| # | Command | Exit | Result |
+|---|---------|------|--------|
+| 1 | `cargo test` | **0** | 14 binaries, all `ok` — 51 passed, 0 failed, 2 ignored |
+| 2 | `cargo test --features spike-hegel --test pbt_hegel` | **0** | 1 passed (`port_merge_identity_hegel`), 1 ignored (`seeded_failure_identity_including_name_hegel`) |
+| 3 | `ah check --changes spec-kernel-net-behavior --run-tests` | **1** (expected: findings exist) | structural: **0**, execution: **1**, passed: **21** |
+| 4 | `pretender check` | **0** | `27 known (baselined), 0 new` |
+| 5 | `cargo clippy --all-targets -- -D warnings` | **0** | clean |
+| 6 | `cargo fmt --check` | **0** | clean (empty diff) |
+
+**Verdict: matches expected state — all green.**
+
+Details on the two expected non-green notes:
+
+1. **ah check execution issue** — exactly one finding, kind `no-tests-ran`, severity `error`:
+   - Scenario: `producing-without-prior-is-a-gate-violation` ("Producing without prior is a gate violation"), spec `kernel-net-behavior`
+   - Test: `cargo test -- gate_closes_all_paths` → exit 0 but `test gate_closes_all_paths ... ignored, deviation: GateViolation witness omits the violating transition's name — src/reach.rs:133 formats only the firing path, gated place, and missing prior, and per-(transition, place) dedup (src/reach.rs:128) keeps a first firing off the path`
+   - Suggested action: `edit_code_not_scenario` — this is the documented frozen-kernel deviation (ignore annotation says "deviation:"); 21/21 other scenarios passed with tests executing.
+2. **Ignored seeded spike test** — `seeded_failure_identity_including_name_hegel`, "ignored, seeded spike artifact — deterministic 20-draw replay recorded in notes/pbt-engine-spike-decision.md". (Its non-hegel twin `seeded_failure_identity_including_name` is likewise ignored in the full `cargo test` run, with the proptest counterexample note.)
+
+**Repo integrity:** I edited no files — all command output went to `/tmp`. `git status --porcelain` shows 2 pre-existing dirty paths not from this run: `M .whisper/branches/main/notes.md` and untracked `.wai/projects/heaven/designs/2026-12-03-green-wave-1-oracles-all-green-just-ci-exit-0.md` (orchestrator-session artifacts).

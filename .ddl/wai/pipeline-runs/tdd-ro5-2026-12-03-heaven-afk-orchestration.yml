@@ -1,0 +1,12 @@
+run_id: tdd-ro5-2026-12-03-heaven-afk-orchestration
+pipeline: tdd-ro5
+topic: heaven-afk-orchestration
+created_at: '2026-12-03T16:07:32.042558047+00:00'
+current_step: 9
+approvals:
+  ship-close: '2026-12-03T20:30:50.857257881+00:00'
+epic: null
+child_issues: []
+child_runs: []
+handoff_artifact: null
+bypasses: []

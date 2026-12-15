@@ -1,0 +1,28 @@
+All gates executed at `a13a586d0248d91373e7be6a82bc6e0d07fab31a` (tree matched expected layout; no files edited by me). Verbatim results:
+
+## Gate battery report
+
+| # | Command | Exit code | Result | Expected | Match |
+|---|---------|-----------|--------|----------|-------|
+| 1 | `cargo test` | **0** | 51 passed, 0 failed, **2 ignored** | 51 passed, 2 ignored incl seeded artifacts | ✅ |
+| 2 | `cargo clippy --all-targets -- -D warnings` | **0** | `Finished dev profile` — no warnings | clean | ✅ |
+| 3 | `cargo fmt --check` | **0** | no output (no diffs) | clean | ✅ |
+| 4 | `pretender check` | **0** | `gate: 27 known (baselined), 0 new` | 27 known, 0 new | ✅ |
+| 5 | `ah check --changes spec-kernel-net-behavior --run-tests` | **1** (findings-exist envelope) | `structural: 0, execution: 1, passed: 21` | 21 passed + 1 execution issue (documented deviation) | ✅ |
+
+### Detail on the expected findings
+
+**cargo test (2 ignored, both intentional):**
+- `kernel_contracts::gate_closes_all_paths` — `ignored, deviation: GateViolation witness omits the violating transition's name — src/reach.rs:133...`
+- `pbt_laws::seeded_failure_identity_including_name` — `ignored, seeded spike artifact — proptest counterexample (minimal empty net, n0 vs n0+) recorded in notes/pbt-engine-spike-decision.md`
+
+**ah check single execution finding** (`severity: error`, kind `no-tests-ran`):
+- Scenario `producing-without-prior-is-a-gate-violation` in `openspec/specs/kernel-net-behavior/spec.md`
+- Its mapped test `cargo test -- gate_closes_all_paths` exited 0 but matched only the ignored test (stdout tail: `1 ignored; 9 filtered out`) → 0 tests ran
+- Confirmed mapped to documented deviation: **heaven-8fc** in `.beads/issues.jsonl` ("gate-violation witness omits the firing transition's name — reach.rs:133… test `#[ignore]`d, tests/CONTRACT-DEVIATIONS.md"), with the in-repo record at `tests/CONTRACT-DEVIATIONS.md` under heading `## producing-without-prior-is-a-gate-violation`
+
+### Bonus observation (refactor quality)
+
+The post-refactor split left **all 13 test files individually green** under pretender (`tests/cli_check/cli_parse/cli_replay/kernel/kernel_contracts/kernel_merge/kernel_reach/kernel_replay/pbt_ceiling/pbt_hegel/pbt_laws.rs` + `tests/common/{mod,cli,nets}.rs` all `✓ all green`) — the refactor didn't just relocate violations, it cleared the test-side ones beyond the 27 baselined (now confined to `src/` + baselined `params_max`/`file_lines`/`function_lines_max` in tests).
+
+## Verdict: **STEP VERIFICATION PASS** — every gate matches the expected post-refactor state exactly.
