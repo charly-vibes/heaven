@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "envelope_version": "0.1",
+  "cli_version": "0.5.0",
+  "envelope_kind": "ok",
+  "data": {
+    "schema_version": "brief.v1",
+    "as_of": "2026-12-15",
+    "generated_at": "2026-12-15T18:46:03.591491108Z",
+    "sources": [
+      {
+        "name": "beads",
+        "status": "missing",
+        "observed_at": null,
+        "staleness": "unknown",
+        "detail": ".beads/issues.jsonl does not exist"
+      },
+      {
+        "name": "git",
+        "status": "present",
+        "observed_at": "2026-12-15T18:45:54Z",
+        "staleness": "fresh",
+        "detail": null
+      },
+      {
+        "name": "openspec",
+        "status": "present",
+        "observed_at": "2026-12-03T20:20:22Z",
+        "staleness": "fresh",
+        "detail": null
+      },
+      {
+        "name": "whisper",
+        "status": "present",
+        "observed_at": "2026-12-03T15:17:06Z",
+        "staleness": "fresh",
+        "detail": null
+      },
+      {
+        "name": "curation",
+        "status": "missing",
+        "observed_at": null,
+        "staleness": "unknown",
+        "detail": ".podras/curation.toml does not exist"
+      }
+    ],
+    "curation": {
+      "updated_at": null,
+      "confirmed_at": null
+    },
+    "purpose_lite": null,
+    "focus": [],
+    "in_flight": [],
+    "blocked": [],
+    "next": [],
+    "parked": [],
+    "needs_retriage": [],
+    "recent": [
+      {
+        "sha": "4124ef3d121be0904e06ebb4ebdb9fb059a424b8",
+        "committed_at": "2026-12-15T18:45:54Z",
+        "subject": "chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape",
+        "outcome": null
+      },
+      {
+        "sha": "fe88e8b357c9a6a2d5094803d52849923f68a696",
+        "committed_at": "2026-12-15T15:22:38Z",
+        "subject": "chore: bump ddl to 0.14.3 and guard the bootstrap against rust-cache shadowing",
+        "outcome": null
+      },
+      {
+        "sha": "c20a9bf98738e4f95f7d3814af36d829a8923c23",
+        "committed_at": "2026-12-15T14:34:45Z",
+        "subject": "chore: declare the tool environment and convert CI to the lock (DDL-5f0m)",
+        "outcome": null
+      },
+      {
+        "sha": "1978d83ffdb5f29badff1d76f9f6e4d0a13e3c6a",
+        "committed_at": "2026-12-12T14:19:57Z",
+        "subject": "chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)",
+        "outcome": null
+      },
+      {
+        "sha": "6b855ba69f6065b9e9bdeb221cad9d3d89c5b8c6",
+        "committed_at": "2026-12-04T00:14:43Z",
+        "subject": "chore(kaya): compile research record (orientation research-map + handoff)",
+        "outcome": null
+      }
+    ],
+    "health": {
+      "status": "unknown",
+      "basis": "none",
+      "signals": [],
+      "owner": null,
+      "reason": null
+    },
+    "truncation": {
+      "applied": true,
+      "omitted_counts": {
+        "recent": 51
+      }
+    },
+    "head_sha": "4124ef3d121be0904e06ebb4ebdb9fb059a424b8",
+    "source_hash": "9f58be5118bece496813095ca41763b552d487a04eeebce8ee9b29dcbe922635",
+    "warnings": [
+      {
+        "source": "beads",
+        "code": "beads_missing",
+        "detail": "missing .beads/issues.jsonl"
+      },
+      {
+        "source": "curation",
+        "code": "curation_missing",
+        "detail": ".podras/curation.toml does not exist"
+      }
+    ]
+  },
+  "warnings": [],
+  "hints": [],
+  "meta": {
+    "duration_ms": 0,
+    "tx": null,
+    "request_id": null
+  }
+}
