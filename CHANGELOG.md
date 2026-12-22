@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
 ### BREAKING
 
 - Retry loops are reported with kind `uncontrolled-loop`; consumers matching

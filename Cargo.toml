@@ -1,6 +1,6 @@
 [package]
 name = "heaven-cli"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "SkillNet for the charly-vibes suite — model, check, and enforce agent skills as typed Petri nets"
 license = "Apache-2.0"
