@@ -1,0 +1,9 @@
+id = "header-cells-default"
+description = "header-cells-default: header_cells_default, header_requires_name"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "header_cells_default", timeout_seconds = 60 }, { flags = "header_requires_name", timeout_seconds = 60 }]

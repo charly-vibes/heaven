@@ -1,0 +1,9 @@
+id = "static-proved-facts-stand-when-exploration-is-unknown"
+description = "static-proved-facts-stand-when-exploration-is-unknown: check_budget_hit_still_reports_static_facts"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "check_budget_hit_still_reports_static_facts", timeout_seconds = 60 }]

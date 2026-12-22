@@ -1,9 +1,0 @@
-id = "self-loop-without-budget-is-flagged"
-description = "self-loop-without-budget-is-flagged: self_loop_without_budget_is_flagged"
-archetype = "SA"
-status = "active"
-superseded_by = ""
-authored_with = "0.13.0"
-
-[tests]
-cargo = [{ flags = "self_loop_without_budget_is_flagged", timeout_seconds = 60 }]

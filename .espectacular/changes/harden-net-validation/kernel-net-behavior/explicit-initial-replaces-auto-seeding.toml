@@ -1,9 +1,0 @@
-id = "explicit-initial-replaces-auto-seeding"
-description = "explicit-initial-replaces-auto-seeding: initial_explicit_replaces_auto_seeding"
-archetype = "SA"
-status = "active"
-superseded_by = ""
-authored_with = "0.13.0"
-
-[tests]
-cargo = [{ flags = "initial_explicit_replaces_auto_seeding", timeout_seconds = 60 }]
