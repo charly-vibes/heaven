@@ -1,0 +1,16 @@
+# A generator whose only dead marking exists because `acc` hits the implicit
+# token ceiling: a ceiling-deadlock hypothesis, not a proved deadlock.
+[net]
+name = "ceiling_gen"
+
+[net.initial]
+s = 1
+
+[place.s]
+[place.acc]
+
+[transition.gen]
+kind = "det"
+expect_exit = 0
+in = ["s"]
+out = ["s", "acc"]

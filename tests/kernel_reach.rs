@@ -189,3 +189,46 @@ fn prob_fail_outcomes_follow_p() {
         assert_eq!(finding_exit(&report.findings), exit, "exit at p = {p}");
     }
 }
+
+// === Ceiling-induced dead markings are hypotheses (clarify-check-outcomes) ===
+
+const CEILING_GEN: &str = include_str!("fixtures/nets/ceiling_gen.toml");
+
+fn ceiling_gen(acc_decl: &str) -> reach::ReachReport {
+    let toml = CEILING_GEN.replace("[place.acc]", acc_decl);
+    reach::explore(&common::parse(&toml), DEFAULT_BUDGET)
+}
+
+#[test]
+fn ceiling_deadlock_needs_an_undeclared_capacity() {
+    // (acc declaration, kind, label, exit): the implicit ceiling makes the
+    // dead marking a hypothesis; a declared capacity makes it a proved fact.
+    let table = [
+        (
+            "[place.acc]",
+            FindingKind::CeilingDeadlock,
+            Label::Hypothesis,
+            6,
+        ),
+        (
+            "[place.acc]\ncapacity = 8",
+            FindingKind::Deadlock,
+            Label::Proved,
+            3,
+        ),
+    ];
+    for (decl, kind, label, exit) in table {
+        let report = ceiling_gen(decl);
+        let got: Vec<_> = report.findings.iter().map(|f| (f.kind, f.label)).collect();
+        assert_eq!(got, vec![(kind, label)], "findings for `{decl}`");
+        assert_eq!(finding_exit(&report.findings), exit, "exit for `{decl}`");
+    }
+}
+
+#[test]
+fn ceiling_deadlock_witness_names_the_blocking_place() {
+    let report = ceiling_gen("[place.acc]");
+    let witness = &report.findings[0].witness;
+    assert!(witness.starts_with("init -> gen"), "{witness}");
+    assert!(witness.contains("implicit ceiling 8 on `acc`"), "{witness}");
+}

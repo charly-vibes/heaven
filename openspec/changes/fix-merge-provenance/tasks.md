@@ -44,3 +44,6 @@
   `merge.rs`).
 - Archive after `spec-kernel-net-behavior`. At archive, update the
   `port_only_glue` row in `layer.md` and kernel design D5's pinned edge.
+- Known limitation (design D2): seeding is exact for pairwise merges and for
+  chains where no shared place is produced into; the associativity property
+  narrows only its `net.initial` comparison accordingly.

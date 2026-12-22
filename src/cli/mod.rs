@@ -30,6 +30,9 @@ pub enum Command {
         /// State-space budget (states).
         #[arg(long, default_value_t = 100_000)]
         budget: usize,
+        /// Exit 5 instead of 0 when the outcome is `unknown`.
+        #[arg(long)]
+        fail_on_unknown: bool,
     },
     /// Render the net (read-only; a render is never a finding).
     Diagram {
@@ -44,6 +47,9 @@ pub enum Command {
         path: String,
         /// Firing log (JSONL, one {transition, exit, actor} per line).
         path_log: String,
+        /// Exit 3 when the log ends outside every declared terminal.
+        #[arg(long)]
+        require_terminal: bool,
     },
     /// Glue two nets along shared declared ports.
     Merge {
@@ -65,6 +71,9 @@ pub enum Command {
         /// State budget for the Markov-chain exploration (states).
         #[arg(long, default_value_t = crate::prob::STATE_BUDGET)]
         budget: usize,
+        /// Exit 5 instead of 0 when the outcome is `unknown`.
+        #[arg(long)]
+        fail_on_unknown: bool,
     },
     /// Run doctor checks.
     Doctor,
@@ -154,18 +163,50 @@ fn run_inner(cli: Cli) -> Result<i32, crate::HeavenError> {
         format: cli.format.format(),
     };
     match cli.command {
-        Command::Check { path, budget } => commands::check(&emit, &path, budget),
+        Command::Check {
+            path,
+            budget,
+            fail_on_unknown,
+        } => commands::check(&emit, bounded(&path, budget, fail_on_unknown)),
         Command::Diagram { path, format } => commands::diagram(&path, format),
-        Command::Replay { path, path_log } => commands::replay(&emit, &path, &path_log),
-        Command::Merge { a, b, out } => commands::merge(
-            &emit,
-            commands::MergeArgs {
-                a: &a,
-                b: &b,
-                out: out.as_ref(),
-            },
-        ),
-        Command::Prob { path, budget } => commands::prob(&emit, &path, budget),
+        Command::Replay {
+            path,
+            path_log,
+            require_terminal,
+        } => commands::replay(&emit, replay_args(&path, &path_log, require_terminal)),
+        Command::Merge { a, b, out } => commands::merge(&emit, merge_args(&a, &b, out.as_ref())),
+        Command::Prob {
+            path,
+            budget,
+            fail_on_unknown,
+        } => commands::prob(&emit, bounded(&path, budget, fail_on_unknown)),
         Command::Doctor => commands::doctor(&emit),
     }
+}
+
+/// Bundle the arguments shared by the bounded commands `check` and `prob`.
+fn bounded(path: &str, budget: usize, fail_on_unknown: bool) -> commands::BoundedArgs<'_> {
+    commands::BoundedArgs {
+        path,
+        budget,
+        fail_on_unknown,
+    }
+}
+
+/// Bundle the `replay` arguments.
+fn replay_args<'a>(
+    path: &'a str,
+    path_log: &'a str,
+    require_terminal: bool,
+) -> commands::ReplayArgs<'a> {
+    commands::ReplayArgs {
+        path,
+        path_log,
+        require_terminal,
+    }
+}
+
+/// Bundle the `merge` arguments.
+fn merge_args<'a>(a: &'a str, b: &'a str, out: Option<&'a String>) -> commands::MergeArgs<'a> {
+    commands::MergeArgs { a, b, out }
 }

@@ -3,12 +3,15 @@
 use crate::checks::Finding;
 use crate::model::NetDoc;
 use crate::semantics;
-use std::collections::{HashSet, VecDeque};
+use std::collections::{BTreeSet, HashSet, VecDeque};
 
 mod book;
+mod ceiling;
 mod node;
+mod trail;
 use book::Book;
-use node::{Attempt, Key, Node, outcomes};
+use node::{Attempt, Key, Node, outcomes, required_priors};
+use trail::{Step, extend};
 
 pub use crate::semantics::TOKEN_CEILING;
 
@@ -29,7 +32,10 @@ pub enum Outcome {
 
 /// Explore the reachable markings up to `budget` states. Deadlocks that are
 /// not terminal produce `Deadlock` findings (proved, with a firing-sequence
-/// witness); gate violations on explored paths produce `GateViolation`
+/// witness) — or, when the dead marking exists only because an output place
+/// with no declared capacity sits at the implicit `TOKEN_CEILING`, a
+/// `CeilingDeadlock` hypothesis naming the blocking places; gate violations
+/// on explored paths produce `GateViolation`
 /// (deduped per transition+place); declared terminals never reached produce
 /// `UnreachableTerminal` hypotheses. Budget exhaustion reports `BudgetHit`
 /// with **no findings** — an honest UNKNOWN never claims violations.
@@ -86,8 +92,11 @@ pub fn explore(doc: &NetDoc, budget: usize) -> ReachReport {
 /// goes into the `Book`.
 struct Explorer<'a> {
     doc: &'a NetDoc,
+    /// Gate `requires_prior` places, computed once: the dedup key keeps only
+    /// these of a node's priors.
+    required: BTreeSet<String>,
     seen: HashSet<Key>,
-    queue: VecDeque<Node>,
+    queue: VecDeque<Node<'a>>,
     book: Book<'a>,
 }
 
@@ -98,12 +107,14 @@ impl<'a> Explorer<'a> {
         let root = Node {
             marking,
             priors,
-            path: Vec::new(),
+            tip: None,
             unknown: None,
         };
+        let required = required_priors(doc);
         Explorer {
             doc,
-            seen: HashSet::from([root.key(doc)]),
+            seen: HashSet::from([root.key(&required)]),
+            required,
             queue: VecDeque::from([root]),
             book: Book::new(doc),
         }
@@ -123,9 +134,10 @@ impl<'a> Explorer<'a> {
         (states, false)
     }
 
-    fn visit(&mut self, node: &Node) {
+    fn visit(&mut self, node: &Node<'a>) {
         self.book.mark(node);
-        let enabled = semantics::enabled_names(self.doc, &node.marking);
+        let doc = self.doc;
+        let enabled = semantics::enabled_names(doc, &node.marking);
         if enabled.is_empty() {
             self.book.deadlock(node);
         }
@@ -134,14 +146,17 @@ impl<'a> Explorer<'a> {
         }
     }
 
-    /// Queue a successor unless its key was already seen (dedup at enqueue).
-    fn enqueue(&mut self, node: Node) {
-        if self.seen.insert(node.key(self.doc)) {
-            self.queue.push_back(node);
+    /// Queue a successor unless its key was already seen (dedup at enqueue);
+    /// only a queued state gets a trail link (its `child.tip` is still the
+    /// parent's).
+    fn enqueue(&mut self, mut child: Node<'a>, step: Step<'a>) {
+        if self.seen.insert(child.key(&self.required)) {
+            child.tip = extend(&child.tip, step);
+            self.queue.push_back(child);
         }
     }
 
-    fn expand(&mut self, node: &Node, name: &str) {
+    fn expand(&mut self, node: &Node<'a>, name: &'a str) {
         let doc = self.doc;
         let attempt = Attempt {
             name,
@@ -150,10 +165,14 @@ impl<'a> Explorer<'a> {
         let (fires, fails) = outcomes(attempt.t);
         if fires {
             self.book.gates(node, &attempt);
-            self.enqueue(node.fired(doc, &attempt));
+            let step = Step {
+                name,
+                failed: false,
+            };
+            self.enqueue(node.fired(doc, &attempt), step);
         }
         if fails {
-            self.enqueue(node.failed(&attempt));
+            self.enqueue(node.failed(&attempt), Step { name, failed: true });
         }
     }
 }

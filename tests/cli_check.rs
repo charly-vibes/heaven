@@ -276,3 +276,25 @@ fn initial_ghost_is_dangling_arc_and_skipped() {
     assert!(stdout.contains("ghost"), "ghost key named: {stdout}");
     assert!(stdout.contains("skipped"), "exploration skipped: {stdout}");
 }
+
+/// Exit code of `heaven check <net> <extra…>` for a fixture net body.
+fn check_exit(content: &str, extra: &[&str]) -> i32 {
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "net.toml",
+            content,
+        },
+    );
+    let out = heaven().args(["check", &net]).args(extra).assert();
+    out.get_output().status.code().unwrap_or(-1)
+}
+
+#[test]
+fn check_fail_on_unknown_exits_five_only_when_undecided() {
+    assert_eq!(check_exit(nets::GROWTH, &["--budget", "1"]), 0);
+    let flagged = ["--budget", "1", "--fail-on-unknown"];
+    assert_eq!(check_exit(nets::GROWTH, &flagged), 5);
+    assert_eq!(check_exit(nets::CLEAN, &["--fail-on-unknown"]), 0);
+}

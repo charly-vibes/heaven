@@ -23,11 +23,11 @@
 
 ## 4. `ceiling-deadlock` hypothesis (RED → GREEN)
 
-- [ ] 4.1 RED (`tests/kernel_reach.rs`): the `gen` net yields
+- [x] 4.1 RED (`tests/kernel_reach.rs`): the `gen` net yields
       CeilingDeadlock/hypothesis naming `acc`, exit 6, and no Deadlock; with
       `capacity = 8` on `acc`, a proved Deadlock, exit 3; verify they fail
       at HEAD
-- [ ] 4.2 GREEN: dead-marking classification (D2); verify 4.1,
+- [x] 4.2 GREEN: dead-marking classification (D2); verify 4.1,
       `kernel_reach`, `pbt_ceiling`, and `retry_checker` (the "exit 3 with a
       violation" scenario fixture) pass; add a CHANGELOG BREAKING line
 - [ ] 4.3 Corpus audit: run `heaven check` across
@@ -37,7 +37,7 @@
 
 ## 5. `--fail-on-unknown` (RED → GREEN)
 
-- [ ] 5.1 RED (`tests/cli_check.rs`, `tests/prob_cli.rs`): `--budget 1`
+- [x] 5.1 RED (`tests/cli_check.rs`, `tests/prob_cli.rs`): `--budget 1`
       exits 0 without the flag and 5 with it, for check and prob; decided
       runs are unaffected by the flag; verify they fail at HEAD
 - [ ] 5.2 GREEN: the flag on `Check` and `Prob` (D3); update the README

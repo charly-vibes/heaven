@@ -54,14 +54,11 @@ fn firing_ceiling_respected() {
     assert_eq!(report.outcome, Outcome::Exhausted);
     // b = 0..=8: nine states, then gen is disabled — the ceiling stops it.
     assert_eq!(report.states, 9);
-    let deadlock = report
-        .findings
-        .iter()
-        .any(|f| f.kind == FindingKind::Deadlock);
-    assert!(
-        deadlock,
-        "{{a=1,b=8}} is quiescent non-terminal: a deadlock"
-    );
+    // heaven-pn6.5.3: the dead marking {a=1,b=8} exists only because of the
+    // implicit ceiling, so it is a ceiling-deadlock hypothesis, not a proof.
+    let got: Vec<_> = report.findings.iter().map(|f| (f.kind, f.label)).collect();
+    assert_eq!(got, vec![(FindingKind::CeilingDeadlock, Label::Hypothesis)]);
+    assert_eq!(report.findings[0].witness.matches("gen").count(), 8);
 }
 
 #[test]

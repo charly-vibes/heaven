@@ -116,3 +116,37 @@ fn zero_initial_count_gate_violation_in_replay() {
         "zero_initial: replayed ship must be a GateViolation: {findings:?}"
     );
 }
+
+/// `n` copies of the capacity net's firing event `t`.
+fn fire_t(n: usize) -> Vec<ReplayEvent> {
+    let event = ReplayEvent {
+        transition: "t".into(),
+        exit: Some(0),
+        actor: None,
+    };
+    std::iter::repeat_n(event, n).collect()
+}
+
+#[test]
+fn replay_capacity_overflow_is_a_mismatch_on_each_rising_event() {
+    let doc = common::parse(include_str!("fixtures/nets/replay_capacity.toml"));
+    let findings = replay::replay(&doc, &fire_t(3));
+    let at: Vec<&str> = findings
+        .iter()
+        .map(|f| f.witness.split(':').next().unwrap_or_default())
+        .collect();
+    assert_eq!(at, ["log line 2", "log line 3"], "{findings:?}");
+    assert!(
+        findings
+            .iter()
+            .all(|f| f.kind == FindingKind::ReplayMismatch)
+    );
+    assert_eq!(finding_exit(&findings), 3);
+}
+
+#[test]
+fn replay_undeclared_capacity_place_is_not_enforced() {
+    let text = include_str!("fixtures/nets/replay_capacity.toml").replace("capacity = 1\n", "");
+    let doc = common::parse(&text);
+    assert_eq!(replay::replay(&doc, &fire_t(9)), vec![], "9 tokens, no cap");
+}

@@ -1,0 +1,9 @@
+id = "the-implicit-ceiling-is-not-a-runtime-bound"
+description = "the-implicit-ceiling-is-not-a-runtime-bound: replay_undeclared_capacity_place_is_not_enforced"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "replay_undeclared_capacity_place_is_not_enforced", timeout_seconds = 60 }]

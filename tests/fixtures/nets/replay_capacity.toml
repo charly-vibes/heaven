@@ -1,0 +1,15 @@
+[net]
+name = "replay_capacity"
+
+[net.initial]
+s = 1
+
+[place.s]
+[place.x]
+capacity = 1
+
+[transition.t]
+kind = "det"
+expect_exit = 0
+in = ["s"]
+out = ["s", "x"]

@@ -18,7 +18,7 @@ use heaven::model::{Gate, Kind, NetDoc, NetMeta, Place, PortDecl, Transition};
 use proptest::collection::vec;
 use proptest::option::of;
 use proptest::prelude::*;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 const ROLES: [&str; 3] = ["in", "out", "io"];
 
@@ -97,6 +97,39 @@ fn same_net_modulo_name(a: &NetDoc, b: &NetDoc) -> bool {
             },
             &b.transition,
         )
+}
+
+/// Whether D2 seeding is compositional for these nets: no place shared by two
+/// of them is produced into (has an incoming arc) in any of them. Otherwise a
+/// seed baked into an explicit table by the first merge is indistinguishable
+/// from an author-written count in the second, and the glued `net.initial`
+/// legitimately depends on grouping (documented limitation of
+/// fix-merge-provenance D2: exact for pairwise merges only).
+fn seeding_compositional(nets: [&NetDoc; 3]) -> bool {
+    let produced: BTreeSet<&String> = nets
+        .iter()
+        .flat_map(|n| n.transition.values())
+        .flat_map(|t| t.to.iter())
+        .collect();
+    let declared = |name: &String| nets.iter().filter(|n| n.place.contains_key(name)).count();
+    produced.into_iter().all(|name| declared(name) < 2)
+}
+
+/// `right` with its `net.initial` replaced by `left`'s when seeding is not
+/// compositional, so only that one field's comparison is narrowed.
+fn align_initial(ctx: ([&NetDoc; 3], &NetDoc), right: NetDoc) -> NetDoc {
+    let (nets, left) = ctx;
+    let initial = match seeding_compositional(nets) {
+        true => right.net.initial.clone(),
+        false => left.net.initial.clone(),
+    };
+    NetDoc {
+        net: NetMeta {
+            initial,
+            ..right.net.clone()
+        },
+        ..right
+    }
 }
 
 fn full_eq(a: &NetDoc, b: &NetDoc) -> bool {
@@ -220,7 +253,7 @@ proptest! {
         prop_assert!(ab_c.is_ok() && a_bc.is_ok(),
             "all-pairwise-glueable triple produced a one-sided glue failure\nab_c={ab_c:?}\na_bc={a_bc:?}");
         let left = ab_c.unwrap();
-        let right = a_bc.unwrap();
+        let right = align_initial(([&a, &b, &c], &left), a_bc.unwrap());
         prop_assert!(same_net_modulo_name(&left, &right),
             "merge(merge(a,b),c) != merge(a,merge(b,c)) modulo name\nleft={left:?}\nright={right:?}");
         prop_assert_eq!(left.net.name, right.net.name);

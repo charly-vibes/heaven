@@ -117,3 +117,24 @@ fn prob_dangling_terminal_skipped_exit_four() {
     assert!(stdout.contains("\"probability\":null"), "{stdout}");
     assert_eq!(stdout.matches("dangling-arc").count(), 2, "{stdout}");
 }
+
+/// Exit code of `heaven prob` on the two-step chain with `extra` arguments.
+fn prob_exit(extra: &[&str]) -> i32 {
+    let sb = sandbox();
+    let net = net_file(
+        &sb,
+        Fixture {
+            name: "chain.toml",
+            content: TWO_PROB_CHAIN,
+        },
+    );
+    let out = heaven().args(["prob", &net]).args(extra).assert();
+    out.get_output().status.code().unwrap_or(-1)
+}
+
+#[test]
+fn prob_fail_on_unknown_exits_five_only_when_undecided() {
+    assert_eq!(prob_exit(&["--budget", "1"]), 0);
+    assert_eq!(prob_exit(&["--budget", "1", "--fail-on-unknown"]), 5);
+    assert_eq!(prob_exit(&["--fail-on-unknown"]), 0);
+}

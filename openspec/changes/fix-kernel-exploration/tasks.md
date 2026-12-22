@@ -50,7 +50,7 @@
 
 ## 5. Tidy: exploration performance (refactor, no behavior change)
 
-- [ ] 5.1 Hoist the gate-required prior set; replace per-state path vectors
+- [x] 5.1 Hoist the gate-required prior set; replace per-state path vectors
       with parent indices (D4); verify `cargo test` passes and the 8-way
       independent net checks in under 100 ms (`time heaven check`)
 

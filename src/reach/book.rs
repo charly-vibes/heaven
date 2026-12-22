@@ -5,14 +5,18 @@
 //! Responsibilities:
 //! - which places were ever marked, and which by a clean (proved) path;
 //! - terminals reached only through outcome-unknown paths, with witnesses;
-//! - Deadlock findings, deduped by marking, and gate violations, deduped per
-//!   (transition, gated place);
+//! - Deadlock findings, deduped by marking (a dead marking caused only by the
+//!   implicit token ceiling is a `CeilingDeadlock` hypothesis instead), and
+//!   gate violations, deduped per (transition, gated place);
+//! - witness paths, rebuilt from a node's trail tip only for findings;
 //! - the final finding list, including unreachable-terminal hypotheses.
 //!
 //! Rationale: separates "what did we learn" from "which state is next", so the
 //! search loop in `reach.rs` stays small. No firing happens here.
 
+use super::ceiling::{ceiling_blockers, ceiling_note};
 use super::node::{Attempt, Node, marked, path_text, uncertain_witness};
+use super::trail::path;
 use crate::checks::{Finding, FindingKind, Label, violated_gates};
 use crate::model::NetDoc;
 use crate::semantics::Marking;
@@ -39,6 +43,29 @@ fn unreachable_terminal(t: &str, states: usize) -> Finding {
         witness: format!(
             "terminal place `{t}` was not reachable within the explored space ({states} states)"
         ),
+    }
+}
+
+/// The finding for a dead non-terminal marking reached by `path`: a proved
+/// Deadlock, or a CeilingDeadlock hypothesis when the implicit token ceiling
+/// is what blocks a transition.
+fn dead_finding(doc: &NetDoc, node: &Node, path: &[String]) -> Finding {
+    let base = format!(
+        "{} reaches a deadlock (no enabled transitions)",
+        path_text(path)
+    );
+    let blockers = ceiling_blockers(doc, &node.marking);
+    match blockers.is_empty() {
+        true => Finding {
+            kind: FindingKind::Deadlock,
+            label: Label::Proved,
+            witness: base,
+        },
+        false => Finding {
+            kind: FindingKind::CeilingDeadlock,
+            label: Label::Hypothesis,
+            witness: format!("{base} {}", ceiling_note(&blockers)),
+        },
     }
 }
 
@@ -76,26 +103,20 @@ impl<'a> Book<'a> {
         terminals
             .filter(|p| marked(&node.marking, p))
             .filter(|p| !self.uncertain_witnesses.contains_key(*p))
-            .map(|p| (p.clone(), uncertain_witness(p, first, &node.path)))
+            .map(|p| (p.clone(), uncertain_witness(p, first, &path(&node.tip))))
             .collect()
     }
 
-    /// A non-terminal quiescent marking is a Deadlock, reported once per
-    /// marking (first breadth-first witness).
+    /// A non-terminal quiescent marking is a Deadlock (or a CeilingDeadlock
+    /// hypothesis), reported once per marking (first breadth-first witness).
     pub(super) fn deadlock(&mut self, node: &Node) {
         let terminals = self.doc.net.terminal.iter();
         let terminal_hit = terminals.into_iter().any(|p| marked(&node.marking, p));
         if terminal_hit || !self.dead_markings.insert(node.marking.clone()) {
             return;
         }
-        self.findings.push(Finding {
-            kind: FindingKind::Deadlock,
-            label: Label::Proved,
-            witness: format!(
-                "{} reaches a deadlock (no enabled transitions)",
-                path_text(&node.path)
-            ),
-        });
+        let path = path(&node.tip);
+        self.findings.push(dead_finding(self.doc, node, &path));
     }
 
     /// Producing into a gated place requires the prior to have been marked
@@ -107,12 +128,12 @@ impl<'a> Book<'a> {
                 .reported_gates
                 .insert((a.name.to_owned(), place_name.clone()))
             {
+                let path = path(&node.tip).join(" -> ");
                 self.findings.push(Finding {
                     kind: FindingKind::GateViolation,
                     label: Label::Proved,
                     witness: format!(
-                        "path `init -> {}` produces into gated place `{place_name}` without prior `{prior}`",
-                        node.path.join(" -> ")
+                        "path `init -> {path}` produces into gated place `{place_name}` without prior `{prior}`"
                     ),
                 });
             }

@@ -1,0 +1,9 @@
+id = "witnesses-cite-the-log-line"
+description = "witnesses-cite-the-log-line: replay_witness_cites_one_based_log_line"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "replay_witness_cites_one_based_log_line", timeout_seconds = 60 }]

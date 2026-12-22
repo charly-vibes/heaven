@@ -1,0 +1,9 @@
+id = "a-decided-run-ignores-the-flag"
+description = "a-decided-run-ignores-the-flag: check_fail_on_unknown_exits_five_only_when_undecided"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "check_fail_on_unknown_exits_five_only_when_undecided", timeout_seconds = 60 }, { flags = "prob_fail_on_unknown_exits_five_only_when_undecided", timeout_seconds = 60 }]

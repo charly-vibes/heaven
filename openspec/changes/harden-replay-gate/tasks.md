@@ -2,23 +2,23 @@
 
 ## 1. Correspondence wiring
 
-- [ ] 1.1 Declare one contract flag per new or changed scenario under
+- [x] 1.1 Declare one contract flag per new or changed scenario under
       `.espectacular/changes/harden-replay-gate/kernel-net-behavior/`;
       verify `ah check --changes harden-replay-gate` lists them
 
 ## 2. Line-numbered witnesses (RED → GREEN)
 
-- [ ] 2.1 RED (`tests/cli_replay.rs`): a log whose line 3 is blank and line
+- [x] 2.1 RED (`tests/cli_replay.rs`): a log whose line 3 is blank and line
       4 holds an unknown transition yields a witness starting
       `log line 4:`; verify it fails at HEAD (`event 2:`)
-- [ ] 2.2 GREEN: `read_log` returns physical line numbers; replay renders
+- [x] 2.2 GREEN: `read_log` returns physical line numbers; replay renders
       `log line N:` (D3), including the `UnknownOutcome` witness; update
       `kernel_replay` and `outcome_unknown` witness assertions; verify
       `cargo test` passes
 
 ## 3. Declared-capacity enforcement (RED → GREEN)
 
-- [ ] 3.1 RED (`tests/kernel_replay.rs`): the `capacity = 1` fixture fired
+- [x] 3.1 RED (`tests/kernel_replay.rs`): the `capacity = 1` fixture fired
       three times reports ReplayMismatch on the 2nd and 3rd events and exits
       3; a place with no declared capacity at 9 tokens reports nothing;
       verify they fail at HEAD
@@ -29,10 +29,10 @@
 
 ## 4. `--require-terminal` (RED → GREEN)
 
-- [ ] 4.1 RED (`tests/cli_replay.rs`): an unfinished conforming log exits 0
+- [x] 4.1 RED (`tests/cli_replay.rs`): an unfinished conforming log exits 0
       without the flag and 3 with it; with no declared terminal, the flag
       exits 2; verify they fail at HEAD
-- [ ] 4.2 GREEN: CLI flag plus end-of-log check (D2); document it in the
+- [x] 4.2 GREEN: CLI flag plus end-of-log check (D2); document it in the
       README "Commands" block; verify 4.1 passes
 
 ## 5. Integration

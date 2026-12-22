@@ -35,6 +35,10 @@ pub enum FindingKind {
     /// A retry loop with no declared capacity or drain place: the implicit
     /// token ceiling is its only control (hypothesis).
     UncontrolledLoop,
+    /// A dead non-terminal marking that exists only because an output place
+    /// with no declared capacity sits at the implicit token ceiling
+    /// (hypothesis — declaring a capacity makes it a proved `Deadlock`).
+    CeilingDeadlock,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -60,7 +64,8 @@ impl FindingKind {
             FindingKind::DanglingArc => 4,
             FindingKind::UnreachableTerminal
             | FindingKind::UnknownOutcome
-            | FindingKind::UncontrolledLoop => 6,
+            | FindingKind::UncontrolledLoop
+            | FindingKind::CeilingDeadlock => 6,
         }
     }
 }

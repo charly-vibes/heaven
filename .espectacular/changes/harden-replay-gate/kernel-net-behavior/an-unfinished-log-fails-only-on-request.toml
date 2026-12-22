@@ -1,0 +1,9 @@
+id = "an-unfinished-log-fails-only-on-request"
+description = "an-unfinished-log-fails-only-on-request: replay_require_terminal_gates_unfinished_logs"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "replay_require_terminal_gates_unfinished_logs", timeout_seconds = 60 }]

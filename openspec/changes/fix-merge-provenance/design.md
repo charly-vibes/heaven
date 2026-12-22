@@ -56,6 +56,18 @@ whose seeding is implicit and one explicit, in both orders) leaves each
 part's static and exploration findings unchanged, up to state counts. This
 catches any future seeding or protection regression.
 
+### Known limitation: seeding is exact for pairwise merges
+
+Seeding is exact for pairwise merges and for chains where no place shared by
+two of the nets is produced into by any of them. A seed baked into an
+explicit table by the first merge is indistinguishable from an author-written
+count in the second, and "no incoming arc in the glued net" depends on the
+grouping, so `(a+b)+c` and `a+(b+c)` can seed a fused, later-produced place
+differently. Removing this needs provenance (a schema field), which is out of
+scope. The associativity property in `tests/pbt_laws.rs` therefore compares
+`net.initial` only when seeding is compositional; every other field is
+compared exactly.
+
 ## Risks / Trade-offs
 
 - [Glued TOML gains an explicit `[net.initial]` table where it had none] →

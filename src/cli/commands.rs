@@ -5,10 +5,27 @@ use serde_json::json;
 use super::load::{dangling_of, has_dangling, load_checked_net, load_net};
 use super::{Emitter, Format};
 
-pub(super) fn check(emit: &Emitter, path: &str, budget: usize) -> Result<i32, crate::HeavenError> {
-    let (doc, static_findings) = load_checked_net(path)?;
+/// Arguments of `check` and `prob` (bundled to bound parameters).
+pub(super) struct BoundedArgs<'a> {
+    pub path: &'a str,
+    pub budget: usize,
+    pub fail_on_unknown: bool,
+}
+
+/// `--fail-on-unknown`: an undecided (`unknown`) outcome exits 5 instead of 0.
+fn gate_unknown(exit: i32, outcome: &str, args: &BoundedArgs<'_>) -> i32 {
+    if args.fail_on_unknown && outcome == "unknown" && exit == 0 {
+        5
+    } else {
+        exit
+    }
+}
+
+pub(super) fn check(emit: &Emitter, args: BoundedArgs<'_>) -> Result<i32, crate::HeavenError> {
+    let budget = args.budget;
+    let (doc, static_findings) = load_checked_net(args.path)?;
     let (outcome, reach_states, findings) = explore_or_skip(&doc, budget, static_findings);
-    let exit = crate::checks::finding_exit(&findings);
+    let exit = gate_unknown(crate::checks::finding_exit(&findings), outcome, &args);
     emit.emit(json!({
         "outcome": outcome,
         "states": reach_states,
@@ -49,17 +66,29 @@ pub(super) fn diagram(path: &str, format: Format) -> Result<i32, crate::HeavenEr
     Ok(0)
 }
 
-pub(super) fn replay(
-    emit: &Emitter,
-    path: &str,
-    path_log: &str,
-) -> Result<i32, crate::HeavenError> {
-    let (doc, static_findings) = load_checked_net(path)?;
+/// Arguments of the `replay` subcommand (bundled to bound parameters).
+pub(super) struct ReplayArgs<'a> {
+    pub path: &'a str,
+    pub path_log: &'a str,
+    pub require_terminal: bool,
+}
+
+pub(super) fn replay(emit: &Emitter, args: ReplayArgs<'_>) -> Result<i32, crate::HeavenError> {
+    let (doc, static_findings) = load_checked_net(args.path)?;
     if static_findings.iter().any(blocks_replay) {
         return report_replay(emit, ReplayReport::new("skipped", 0, &static_findings));
     }
-    let log = read_log(path_log)?;
-    let findings = crate::replay::replay(&doc, &log);
+    if args.require_terminal && doc.net.terminal.is_empty() {
+        return Err(crate::HeavenError::Parse(
+            "--require-terminal needs a declared terminal".into(),
+        ));
+    }
+    let (log, lines) = read_log(args.path_log)?;
+    let opts = crate::replay::ReplayOptions {
+        lines: Some(&lines),
+        require_terminal: args.require_terminal,
+    };
+    let findings = crate::replay::replay_with(&doc, &log, &opts);
     report_replay(emit, ReplayReport::new("replayed", log.len(), &findings))
 }
 
@@ -91,20 +120,25 @@ fn report_replay(emit: &Emitter, report: ReplayReport<'_>) -> Result<i32, crate:
     Ok(crate::checks::finding_exit(findings))
 }
 
-/// Parse the JSONL firing log, quoting the 1-based offending line.
-fn read_log(path_log: &str) -> Result<Vec<crate::replay::ReplayEvent>, crate::HeavenError> {
+/// Parse the JSONL firing log, quoting the 1-based offending line; returns
+/// the events with the 1-based physical line of each.
+fn read_log(
+    path_log: &str,
+) -> Result<(Vec<crate::replay::ReplayEvent>, Vec<usize>), crate::HeavenError> {
     let text = std::fs::read_to_string(path_log)?;
     let mut log = Vec::new();
+    let mut lines = Vec::new();
     for (n, line) in text.lines().enumerate() {
         if line.trim().is_empty() {
             continue;
         }
+        lines.push(n + 1);
         log.push(
             serde_json::from_str::<crate::replay::ReplayEvent>(line)
                 .map_err(|e| crate::HeavenError::Parse(format!("log line {}: {e}", n + 1)))?,
         );
     }
-    Ok(log)
+    Ok((log, lines))
 }
 
 /// Arguments of the `merge` subcommand (bundled to bound parameters).
@@ -163,8 +197,9 @@ fn write_glued(
     Ok(())
 }
 
-pub(super) fn prob(emit: &Emitter, path: &str, budget: usize) -> Result<i32, crate::HeavenError> {
-    let (doc, static_findings) = load_checked_net(path)?;
+pub(super) fn prob(emit: &Emitter, args: BoundedArgs<'_>) -> Result<i32, crate::HeavenError> {
+    let budget = args.budget;
+    let (doc, static_findings) = load_checked_net(args.path)?;
     if has_dangling(&static_findings) {
         return prob_skipped(emit, budget, &dangling_of(&static_findings));
     }
@@ -183,7 +218,7 @@ pub(super) fn prob(emit: &Emitter, path: &str, budget: usize) -> Result<i32, cra
         "probability": probability,
         "decimal": decimal,
     }))?;
-    Ok(0)
+    Ok(gate_unknown(0, outcome, &args))
 }
 
 /// A malformed net gets no probability: report the findings, exit 4.

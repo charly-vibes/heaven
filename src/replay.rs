@@ -1,11 +1,14 @@
 //! Replay: validate an agent's firing log against the net. This is the
 //! runtime gate — an agent cannot mint evidence or skip gated steps.
 
-use crate::checks::{Finding, FindingKind, Label};
-use crate::model::Kind;
-use crate::semantics::{self, Marking};
+use crate::checks::Finding;
+use crate::model::NetDoc;
+use crate::semantics::Marking;
 use serde::Deserialize;
 use std::collections::BTreeSet;
+
+mod contracts;
+mod step;
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct ReplayEvent {
@@ -18,111 +21,60 @@ pub struct ReplayEvent {
     pub actor: Option<String>,
 }
 
-/// The outcome-unknown fact for one fired event: the remote result is
-/// unresolved (declared `outcome = "unknown"`), so the run cannot claim the
-/// operation's remote effect as known — recorded as class 6, `unknown`.
-fn outcome_unknown_finding(event_index: usize, transition: &str) -> Finding {
-    Finding {
-        kind: FindingKind::UnknownOutcome,
-        label: Label::Unknown,
-        witness: format!(
-            "event {event_index}: `{transition}` fired with outcome unknown — the remote result is unresolved; reconcile before a duplicative retry"
-        ),
-    }
+/// Optional replay inputs (bundled to bound parameters).
+#[derive(Debug, Clone, Copy, Default)]
+pub struct ReplayOptions<'a> {
+    /// 1-based physical log line of each event; absent means event order.
+    pub lines: Option<&'a [usize]>,
+    /// Report a mismatch when the log ends outside every declared terminal.
+    pub require_terminal: bool,
+}
+
+/// What replay carries between events.
+struct State {
+    marking: Marking,
+    priors: BTreeSet<String>,
+}
+
+/// One event in context (bundled to bound parameters).
+struct Step<'a> {
+    doc: &'a NetDoc,
+    event: &'a ReplayEvent,
+    line: usize,
 }
 
 /// Validate the log against the net; an empty result means the log conforms.
-pub fn replay(doc: &crate::model::NetDoc, log: &[ReplayEvent]) -> Vec<Finding> {
+pub fn replay(doc: &NetDoc, log: &[ReplayEvent]) -> Vec<Finding> {
+    replay_with(doc, log, &ReplayOptions::default())
+}
+
+/// [`replay`] with explicit log line numbers and end-of-log requirements.
+pub fn replay_with(doc: &NetDoc, log: &[ReplayEvent], opts: &ReplayOptions) -> Vec<Finding> {
+    let marking = doc.initial_marking();
+    let priors = marking.keys().cloned().collect();
+    let mut state = State { marking, priors };
     let mut findings = Vec::new();
-    let mut marking: Marking = doc.initial_marking();
-    let mut priors: BTreeSet<String> = marking.keys().cloned().collect();
-
-    for (i, ev) in log.iter().enumerate() {
-        let Some(t) = doc.transition.get(&ev.transition) else {
-            findings.push(Finding {
-                kind: FindingKind::ReplayMismatch,
-                label: Label::Proved,
-                witness: format!("event {i}: unknown transition `{}`", ev.transition),
-            });
-            continue;
-        };
-        let name = &ev.transition;
-
-        // Kind contracts.
-        match t.kind {
-            Kind::Det => {
-                if ev.exit.is_none() || ev.exit != t.expect_exit {
-                    findings.push(Finding {
-                        kind: FindingKind::ReplayMismatch,
-                        label: Label::Proved,
-                        witness: format!(
-                            "event {i}: det `{name}` expects exit {:?}, log reports {:?}",
-                            t.expect_exit, ev.exit
-                        ),
-                    });
-                }
-            }
-            Kind::Sem => match &ev.actor {
-                None => findings.push(Finding {
-                    kind: FindingKind::ReplayMismatch,
-                    label: Label::Proved,
-                    witness: format!(
-                        "event {i}: sem `{name}` requires a judge vouch (declared judges: {:?})",
-                        t.judges
-                    ),
-                }),
-                Some(actor) if !t.judges.contains(actor) => findings.push(Finding {
-                    kind: FindingKind::ReplayMismatch,
-                    label: Label::Proved,
-                    witness: format!(
-                        "event {i}: sem `{name}` vouched by `{actor}` who is not a declared judge {:?}",
-                        t.judges
-                    ),
-                }),
-                Some(_) => {}
-            },
-            Kind::Prob => {}
-        }
-
-        // Enabledness.
-        let missing: Vec<&str> = semantics::unmarked_inputs(&marking, t)
-            .map(String::as_str)
-            .collect();
-        if !missing.is_empty() {
-            findings.push(Finding {
-                kind: FindingKind::ReplayMismatch,
-                label: Label::Proved,
-                witness: format!(
-                    "event {i}: `{name}` is not enabled (no token in {})",
-                    missing.join(", ")
-                ),
-            });
-            continue;
-        }
-
-        // Gates.
-        for (place_name, prior) in crate::checks::violated_gates(doc, t, &priors) {
-            findings.push(Finding {
-                kind: FindingKind::GateViolation,
-                label: Label::Proved,
-                witness: format!(
-                    "event {i}: producing into gated place `{place_name}` without prior `{prior}`"
-                ),
-            });
-        }
-
-        // Outcome uncertainty (heaven-78l / REQ-004): the operation fired —
-        // it happened in the world, so the log stays valid and the marking
-        // still advances below — but its remote effect is unresolved, and a
-        // potentially duplicative retry is forbidden until reconciliation.
-        if t.outcome_unknown() {
-            findings.push(outcome_unknown_finding(i, name));
-        }
-
-        // Fire.
-        semantics::fire_unbounded(&mut marking, t);
-        priors.extend(marking.keys().cloned());
+    for (i, event) in log.iter().enumerate() {
+        let line = opts.lines.and_then(|l| l.get(i).copied()).unwrap_or(i + 1);
+        findings.extend(step::step(&Step { doc, event, line }, &mut state));
     }
-
+    if opts.require_terminal {
+        findings.extend(terminal_finding(doc, &state.marking));
+    }
     findings
+}
+
+/// A mismatch when no declared terminal place holds a token.
+fn terminal_finding(doc: &NetDoc, marking: &Marking) -> Option<Finding> {
+    let reached = doc
+        .net
+        .terminal
+        .iter()
+        .any(|p| marking.get(p).is_some_and(|n| *n > 0));
+    let text = format!("log ends with no terminal marked (final marking {marking:?})");
+    (!reached).then(|| Finding {
+        kind: crate::checks::FindingKind::ReplayMismatch,
+        label: crate::checks::Label::Proved,
+        witness: format!("end of log: {text}"),
+    })
 }

@@ -224,3 +224,68 @@ fn replay_forged_evidence_net_skipped_exit_three() {
     assert!(stdout.contains("forged-evidence"), "{stdout}");
     assert!(stdout.contains("\"events\":0"), "{stdout}");
 }
+
+#[test]
+fn replay_witness_cites_one_based_log_line() {
+    // Line 3 is blank and line 4 names an unknown transition: the witness
+    // cites the physical line, the numbering parse errors already use.
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "ok.toml",
+            content: nets::CLEAN,
+        },
+    );
+    let lines = [
+        det_line("go", 0),
+        det_line("finish", 0),
+        String::new(),
+        "{\"transition\":\"nope\"}".to_string(),
+    ];
+    let log = write_log(&sb, &lines);
+    let out = heaven()
+        .arg("--json")
+        .args(["replay", &net, &log])
+        .assert()
+        .code(3);
+    let stdout = stdout_of(&out);
+    assert!(
+        stdout.contains("log line 4: unknown transition `nope`"),
+        "{stdout}"
+    );
+}
+
+/// Exit code of `heaven replay` for `net` with a one-event `go` log.
+fn replay_exit(net: &str, extra: &[&str]) -> i32 {
+    let sb = sandbox();
+    let path = write_net(
+        &sb,
+        Fixture {
+            name: "net.toml",
+            content: net,
+        },
+    );
+    let log = write_log(&sb, &[det_line("go", 0)]);
+    let out = heaven().args(["replay", &path, &log]).args(extra).assert();
+    out.get_output().status.code().unwrap_or(-1)
+}
+
+#[test]
+fn replay_require_terminal_gates_unfinished_logs() {
+    assert_eq!(
+        replay_exit(nets::CLEAN, &[]),
+        0,
+        "prefix logs pass by default"
+    );
+    assert_eq!(
+        replay_exit(nets::CLEAN, &["--require-terminal"]),
+        3,
+        "log ends outside the declared terminal"
+    );
+}
+
+#[test]
+fn replay_require_terminal_without_declared_terminal_is_usage_error() {
+    assert_eq!(replay_exit(nets::DEADLOCK, &["--require-terminal"]), 2);
+}

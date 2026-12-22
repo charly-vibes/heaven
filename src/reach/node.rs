@@ -3,8 +3,9 @@
 //! Purpose: the queued-state type and the pure helpers around it.
 //!
 //! Responsibilities:
-//! - `Node`: marking, priors, witness path, and first outcome-unknown
-//!   transition of one queued state, with its dedup `Key`;
+//! - `Node`: marking, priors, witness tip (a shared parent-pointer list), and
+//!   first outcome-unknown transition of one queued state, with its dedup
+//!   `Key`;
 //! - `Attempt`: the transition being expanded;
 //! - `fired` / `failed`: the two successors of an attempt (a failed `prob`
 //!   attempt consumes its inputs and produces nothing);
@@ -15,19 +16,19 @@
 //! Everything here is a pure function of a `NetDoc` and a node; firing itself
 //! stays in `semantics`.
 
+use super::trail::Tip;
 use crate::model::{Kind, NetDoc, Transition};
 use crate::semantics::{self, Marking};
 use std::collections::BTreeSet;
 
-/// Gate-relevant prior subset: only places some gate `requires_prior` matter
-/// for distinguishing paths; the rest is context-free for reachability.
-pub(super) fn gate_relevant_priors(doc: &NetDoc, priors: &BTreeSet<String>) -> BTreeSet<String> {
-    let required: BTreeSet<String> = doc
-        .place
+/// The places some gate `requires_prior`: only these distinguish paths for
+/// reachability, the rest of a node's priors is context-free. Computed once
+/// per exploration.
+pub(super) fn required_priors(doc: &NetDoc) -> BTreeSet<String> {
+    doc.place
         .values()
         .filter_map(|p| p.gate.as_ref().map(|g| g.requires_prior.clone()))
-        .collect();
-    priors.intersection(&required).cloned().collect()
+        .collect()
 }
 
 /// One enabled transition under exploration: its name and definition.
@@ -39,30 +40,26 @@ pub(super) struct Attempt<'a> {
 /// Dedup key: marking, gate-relevant priors, outcome uncertainty.
 pub(super) type Key = (Marking, BTreeSet<String>, bool);
 
-/// Path segment suffix marking a failed `prob` attempt.
-pub(super) const FAILED: &str = " (failed)";
-
 /// A queued state: marking, places ever marked on its path (priors), the
-/// firing sequence so far (witnesses), and the first outcome-unknown
-/// transition on the path, if any (uncertainty poisons terminal proofs).
-pub(super) struct Node {
+/// last link of its firing sequence in the `Trail` (witnesses; `None` for
+/// the initial state), and the first outcome-unknown transition on the path,
+/// if any (uncertainty poisons terminal proofs). A successor starts with its
+/// parent's tip until the explorer links it.
+pub(super) struct Node<'a> {
     pub(super) marking: Marking,
     pub(super) priors: BTreeSet<String>,
-    pub(super) path: Vec<String>,
+    pub(super) tip: Tip<'a>,
     pub(super) unknown: Option<String>,
 }
 
-impl Node {
-    pub(super) fn key(&self, doc: &NetDoc) -> Key {
+impl<'a> Node<'a> {
+    /// The dedup key; `required` is the exploration's `required_priors`.
+    pub(super) fn key(&self, required: &BTreeSet<String>) -> Key {
         (
             self.marking.clone(),
-            gate_relevant_priors(doc, &self.priors),
+            self.priors.intersection(required).cloned().collect(),
             self.unknown.is_some(),
         )
-    }
-
-    fn step(&self, segment: String) -> Vec<String> {
-        self.path.iter().cloned().chain([segment]).collect()
     }
 
     fn unknown_after(&self, a: &Attempt) -> Option<String> {
@@ -71,20 +68,20 @@ impl Node {
     }
 
     /// Successor where the attempt fired.
-    pub(super) fn fired(&self, doc: &NetDoc, a: &Attempt) -> Node {
+    pub(super) fn fired(&self, doc: &NetDoc, a: &Attempt) -> Node<'a> {
         let marking = semantics::fire(doc, &self.marking, a.t);
         let priors = self.priors.iter().chain(self.marking.keys());
         Node {
             priors: priors.chain(marking.keys()).cloned().collect(),
             marking,
-            path: self.step(a.name.to_owned()),
+            tip: self.tip.clone(),
             unknown: self.unknown_after(a),
         }
     }
 
     /// Successor where the `prob` attempt failed: inputs consumed, nothing
     /// produced.
-    pub(super) fn failed(&self, a: &Attempt) -> Node {
+    pub(super) fn failed(&self, a: &Attempt) -> Node<'a> {
         Node {
             marking: semantics::consume(&self.marking, a.t),
             priors: self
@@ -93,7 +90,7 @@ impl Node {
                 .chain(self.marking.keys())
                 .cloned()
                 .collect(),
-            path: self.step(format!("{}{FAILED}", a.name)),
+            tip: self.tip.clone(),
             unknown: self.unknown_after(a),
         }
     }
