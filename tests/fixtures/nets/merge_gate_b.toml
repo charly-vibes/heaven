@@ -1,0 +1,12 @@
+[net]
+name = "gb"
+[place.q]
+[place.seam]
+gate = { requires_prior = "q" }
+port = { role = "in" }
+[place.z]
+[transition.u]
+kind = "det"
+expect_exit = 0
+in = ["seam", "q"]
+out = ["z"]

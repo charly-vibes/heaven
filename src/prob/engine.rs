@@ -1,76 +1,11 @@
-//! The marking engine: ceilings, enabled transitions, maximal-step
-//! composition, and the breadth-first DTMC build over reachable markings.
+//! The marking engine: maximal-step composition over the shared firing
+//! semantics, and the breadth-first DTMC build over reachable markings.
 
 use super::Marking;
 use super::rational::Rational;
 use crate::model::{Kind, NetDoc, Transition};
-use crate::reach::TOKEN_CEILING;
+use crate::semantics::{consume, enabled, enabled_names, fire};
 use std::collections::{HashMap, VecDeque};
-
-/// Places never exceed their ceiling: declared capacity, else the kernel's
-/// implicit per-place default (same rule as `reach::explore`).
-fn ceiling(doc: &NetDoc, place: &str) -> usize {
-    doc.place
-        .get(place)
-        .and_then(|p| p.capacity)
-        .unwrap_or(TOKEN_CEILING)
-}
-
-/// The enabled predicate, up front and mid-step: inputs marked, outputs
-/// below ceiling or self-loop (same rule as `reach::explore`).
-fn still_enabled(doc: &NetDoc, marking: &Marking, t: &Transition) -> bool {
-    t.from
-        .iter()
-        .all(|p| marking.get(p).copied().unwrap_or(0) > 0)
-        && t.to
-            .iter()
-            .all(|p| marking.get(p).copied().unwrap_or(0) < ceiling(doc, p) || t.from.contains(p))
-}
-
-/// Enabled transitions in canonical (declaration) order — same predicate
-/// as `reach::explore`.
-fn enabled<'a>(doc: &'a NetDoc, marking: &Marking) -> Vec<&'a str> {
-    doc.transition
-        .iter()
-        .filter(|(_, t)| still_enabled(doc, marking, t))
-        .map(|(name, _)| name.as_str())
-        .collect()
-}
-
-/// Takes one token from `place`, dropping the place when it empties.
-fn take_one(next: &mut Marking, place: &str) {
-    let Some(c) = next.get_mut(place) else {
-        return;
-    };
-    *c -= 1;
-    if *c == 0 {
-        next.remove(place);
-    }
-}
-
-/// Consume one token per input (empty places leave the marking).
-fn consume_inputs(marking: &Marking, t: &Transition) -> Marking {
-    let mut next = marking.clone();
-    for p in &t.from {
-        take_one(&mut next, p);
-    }
-    next
-}
-
-/// Fire: consume, then produce, capped at the output's ceiling (the
-/// consume-first order is what lets self-loops respect ceilings — mirrors
-/// `reach::explore`).
-fn fire(doc: &NetDoc, marking: &Marking, t: &Transition) -> Marking {
-    let mut next = consume_inputs(marking, t);
-    for p in &t.to {
-        let room = ceiling(doc, p);
-        let count = next.entry(p.clone()).or_insert(0);
-        if *count < room {
-            *count += 1;
-        }
-    }
-    next
-}
 
 /// One maximal-step composition: the net and the enabled names still to
 /// attempt, in order.
@@ -116,7 +51,7 @@ fn compose_step(ctx: &StepCtx<'_>, walk: Walk) -> Option<Vec<(Marking, Rational)
         return Some(vec![(walk.marking, walk.weight)]);
     };
     let t = &ctx.doc.transition[name];
-    if !still_enabled(ctx.doc, &walk.marking, t) {
+    if !enabled(ctx.doc, &walk.marking, t) {
         return compose_step(ctx, advance(walk.idx, walk.marking, walk.weight));
     }
     if t.kind == Kind::Prob {
@@ -150,7 +85,7 @@ fn compose_prob_branch(
         ctx,
         advance(
             walk.idx,
-            consume_inputs(&walk.marking, t),
+            consume(&walk.marking, t),
             walk.weight.mul(Rational::ONE.sub(p)?)?,
         ),
     )?;
@@ -240,7 +175,7 @@ fn expand(doc: &NetDoc, space: &mut Space, idx: usize) -> Option<()> {
         space.dtmc.absorbing[idx] = true;
         return Some(());
     }
-    let enabled_now = enabled(doc, marking);
+    let enabled_now = enabled_names(doc, marking);
     if enabled_now.is_empty() {
         space.dtmc.deadlocks[idx] = true;
         return Some(());

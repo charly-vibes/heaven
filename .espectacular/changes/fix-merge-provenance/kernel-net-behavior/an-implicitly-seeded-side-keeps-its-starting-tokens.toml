@@ -1,0 +1,9 @@
+id = "an-implicitly-seeded-side-keeps-its-starting-tokens"
+description = "an-implicitly-seeded-side-keeps-its-starting-tokens: seeding_implicit_side_keeps_its_tokens"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "seeding_implicit_side_keeps_its_tokens", timeout_seconds = 60 }]

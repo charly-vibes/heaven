@@ -1,0 +1,9 @@
+id = "diamond-reports-one-deadlock"
+description = "diamond-reports-one-deadlock: diamond_reports_one_deadlock — two orders to one dead marking report one Deadlock"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "diamond_reports_one_deadlock", timeout_seconds = 60 }]

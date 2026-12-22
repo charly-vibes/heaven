@@ -1,0 +1,19 @@
+[net]
+name = "diamond"
+
+[place.x]
+[place.y]
+[place.x2]
+[place.y2]
+
+[transition.t1]
+kind = "det"
+expect_exit = 0
+in = ["x"]
+out = ["x2"]
+
+[transition.t2]
+kind = "det"
+expect_exit = 0
+in = ["y"]
+out = ["y2"]

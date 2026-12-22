@@ -1,0 +1,67 @@
+[net]
+name = "independent_8"
+
+[place.a1]
+[place.z1]
+[place.a2]
+[place.z2]
+[place.a3]
+[place.z3]
+[place.a4]
+[place.z4]
+[place.a5]
+[place.z5]
+[place.a6]
+[place.z6]
+[place.a7]
+[place.z7]
+[place.a8]
+[place.z8]
+
+[transition.t1]
+kind = "det"
+expect_exit = 0
+in = ["a1"]
+out = ["z1"]
+
+[transition.t2]
+kind = "det"
+expect_exit = 0
+in = ["a2"]
+out = ["z2"]
+
+[transition.t3]
+kind = "det"
+expect_exit = 0
+in = ["a3"]
+out = ["z3"]
+
+[transition.t4]
+kind = "det"
+expect_exit = 0
+in = ["a4"]
+out = ["z4"]
+
+[transition.t5]
+kind = "det"
+expect_exit = 0
+in = ["a5"]
+out = ["z5"]
+
+[transition.t6]
+kind = "det"
+expect_exit = 0
+in = ["a6"]
+out = ["z6"]
+
+[transition.t7]
+kind = "det"
+expect_exit = 0
+in = ["a7"]
+out = ["z7"]
+
+[transition.t8]
+kind = "det"
+expect_exit = 0
+in = ["a8"]
+out = ["z8"]

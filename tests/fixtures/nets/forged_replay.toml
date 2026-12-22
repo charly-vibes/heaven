@@ -1,0 +1,14 @@
+[net]
+name = "forged_replay"
+terminal = ["ev"]
+
+[place.start]
+
+[place.ev]
+evidence = true
+
+[transition.claim]
+kind = "sem"
+judges = ["human"]
+in = ["start"]
+out = ["ev"]

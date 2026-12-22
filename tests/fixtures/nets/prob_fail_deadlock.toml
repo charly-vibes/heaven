@@ -1,0 +1,12 @@
+[net]
+name = "prob_fail_deadlock"
+terminal = ["done"]
+
+[place.s]
+[place.done]
+
+[transition.try]
+kind = "prob"
+p = 0.5
+in = ["s"]
+out = ["done"]

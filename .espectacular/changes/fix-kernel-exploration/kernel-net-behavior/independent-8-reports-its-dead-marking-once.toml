@@ -1,0 +1,9 @@
+id = "independent-8-reports-its-dead-marking-once"
+description = "independent-8-reports-its-dead-marking-once: independent_8_reports_its_dead_marking_once — one dead marking reached by many orders is one Deadlock"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "independent_8_reports_its_dead_marking_once", timeout_seconds = 60 }]

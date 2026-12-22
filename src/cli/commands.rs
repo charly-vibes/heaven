@@ -2,11 +2,11 @@
 
 use serde_json::json;
 
-use super::{Emitter, Format, load_net};
+use super::load::{dangling_of, has_dangling, load_checked_net, load_net};
+use super::{Emitter, Format};
 
 pub(super) fn check(emit: &Emitter, path: &str, budget: usize) -> Result<i32, crate::HeavenError> {
-    let doc = load_net(path)?;
-    let static_findings = crate::checks::static_checks(&doc);
+    let (doc, static_findings) = load_checked_net(path)?;
     let (outcome, reach_states, findings) = explore_or_skip(&doc, budget, static_findings);
     let exit = crate::checks::finding_exit(&findings);
     emit.emit(json!({
@@ -26,10 +26,7 @@ fn explore_or_skip(
     budget: usize,
     static_findings: Vec<crate::checks::Finding>,
 ) -> (&'static str, usize, Vec<crate::checks::Finding>) {
-    let has_dangling = static_findings
-        .iter()
-        .any(|f| f.kind == crate::checks::FindingKind::DanglingArc);
-    if has_dangling {
+    if has_dangling(&static_findings) {
         return ("skipped", 0, static_findings);
     }
     let report = crate::reach::explore(doc, budget);
@@ -57,12 +54,41 @@ pub(super) fn replay(
     path: &str,
     path_log: &str,
 ) -> Result<i32, crate::HeavenError> {
-    let doc = load_net(path)?;
+    let (doc, static_findings) = load_checked_net(path)?;
+    if static_findings.iter().any(blocks_replay) {
+        return report_replay(emit, ReplayReport::new("skipped", 0, &static_findings));
+    }
     let log = read_log(path_log)?;
     let findings = crate::replay::replay(&doc, &log);
-    let exit = crate::checks::finding_exit(&findings);
-    emit.emit(json!({ "events": log.len(), "findings": findings }))?;
-    Ok(exit)
+    report_replay(emit, ReplayReport::new("replayed", log.len(), &findings))
+}
+
+/// A log cannot conform to a net with a violation (3) or malformed (4) fact.
+fn blocks_replay(finding: &crate::checks::Finding) -> bool {
+    matches!(finding.kind.class(), 3 | 4)
+}
+
+/// The replay envelope body (bundled to bound parameters).
+struct ReplayReport<'a> {
+    outcome: &'a str,
+    events: usize,
+    findings: &'a [crate::checks::Finding],
+}
+
+impl<'a> ReplayReport<'a> {
+    fn new(outcome: &'a str, events: usize, findings: &'a [crate::checks::Finding]) -> Self {
+        Self {
+            outcome,
+            events,
+            findings,
+        }
+    }
+}
+
+fn report_replay(emit: &Emitter, report: ReplayReport<'_>) -> Result<i32, crate::HeavenError> {
+    let (outcome, events, findings) = (report.outcome, report.events, report.findings);
+    emit.emit(json!({ "outcome": outcome, "events": events, "findings": findings }))?;
+    Ok(crate::checks::finding_exit(findings))
 }
 
 /// Parse the JSONL firing log, quoting the 1-based offending line.
@@ -89,9 +115,23 @@ pub(super) struct MergeArgs<'a> {
 }
 
 pub(super) fn merge(emit: &Emitter, args: MergeArgs<'_>) -> Result<i32, crate::HeavenError> {
-    let doc_a = load_net(args.a)?;
-    let doc_b = load_net(args.b)?;
-    let glued = match crate::merge::merge(&doc_a, &doc_b) {
+    let (doc_a, found_a) = load_checked_net(args.a)?;
+    let (doc_b, found_b) = load_checked_net(args.b)?;
+    let dangling = dangling_of(&[found_a, found_b].concat());
+    if !dangling.is_empty() {
+        emit.emit(json!({ "outcome": "skipped", "findings": dangling }))?;
+        return Ok(crate::checks::finding_exit(&dangling));
+    }
+    glue(emit, [&doc_a, &doc_b], args.out)
+}
+
+/// Glue two checked inputs and write or print the result.
+fn glue(
+    emit: &Emitter,
+    docs: [&crate::model::NetDoc; 2],
+    out: Option<&String>,
+) -> Result<i32, crate::HeavenError> {
+    let glued = match crate::merge::merge(docs[0], docs[1]) {
         Ok(glued) => glued,
         Err(conflicts) => {
             let exit = crate::checks::finding_exit(&conflicts);
@@ -99,12 +139,12 @@ pub(super) fn merge(emit: &Emitter, args: MergeArgs<'_>) -> Result<i32, crate::H
             return Ok(exit);
         }
     };
-    write_glued(&glued, args.out)?;
+    write_glued(&glued, out)?;
     emit.emit(json!({
         "name": glued.net.name,
         "places": glued.place.len(),
         "transitions": glued.transition.len(),
-        "written": args.out,
+        "written": out,
     }))?;
     Ok(0)
 }
@@ -114,7 +154,8 @@ fn write_glued(
     glued: &crate::model::NetDoc,
     out: Option<&String>,
 ) -> Result<(), crate::HeavenError> {
-    let toml_text = toml::to_string(glued).map_err(|e| crate::HeavenError::Parse(e.to_string()))?;
+    let toml_text =
+        toml::to_string(glued).map_err(|e| crate::HeavenError::Serialize(e.to_string()))?;
     match out {
         Some(p) => std::fs::write(p, toml_text)?,
         None => print!("{toml_text}"),
@@ -123,7 +164,10 @@ fn write_glued(
 }
 
 pub(super) fn prob(emit: &Emitter, path: &str, budget: usize) -> Result<i32, crate::HeavenError> {
-    let doc = load_net(path)?;
+    let (doc, static_findings) = load_checked_net(path)?;
+    if has_dangling(&static_findings) {
+        return prob_skipped(emit, budget, &dangling_of(&static_findings));
+    }
     let report = crate::prob::solve(&doc, budget);
     let outcome = match report.outcome {
         crate::prob::ProbOutcome::Solved => "solved",
@@ -142,6 +186,25 @@ pub(super) fn prob(emit: &Emitter, path: &str, budget: usize) -> Result<i32, cra
     Ok(0)
 }
 
+/// A malformed net gets no probability: report the findings, exit 4.
+fn prob_skipped(
+    emit: &Emitter,
+    budget: usize,
+    findings: &[crate::checks::Finding],
+) -> Result<i32, crate::HeavenError> {
+    emit.emit(json!({
+        "outcome": "skipped",
+        "states": 0,
+        "budget": budget,
+        "prob_edges": 0,
+        "target": null,
+        "probability": null,
+        "decimal": null,
+        "findings": findings,
+    }))?;
+    Ok(crate::checks::finding_exit(findings))
+}
+
 /// Human and exact decimal rendering of the terminal probability.
 fn probability_fields(report: &crate::prob::ProbReport) -> (Option<String>, Option<String>) {
     match report.target_probability() {
@@ -153,7 +216,7 @@ fn probability_fields(report: &crate::prob::ProbReport) -> (Option<String>, Opti
 pub(super) fn doctor(emit: &Emitter) -> Result<i32, crate::HeavenError> {
     let report = crate::doctor::run(std::path::Path::new("."));
     let value = serde_json::to_value(&report)
-        .map_err(|e| crate::HeavenError::Parse(format!("doctor report: {e}")))?;
+        .map_err(|e| crate::HeavenError::Serialize(format!("doctor report: {e}")))?;
     emit.emit(value)?;
     Ok(i32::from(report.summary.fail > 0))
 }

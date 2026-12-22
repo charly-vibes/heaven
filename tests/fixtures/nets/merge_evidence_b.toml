@@ -1,0 +1,13 @@
+[net]
+name = "b"
+terminal = ["done"]
+[place.seam]
+evidence = true
+port = { role = "in" }
+[place.bsrc]
+[place.done]
+[transition.finish]
+kind = "det"
+expect_exit = 0
+in = ["seam", "bsrc"]
+out = ["done"]

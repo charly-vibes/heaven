@@ -12,6 +12,7 @@ use heaven::model::NetDoc;
 
 pub mod cli;
 pub mod nets;
+pub mod reference_bfs;
 
 /// Unwraps a `Result` with the given panic message.
 pub fn expect_some<T>(value: Option<T>, msg: &str) -> T {

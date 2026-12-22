@@ -1,0 +1,12 @@
+[net]
+name = "a"
+[net.initial]
+start = 1
+[place.start]
+[place.seam]
+port = { role = "out" }
+[transition.claim]
+kind = "sem"
+judges = ["human"]
+in = ["start"]
+out = ["seam"]

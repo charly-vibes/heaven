@@ -1,0 +1,9 @@
+id = "merge-refuses-a-dangling-input"
+description = "merge-refuses-a-dangling-input: merge_dangling_input_refused_exit_four_no_output"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "merge_dangling_input_refused_exit_four_no_output", timeout_seconds = 60 }]

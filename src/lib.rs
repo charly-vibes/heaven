@@ -29,11 +29,15 @@ pub mod skill;
 #[cfg(feature = "spike-hegel")]
 pub use hegel as hegeltest;
 
-/// Top-level error type.
+/// Top-level error type. Every variant exits 2 (usage/environment error);
+/// `Parse` is document and log syntax or validation, `Io` is file access, and
+/// `Serialize` is envelope or TOML emission.
 #[derive(Debug, thiserror::Error)]
 pub enum HeavenError {
     #[error("parse error: {0}")]
     Parse(String),
     #[error("io error: {0}")]
     Io(#[from] std::io::Error),
+    #[error("serialize error: {0}")]
+    Serialize(String),
 }

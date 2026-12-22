@@ -1,0 +1,11 @@
+[net]
+name = "ga"
+[place.p]
+[place.seam]
+gate = { requires_prior = "p" }
+port = { role = "out" }
+[transition.t]
+kind = "det"
+expect_exit = 0
+in = ["p"]
+out = ["seam"]

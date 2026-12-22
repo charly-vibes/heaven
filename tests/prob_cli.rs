@@ -103,3 +103,17 @@ fn prob_p_outside_unit_interval_exits_two() {
         "envelope must name the transition"
     );
 }
+
+#[test]
+fn prob_dangling_terminal_skipped_exit_four() {
+    // Undeclared terminal `z`: two DanglingArc findings, no probability.
+    let net = format!(
+        "{}/tests/fixtures/nets/dangling_terminal.toml",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    let out = heaven().arg("--json").args(["prob", &net]).assert().code(4);
+    let stdout = stdout_of(&out);
+    assert!(stdout.contains("\"outcome\":\"skipped\""), "{stdout}");
+    assert!(stdout.contains("\"probability\":null"), "{stdout}");
+    assert_eq!(stdout.matches("dangling-arc").count(), 2, "{stdout}");
+}

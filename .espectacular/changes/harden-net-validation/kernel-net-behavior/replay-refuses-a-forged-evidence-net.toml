@@ -1,0 +1,9 @@
+id = "replay-refuses-a-forged-evidence-net"
+description = "replay-refuses-a-forged-evidence-net: replay_forged_evidence_net_skipped_exit_three"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "replay_forged_evidence_net_skipped_exit_three", timeout_seconds = 60 }]

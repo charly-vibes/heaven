@@ -2,16 +2,16 @@
 
 ## 1. Correspondence wiring
 
-- [ ] 1.1 Declare one contract flag per new or changed scenario under
+- [x] 1.1 Declare one contract flag per new or changed scenario under
       `.espectacular/changes/harden-net-validation/{kernel-net-behavior,prob-solver}/`;
       verify `ah check --changes harden-net-validation` lists them
 
 ## 2. Tidy First (refactors, no behavior change)
 
-- [ ] 2.1 Split `HeavenError` into `Parse`/`Io`/`Serialize` (D6) and
+- [x] 2.1 Split `HeavenError` into `Parse`/`Io`/`Serialize` (D6) and
       re-route the serialization call sites in `cli/{mod,commands}.rs`;
       verify `cargo test` passes and exit codes are unchanged (`cli_parse`)
-- [ ] 2.2 Introduce `load_checked_net` and use it in `check` only (D5);
+- [x] 2.2 Introduce `load_checked_net` and use it in `check` only (D5);
       verify `cargo test` passes
 
 ## 3. Parse-time invariants (RED → GREEN)
@@ -37,15 +37,15 @@
 
 ## 5. Validated boundary per command (RED → GREEN)
 
-- [ ] 5.1 RED (`tests/cli_replay.rs`): a forged-evidence net plus a
+- [x] 5.1 RED (`tests/cli_replay.rs`): a forged-evidence net plus a
       judge-vouched log exits 3 with `outcome: "skipped"`; a clean net
       reports `outcome: "replayed"`; verify they fail at HEAD
-- [ ] 5.2 GREEN: replay refusal policy (D5); verify 5.1, `kernel_replay`,
+- [x] 5.2 GREEN: replay refusal policy (D5); verify 5.1, `kernel_replay`,
       and `outcome_unknown` pass
-- [ ] 5.3 RED → GREEN (`tests/prob_cli.rs`): prob on an undeclared terminal
+- [x] 5.3 RED → GREEN (`tests/prob_cli.rs`): prob on an undeclared terminal
       exits 4 `skipped` with null probability; verify
       `cargo test --test prob_cli` passes
-- [ ] 5.4 RED → GREEN (`tests/kernel_merge.rs`): merge with a dangling input
+- [x] 5.4 RED → GREEN (`tests/kernel_merge.rs`): merge with a dangling input
       exits 4 without output; verify `cargo test --test kernel_merge` passes
 - [ ] 5.5 Update README "Commands" and "Exit contract" for the replay, prob,
       and merge refusals; verify each documented exit code matches a

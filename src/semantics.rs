@@ -7,6 +7,7 @@
 //! - the `Marking` representation (sparse: places holding zero tokens are
 //!   absent) and the implicit per-place `TOKEN_CEILING`;
 //! - `ceiling`: declared capacity, else the implicit ceiling;
+//! - `unmarked_inputs`: the inputs lacking a token (replay's diagnostics);
 //! - `enabled` / `enabled_names`: inputs marked, outputs below ceiling or
 //!   self-loop (an output that is also an input is freed by consumption);
 //! - `consume`: take one token per input, dropping emptied places;
@@ -41,12 +42,20 @@ pub fn ceiling(doc: &NetDoc, place: &str) -> usize {
         .unwrap_or(TOKEN_CEILING)
 }
 
+/// The inputs of `t` holding no token in `marking`, in declaration order.
+pub fn unmarked_inputs<'a>(
+    marking: &'a Marking,
+    t: &'a Transition,
+) -> impl Iterator<Item = &'a String> {
+    t.from
+        .iter()
+        .filter(|p| marking.get(*p).copied().unwrap_or(0) == 0)
+}
+
 /// The enabled predicate: every input marked, every output below ceiling or
 /// itself an input (self-loop).
 pub fn enabled(doc: &NetDoc, marking: &Marking, t: &Transition) -> bool {
-    t.from
-        .iter()
-        .all(|p| marking.get(p).copied().unwrap_or(0) > 0)
+    unmarked_inputs(marking, t).next().is_none()
         && t.to
             .iter()
             .all(|p| marking.get(p).copied().unwrap_or(0) < ceiling(doc, p) || t.from.contains(p))

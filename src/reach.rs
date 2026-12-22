@@ -1,9 +1,14 @@
 //! Bounded state-space exploration. Honest UNKNOWN on budget exhaustion.
 
-use crate::checks::{Finding, FindingKind, Label, violated_gates};
+use crate::checks::Finding;
 use crate::model::NetDoc;
-use crate::semantics::{self, Marking};
-use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
+use crate::semantics;
+use std::collections::{HashSet, VecDeque};
+
+mod book;
+mod node;
+use book::Book;
+use node::{Attempt, Key, Node, outcomes};
 
 pub use crate::semantics::TOKEN_CEILING;
 
@@ -20,17 +25,6 @@ pub enum Outcome {
     Exhausted,
     /// The budget ran out — the result is UNKNOWN, never a clean pass.
     BudgetHit,
-}
-
-/// Gate-relevant prior subset: only places some gate `requires_prior` matter
-/// for distinguishing paths; the rest is context-free for reachability.
-fn gate_relevant_priors(doc: &NetDoc, priors: &BTreeSet<String>) -> BTreeSet<String> {
-    let required: BTreeSet<String> = doc
-        .place
-        .values()
-        .filter_map(|p| p.gate.as_ref().map(|g| g.requires_prior.clone()))
-        .collect();
-    priors.intersection(&required).cloned().collect()
 }
 
 /// Explore the reachable markings up to `budget` states. Deadlocks that are
@@ -54,141 +48,25 @@ fn gate_relevant_priors(doc: &NetDoc, priors: &BTreeSet<String>) -> BTreeSet<Str
 /// about the model regardless of the remote outcome. On `BudgetHit` all
 /// exploration findings are discarded as before.
 ///
+/// Every distinct state is queued, and so explored, at most once: the key is
+/// inserted into the seen set when a successor is enqueued, so `states`
+/// counts distinct states, never firing sequences. Deadlock findings are
+/// keyed by marking — two orders (or prior sets) reaching one dead marking
+/// are one fact, reported with the first breadth-first witness.
+///
+/// An enabled `prob` transition is an attempt with two outcomes: it fires
+/// (explored when p > 0) or fails, consuming its inputs and producing nothing
+/// (explored when p < 1; path segment `<t> (failed)`, no gate check). So a net
+/// whose only route to a terminal is a failable attempt has a Deadlock.
+///
 /// Reachability dedup keys on (marking, gate-relevant priors, uncertainty):
 /// the same marking reached with and without a required prior — or with and
 /// without an unresolved remote outcome upstream — is explored both ways, so
 /// a gate violation is never hidden and a clean terminal proof is never
 /// suppressed by an uncertain path that got there first.
 pub fn explore(doc: &NetDoc, budget: usize) -> ReachReport {
-    // Path-state: marking, places ever marked on this path (priors), the
-    // firing sequence so far (for witnesses), and whether the path passed an
-    // outcome-unknown transition (uncertainty poisons terminal proofs).
-    type Entry = (Marking, BTreeSet<String>, Vec<String>, bool);
-
-    let initial = doc.initial_marking();
-    let mut findings: Vec<Finding> = Vec::new();
-    let mut visited: HashSet<(Marking, BTreeSet<String>, bool)> = HashSet::new();
-    let mut reported_gates: HashSet<(String, String)> = HashSet::new();
-    let mut ever_marked: BTreeSet<String> = BTreeSet::new();
-    // Terminals a clean path has marked — the proved subset. A terminal
-    // marked only on uncertain paths is not proved.
-    let mut ever_marked_clean: BTreeSet<String> = BTreeSet::new();
-    // Terminals reached only via uncertain paths, with provenance witnesses
-    // recorded at mark time (first uncertain path wins — BFS is
-    // deterministic).
-    let mut uncertain_terminal_witnesses: BTreeMap<String, String> = BTreeMap::new();
-    let mut queue: VecDeque<Entry> = VecDeque::new();
-    let mut states: usize = 0;
-    let mut budget_hit = false;
-
-    let init_priors: BTreeSet<String> = initial.keys().cloned().collect();
-    queue.push_back((initial, init_priors, Vec::new(), false));
-
-    while let Some((marking, priors, path, uncertain)) = queue.pop_front() {
-        if states >= budget {
-            budget_hit = true;
-            break;
-        }
-        states += 1;
-        visited.insert((
-            marking.clone(),
-            gate_relevant_priors(doc, &priors),
-            uncertain,
-        ));
-        ever_marked.extend(marking.keys().cloned());
-        if uncertain {
-            // An unresolved remote outcome upstream means this marking
-            // cannot prove any terminal it touches; keep the witness.
-            for tname in &doc.net.terminal {
-                if marking.get(tname).copied().unwrap_or(0) > 0 {
-                    uncertain_terminal_witnesses.entry(tname.clone()).or_insert_with(|| {
-                        let first_unknown = path
-                            .iter()
-                            .find(|n| {
-                                doc.transition
-                                    .get(*n)
-                                    .is_some_and(|tr| tr.outcome_unknown())
-                            })
-                            .expect("uncertain path contains an outcome-unknown transition");
-                        format!(
-                            "terminal place `{tname}` is reached only through outcome-unknown transition `{first_unknown}` (path `init -> {}`): the remote outcome is unresolved, so terminal success is not proved",
-                            path.join(" -> ")
-                        )
-                    });
-                }
-            }
-        } else {
-            // A clean path (no outcome-unknown firing upstream) proves every
-            // terminal it marks.
-            ever_marked_clean.extend(marking.keys().cloned());
-        }
-
-        // Enabled transitions: inputs marked, outputs have room.
-        let enabled: Vec<String> = semantics::enabled_names(doc, &marking)
-            .into_iter()
-            .map(str::to_owned)
-            .collect();
-
-        if enabled.is_empty() {
-            let terminal_hit = doc
-                .net
-                .terminal
-                .iter()
-                .any(|p| marking.get(p).copied().unwrap_or(0) > 0);
-            if !terminal_hit {
-                let path_text = if path.is_empty() {
-                    "init".to_string()
-                } else {
-                    format!("init -> {}", path.join(" -> "))
-                };
-                findings.push(Finding {
-                    kind: FindingKind::Deadlock,
-                    label: Label::Proved,
-                    witness: format!("{path_text} reaches a deadlock (no enabled transitions)"),
-                });
-            }
-            continue;
-        }
-
-        for tname in &enabled {
-            let t = &doc.transition[tname];
-
-            // Gate check: producing into a gated place requires the prior to
-            // have been marked earlier on this path. Deduped per
-            // (transition, gated place) — the violation is one fact, not one
-            // fact per path prefix.
-            for (place_name, prior) in violated_gates(doc, t, &priors) {
-                if reported_gates.insert((tname.clone(), place_name.clone())) {
-                    findings.push(Finding {
-                        kind: FindingKind::GateViolation,
-                        label: Label::Proved,
-                        witness: format!(
-                            "path `init -> {}` produces into gated place `{place_name}` without prior `{prior}`",
-                            path.join(" -> ")
-                        ),
-                    });
-                }
-            }
-
-            let next = semantics::fire(doc, &marking, t);
-            let mut next_priors = priors.clone();
-            next_priors.extend(marking.keys().cloned());
-            next_priors.extend(next.keys().cloned());
-
-            let next_uncertain = uncertain || t.outcome_unknown();
-            let next_key = (
-                next.clone(),
-                gate_relevant_priors(doc, &next_priors),
-                next_uncertain,
-            );
-            if !visited.contains(&next_key) {
-                let mut next_path = path.clone();
-                next_path.push(tname.clone());
-                queue.push_back((next, next_priors, next_path, next_uncertain));
-            }
-        }
-    }
-
+    let mut explorer = Explorer::new(doc);
+    let (states, budget_hit) = explorer.run(budget);
     if budget_hit {
         // Honest UNKNOWN: a bounded run that did not decide claims nothing.
         return ReachReport {
@@ -197,34 +75,85 @@ pub fn explore(doc: &NetDoc, budget: usize) -> ReachReport {
             findings: Vec::new(),
         };
     }
-
-    for t in &doc.net.terminal {
-        if !ever_marked.contains(t) {
-            findings.push(Finding {
-                kind: FindingKind::UnreachableTerminal,
-                label: Label::Hypothesis,
-                witness: format!(
-                    "terminal place `{t}` was not reachable within the explored space ({states} states)"
-                ),
-            });
-        } else if !ever_marked_clean.contains(t) {
-            // Marked, but only through outcome-unknown paths — a proved
-            // "reached" would be a false success. Report the hypothesis with
-            // its provenance instead (class 6, never a clean pass).
-            let witness = uncertain_terminal_witnesses
-                .get(t)
-                .expect("uncertain-only terminal has a witness recorded at mark time");
-            findings.push(Finding {
-                kind: FindingKind::UnreachableTerminal,
-                label: Label::Unknown,
-                witness: witness.clone(),
-            });
-        }
-    }
-
     ReachReport {
         outcome: Outcome::Exhausted,
         states,
-        findings,
+        findings: explorer.book.findings(states),
+    }
+}
+
+/// The search: breadth-first queue plus the dedup set; everything it learns
+/// goes into the `Book`.
+struct Explorer<'a> {
+    doc: &'a NetDoc,
+    seen: HashSet<Key>,
+    queue: VecDeque<Node>,
+    book: Book<'a>,
+}
+
+impl<'a> Explorer<'a> {
+    fn new(doc: &'a NetDoc) -> Self {
+        let marking = doc.initial_marking();
+        let priors = marking.keys().cloned().collect();
+        let root = Node {
+            marking,
+            priors,
+            path: Vec::new(),
+            unknown: None,
+        };
+        Explorer {
+            doc,
+            seen: HashSet::from([root.key(doc)]),
+            queue: VecDeque::from([root]),
+            book: Book::new(doc),
+        }
+    }
+
+    /// Breadth-first until the queue drains (`false`) or the budget is hit
+    /// with states still queued (`true`). Returns the states explored.
+    fn run(&mut self, budget: usize) -> (usize, bool) {
+        let mut states = 0;
+        while let Some(node) = self.queue.pop_front() {
+            if states >= budget {
+                return (states, true);
+            }
+            states += 1;
+            self.visit(&node);
+        }
+        (states, false)
+    }
+
+    fn visit(&mut self, node: &Node) {
+        self.book.mark(node);
+        let enabled = semantics::enabled_names(self.doc, &node.marking);
+        if enabled.is_empty() {
+            self.book.deadlock(node);
+        }
+        for name in enabled {
+            self.expand(node, name);
+        }
+    }
+
+    /// Queue a successor unless its key was already seen (dedup at enqueue).
+    fn enqueue(&mut self, node: Node) {
+        if self.seen.insert(node.key(self.doc)) {
+            self.queue.push_back(node);
+        }
+    }
+
+    fn expand(&mut self, node: &Node, name: &str) {
+        let doc = self.doc;
+        let attempt = Attempt {
+            name,
+            t: &doc.transition[name],
+        };
+        let (fires, fails) = outcomes(attempt.t);
+        if fires {
+            self.book.gates(node, &attempt);
+            self.enqueue(node.fired(doc, &attempt));
+        }
+        if fails {
+            self.enqueue(node.failed(&attempt));
+        }
     }
 }

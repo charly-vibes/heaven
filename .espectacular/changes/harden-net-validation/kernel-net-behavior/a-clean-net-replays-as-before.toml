@@ -1,0 +1,9 @@
+id = "a-clean-net-replays-as-before"
+description = "a-clean-net-replays-as-before: replay_valid_log_exit_zero"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "replay_valid_log_exit_zero", timeout_seconds = 60 }]

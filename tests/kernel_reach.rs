@@ -114,3 +114,78 @@ fn dot_render_shapes() {
     );
     assert!(dot.contains("box"), "transitions render as boxes");
 }
+
+// === Exploration explores each state once (fix-kernel-exploration) ===
+
+const DIAMOND: &str = include_str!("fixtures/nets/diamond.toml");
+const INDEPENDENT_4: &str = include_str!("fixtures/nets/independent_4.toml");
+const INDEPENDENT_8: &str = include_str!("fixtures/nets/independent_8.toml");
+const PROB_FAIL: &str = include_str!("fixtures/nets/prob_fail_deadlock.toml");
+
+/// Default `--budget` of `heaven check`.
+const DEFAULT_BUDGET: usize = 100_000;
+
+fn deadlocks(report: &reach::ReachReport) -> Vec<&heaven::checks::Finding> {
+    let dead = |f: &&heaven::checks::Finding| f.kind == FindingKind::Deadlock;
+    report.findings.iter().filter(dead).collect()
+}
+
+/// The `prob_fail_deadlock` fixture with its `p` replaced.
+fn prob_fail(p: &str) -> reach::ReachReport {
+    let toml = PROB_FAIL.replace("p = 0.5", &format!("p = {p}"));
+    reach::explore(&common::parse(&toml), DEFAULT_BUDGET)
+}
+
+#[test]
+fn independent_nets_explore_each_marking_once() {
+    // 2^n markings, not the 65 / 109,601 firing sequences of n = 4 / 8; the
+    // n = 8 net must also exhaust at the default budget.
+    for (toml, states) in [(INDEPENDENT_4, 16), (INDEPENDENT_8, 256)] {
+        let report = reach::explore(&common::parse(toml), DEFAULT_BUDGET);
+        assert_eq!(report.outcome, Outcome::Exhausted);
+        assert_eq!(report.states, states);
+    }
+}
+
+#[test]
+fn independent_8_reports_its_dead_marking_once() {
+    let report = reach::explore(&common::parse(INDEPENDENT_8), DEFAULT_BUDGET);
+    assert_eq!(deadlocks(&report).len(), 1, "{:?}", report.findings);
+}
+
+#[test]
+fn diamond_reports_one_deadlock() {
+    let report = reach::explore(&common::parse(DIAMOND), DEFAULT_BUDGET);
+    assert_eq!(report.states, 4);
+    let dead = deadlocks(&report);
+    assert_eq!(dead.len(), 1, "one dead marking: {:?}", report.findings);
+    assert!(
+        dead[0].witness.starts_with("init -> t1 -> t2"),
+        "first BFS order"
+    );
+}
+
+// === check explores failed prob attempts ===
+
+const FAILED_DEADLOCK: &str = "init -> try (failed) reaches a deadlock (no enabled transitions)";
+const DONE_UNREACHED: &str =
+    "terminal place `done` was not reachable within the explored space (2 states)";
+
+#[test]
+fn prob_fail_outcomes_follow_p() {
+    // (p, states, finding witnesses, exit): p = 0.5 and 0.99 report the same
+    // failed-attempt Deadlock; p = 1 never fails; p = 0 never fires.
+    let table: [(&str, usize, Vec<&str>, i32); 4] = [
+        ("0.5", 3, vec![FAILED_DEADLOCK], 3),
+        ("0.99", 3, vec![FAILED_DEADLOCK], 3),
+        ("1.0", 2, vec![], 0),
+        ("0.0", 2, vec![FAILED_DEADLOCK, DONE_UNREACHED], 3),
+    ];
+    for (p, states, witnesses, exit) in table {
+        let report = prob_fail(p);
+        let got: Vec<&str> = report.findings.iter().map(|f| f.witness.as_str()).collect();
+        assert_eq!(report.states, states, "states at p = {p}");
+        assert_eq!(got, witnesses, "findings at p = {p}");
+        assert_eq!(finding_exit(&report.findings), exit, "exit at p = {p}");
+    }
+}

@@ -3,8 +3,8 @@
 //! accidental name clash is refused, never silently merged.
 
 use crate::checks::{Finding, FindingKind, Label};
-use crate::model::{NetDoc, PortDecl};
-use std::collections::BTreeMap;
+use crate::model::{NetDoc, Place, PortDecl};
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Roles are compatible when one side produces and the other consumes
 /// ("out"+"in"), or either side is bidirectional ("io").
@@ -28,25 +28,35 @@ fn ports_compatible(pa: &PortDecl, pb: &PortDecl) -> bool {
         && (pa.capacity.is_none() || pb.capacity.is_none() || pa.capacity == pb.capacity)
 }
 
+/// Conflict on a same-named place pair, or `None` when they fuse cleanly:
+/// both must be compatible ports, and any two gates must share a prior.
+fn pair_conflict(name: &str, pa: &Place, pb: &Place) -> Option<Finding> {
+    let witness = match (pa.port.as_ref(), pb.port.as_ref()) {
+        (Some(xa), Some(xb)) if ports_compatible(xa, xb) => gate_witness(name, pa, pb)?,
+        _ => format!("place `{name}` appears in both documents without compatible declared ports"),
+    };
+    Some(Finding {
+        kind: FindingKind::MergeConflict,
+        label: Label::Proved,
+        witness,
+    })
+}
+
+/// Witness for two fused places gated on different priors.
+fn gate_witness(name: &str, pa: &Place, pb: &Place) -> Option<String> {
+    let (ga, gb) = (pa.gate.as_ref()?, pb.gate.as_ref()?);
+    (ga.requires_prior != gb.requires_prior).then(|| {
+        format!(
+            "place `{name}` is gated on different priors: `{}` vs `{}`",
+            ga.requires_prior, gb.requires_prior
+        )
+    })
+}
+
 fn place_conflicts(a: &NetDoc, b: &NetDoc) -> Vec<Finding> {
     a.place
         .iter()
-        .filter_map(|(name, pa)| {
-            let pb = b.place.get(name)?;
-            // Only two declared, compatible ports fuse; any other shared
-            // place name is a conflict.
-            let compatible = match (pa.port.as_ref(), pb.port.as_ref()) {
-                (Some(pa), Some(pb)) => ports_compatible(pa, pb),
-                _ => false,
-            };
-            (!compatible).then_some(Finding {
-                kind: FindingKind::MergeConflict,
-                label: Label::Proved,
-                witness: format!(
-                    "place `{name}` appears in both documents without compatible declared ports"
-                ),
-            })
-        })
+        .filter_map(|(name, pa)| pair_conflict(name, pa, b.place.get(name)?))
         .collect()
 }
 
@@ -62,25 +72,30 @@ fn transition_conflicts(a: &NetDoc, b: &NetDoc) -> Vec<Finding> {
         .collect()
 }
 
-/// Fused port place: keep a's declaration (capacity may come from b).
+/// Fused port place: `a`'s declaration, with capacity backfilled from `b` and
+/// evidence / gate protection unioned from both sides.
+fn fuse_place(pa: &Place, pb: &Place) -> Place {
+    Place {
+        capacity: pa.capacity.or(pb.capacity),
+        evidence: pa.evidence || pb.evidence,
+        gate: pa.gate.clone().or_else(|| pb.gate.clone()),
+        ..pa.clone()
+    }
+}
+
 fn merge_places(
-    a: &BTreeMap<String, crate::model::Place>,
-    b: &BTreeMap<String, crate::model::Place>,
-) -> BTreeMap<String, crate::model::Place> {
-    a.iter()
-        .chain(b)
-        .map(|(name, p)| {
-            let p = match a.get(name) {
-                // Fused: a's declaration, capacity filled from b when absent.
-                Some(pa) => crate::model::Place {
-                    capacity: pa.capacity.or(p.capacity),
-                    ..pa.clone()
-                },
-                None => p.clone(),
-            };
-            (name.clone(), p)
-        })
-        .collect()
+    a: &BTreeMap<String, Place>,
+    b: &BTreeMap<String, Place>,
+) -> BTreeMap<String, Place> {
+    let from_a = a.iter().map(|(n, pa)| match b.get(n) {
+        Some(pb) => (n.clone(), fuse_place(pa, pb)),
+        None => (n.clone(), pa.clone()),
+    });
+    let only_b = b
+        .iter()
+        .filter(|(n, _)| !a.contains_key(*n))
+        .map(|(n, p)| (n.clone(), p.clone()));
+    from_a.chain(only_b).collect()
 }
 
 /// Union of two maps; on key clash, b's value wins.
@@ -102,6 +117,34 @@ fn merge_terminals(a: &[String], b: &[String]) -> Vec<String> {
     terminal
 }
 
+/// One side's effective seeding: its explicit table, or, when implicit, one
+/// token in each of its places that is a source in the glued net (so a fused
+/// input port, produced by the other side, is unseeded).
+fn effective_initial(d: &NetDoc, sources: &BTreeSet<String>) -> BTreeMap<String, usize> {
+    if !d.net.initial.is_empty() {
+        return d.net.initial.clone();
+    }
+    d.place
+        .keys()
+        .filter(|p| sources.contains(*p))
+        .map(|p| (p.clone(), 1))
+        .collect()
+}
+
+/// Effective initial marking of the glued net. Both sides implicit: stays
+/// implicit (empty). Otherwise the right-biased union (`b` wins) of each
+/// side's effective table.
+fn merged_initial(a: &NetDoc, b: &NetDoc, glued: &NetDoc) -> BTreeMap<String, usize> {
+    if a.net.initial.is_empty() && b.net.initial.is_empty() {
+        return BTreeMap::new();
+    }
+    let sources: BTreeSet<String> = glued.source_places().into_iter().collect();
+    merge_maps(
+        &effective_initial(a, &sources),
+        &effective_initial(b, &sources),
+    )
+}
+
 /// Glue two net documents along shared declared ports.
 pub fn merge(a: &NetDoc, b: &NetDoc) -> Result<NetDoc, Vec<Finding>> {
     let conflicts = [place_conflicts(a, b), transition_conflicts(a, b)].concat();
@@ -113,13 +156,13 @@ pub fn merge(a: &NetDoc, b: &NetDoc) -> Result<NetDoc, Vec<Finding>> {
         name: format!("{}+{}", a.net.name, b.net.name),
         version: a.net.version.clone(),
         terminal: merge_terminals(&a.net.terminal, &b.net.terminal),
-        initial: merge_maps(&a.net.initial, &b.net.initial),
+        initial: BTreeMap::new(),
     };
-    let place = merge_places(&a.place, &b.place);
-    let transition = merge_maps(&a.transition, &b.transition);
-    Ok(NetDoc {
+    let mut glued = NetDoc {
         net,
-        place,
-        transition,
-    })
+        place: merge_places(&a.place, &b.place),
+        transition: merge_maps(&a.transition, &b.transition),
+    };
+    glued.net.initial = merged_initial(a, b, &glued);
+    Ok(glued)
 }

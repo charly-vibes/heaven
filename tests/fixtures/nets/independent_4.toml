@@ -1,0 +1,35 @@
+[net]
+name = "independent_4"
+
+[place.a1]
+[place.z1]
+[place.a2]
+[place.z2]
+[place.a3]
+[place.z3]
+[place.a4]
+[place.z4]
+
+[transition.t1]
+kind = "det"
+expect_exit = 0
+in = ["a1"]
+out = ["z1"]
+
+[transition.t2]
+kind = "det"
+expect_exit = 0
+in = ["a2"]
+out = ["z2"]
+
+[transition.t3]
+kind = "det"
+expect_exit = 0
+in = ["a3"]
+out = ["z3"]
+
+[transition.t4]
+kind = "det"
+expect_exit = 0
+in = ["a4"]
+out = ["z4"]

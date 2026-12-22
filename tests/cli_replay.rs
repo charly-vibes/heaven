@@ -44,6 +44,7 @@ fn replay_valid_log_exit_zero() {
     let stdout = stdout_of(&out);
     out.stdout(contains("\"ok\":true"));
     assert!(stdout.contains("\"ok\":true"), "valid replay: {stdout}");
+    assert!(stdout.contains("\"outcome\":\"replayed\""), "{stdout}");
 }
 
 #[test]
@@ -201,4 +202,25 @@ fn merge_undeclared_seam_refused() {
         !out_path.exists(),
         "a refused merge must not produce output"
     );
+}
+
+/// Stdout of `heaven --json replay` on a `(net, log)` pair of checked-in
+/// fixtures, asserting the refusal exit code 3.
+fn replay_refused(fixtures: (&str, &str)) -> String {
+    let (net, log) = fixtures;
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/nets/");
+    let mut cmd = heaven();
+    cmd.arg("--json")
+        .args(["replay", &format!("{dir}{net}"), &format!("{dir}{log}")]);
+    stdout_of(&cmd.assert().code(3))
+}
+
+#[test]
+fn replay_forged_evidence_net_skipped_exit_three() {
+    // A judge-vouched event on a net whose sem transition mints evidence:
+    // replay refuses the net itself, before reading any event.
+    let stdout = replay_refused(("forged_replay.toml", "forged.jsonl"));
+    assert!(stdout.contains("\"outcome\":\"skipped\""), "{stdout}");
+    assert!(stdout.contains("forged-evidence"), "{stdout}");
+    assert!(stdout.contains("\"events\":0"), "{stdout}");
 }

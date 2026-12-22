@@ -3,8 +3,9 @@
 
 use crate::checks::{Finding, FindingKind, Label};
 use crate::model::Kind;
+use crate::semantics::{self, Marking};
 use serde::Deserialize;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct ReplayEvent {
@@ -33,7 +34,7 @@ fn outcome_unknown_finding(event_index: usize, transition: &str) -> Finding {
 /// Validate the log against the net; an empty result means the log conforms.
 pub fn replay(doc: &crate::model::NetDoc, log: &[ReplayEvent]) -> Vec<Finding> {
     let mut findings = Vec::new();
-    let mut marking: BTreeMap<String, usize> = doc.initial_marking();
+    let mut marking: Marking = doc.initial_marking();
     let mut priors: BTreeSet<String> = marking.keys().cloned().collect();
 
     for (i, ev) in log.iter().enumerate() {
@@ -84,11 +85,8 @@ pub fn replay(doc: &crate::model::NetDoc, log: &[ReplayEvent]) -> Vec<Finding> {
         }
 
         // Enabledness.
-        let missing: Vec<String> = t
-            .from
-            .iter()
-            .filter(|p| marking.get(*p).copied().unwrap_or(0) == 0)
-            .cloned()
+        let missing: Vec<&str> = semantics::unmarked_inputs(&marking, t)
+            .map(String::as_str)
             .collect();
         if !missing.is_empty() {
             findings.push(Finding {
@@ -122,17 +120,7 @@ pub fn replay(doc: &crate::model::NetDoc, log: &[ReplayEvent]) -> Vec<Finding> {
         }
 
         // Fire.
-        for p in &t.from {
-            if let Some(c) = marking.get_mut(p) {
-                *c -= 1;
-                if *c == 0 {
-                    marking.remove(p);
-                }
-            }
-        }
-        for p in &t.to {
-            *marking.entry(p.clone()).or_insert(0) += 1;
-        }
+        semantics::fire_unbounded(&mut marking, t);
         priors.extend(marking.keys().cloned());
     }
 

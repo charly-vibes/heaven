@@ -1,6 +1,7 @@
 //! CLI wiring (genesis envelope, format autodetect, version-json).
 
 mod commands;
+mod load;
 
 use clap::{Parser, Subcommand};
 use genesis::guide::{CliFormat, Output, OutputFormat, Verbosity};
@@ -75,11 +76,6 @@ pub enum Format {
     Mermaid,
 }
 
-fn load_net(path: &str) -> Result<crate::model::NetDoc, crate::HeavenError> {
-    let text = std::fs::read_to_string(path)?;
-    crate::model::NetDoc::parse(&text)
-}
-
 pub fn run(cli: Cli) -> Result<i32, crate::HeavenError> {
     let format = cli.format.format();
     match run_inner(cli) {
@@ -105,8 +101,8 @@ fn emit_error_envelope(e: &crate::HeavenError) -> Result<(), crate::HeavenError>
         err,
         Vec::new(),
     );
-    let json =
-        serde_json::to_string(&envelope).map_err(|e| crate::HeavenError::Parse(e.to_string()))?;
+    let json = serde_json::to_string(&envelope)
+        .map_err(|e| crate::HeavenError::Serialize(e.to_string()))?;
     writeln!(std::io::stdout(), "{json}")?;
     Ok(())
 }
@@ -129,7 +125,7 @@ fn command_error(
         Vec::new(),
         vec![remediation],
     )
-    .map_err(|reason| crate::HeavenError::Parse(reason.to_string()))
+    .map_err(|reason| crate::HeavenError::Serialize(reason.to_string()))
 }
 
 /// Shared JSON envelope emitter handed to every subcommand.

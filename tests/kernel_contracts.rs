@@ -66,17 +66,19 @@ fn firing_ceiling_respected() {
 
 #[test]
 fn prob_inert_at_v1() {
-    // A prob transition fires as an ordinary transition: deterministic
-    // exploration, and replay never checks p — no probability claims.
+    // Exploration treats an enabled prob transition as an attempt that fires
+    // (p > 0) or fails, consuming its inputs (p < 1): init, fired, failed.
+    // The failed attempt is a non-terminal dead marking. Replay is unchanged:
+    // a logged prob event is an ordinary firing and never checks p.
     let doc = common::parse(nets::PROB);
     let report = reach::explore(&doc, 10_000);
     assert_eq!(report.outcome, Outcome::Exhausted);
     assert_eq!(
-        report.findings,
-        vec![],
-        "prob fires as an ordinary transition"
+        report.states, 3,
+        "branching on p: fired and failed successors"
     );
-    assert_eq!(report.states, 2, "no branching on p");
+    let kinds: Vec<_> = report.findings.iter().map(|f| f.kind).collect();
+    assert_eq!(kinds, vec![FindingKind::Deadlock], "{:?}", report.findings);
     let findings = replay::replay(
         &doc,
         &[ReplayEvent {
