@@ -14,12 +14,12 @@ canonical nets (`tests/fixtures/skills/canonical/`).
 
 | Fixture | Contract (skill id) | Transcript line | Family | Expected exit | Note |
 |---|---|---|---|---|---|
-| `edn/edn-deployment-health.toml` | `deployment` (deployment-health, REQ-001/002/003) | ~1967 | deployment (T1) | 0, outcome `exhausted`, no findings | deploy-guard + reconciliation-gate + health-check as gate/guard-arc structure (42,816 states proved) |
-| `edn/edn-rpi-plan-staleness.toml` | `humanlayer/rpi` (+ plan staleness, SCN-003) | ~2395 | humanlayer (T2) | 0, outcome `exhausted`, no findings | `implemented` gated on `planned`; `invalidate_plan` consumes the plan so a stale plan is unimplementable until `re_plan` (167 states) |
-| `edn/edn-antithesis-inconclusive-verification.toml` | `antithesis/antithesis-setup` (+ inconclusive verification, SCN-003) | ~2551 | antithesis (T2) | 0, outcome `exhausted`, no findings | three-valued readiness: `verification_unknown` is a terminal structurally unable to reach `reported_ready` (42 states) |
-| `edn/edn-hamel-change-after-validation.toml` | `hamel/validate-evaluator` (+ evaluator change after validation, SCN-004) | ~2742 | hamel (T2) | 0, outcome `exhausted`, no findings | EDN accept guard (evidence-present ×3) as guard arcs; `stale` reachable only through `accepted` (1,031 states) |
-| `edn/edn-claude-api-missing-credentials.toml` | `anthropic/claude-api` (+ missing credentials, SCN-002) | ~2954 | provider (T2) | 0, outcome `exhausted`, no findings | `submitted` gated on `auth_resolved`; reconcile-before-any-retry via `mark_uncertain` → `reconcile` → `reconciled` terminal (38,334 states) |
-| `edn/edn-renew-claim-conflict.toml` | `charly-vibes/incitaciones/renew` (+ claim conflict, SCN-002/SCN-004) | ~3172 | renew (T2) | 0, outcome `exhausted`, no findings | `working_context_ready` gated on `claim_confirmed`; conflict and lost-response routes are terminals that cannot reach the work context (206 states) |
+| `edn/edn-deployment-health.toml` | `deployment` (deployment-health, REQ-001/002/003) | ~1967 | deployment (T1) | 0, outcome `exhausted`, no findings | deploy-guard + reconciliation-gate + health-check as gate/guard-arc structure (116 states proved; 42,816 before exploration dedup) |
+| `edn/edn-rpi-plan-staleness.toml` | `humanlayer/rpi` (+ plan staleness, SCN-003) | ~2395 | humanlayer (T2) | 0, outcome `exhausted`, no findings | `implemented` gated on `planned`; `invalidate_plan` consumes the plan so a stale plan is unimplementable until `re_plan` (26 states; 167 before exploration dedup) |
+| `edn/edn-antithesis-inconclusive-verification.toml` | `antithesis/antithesis-setup` (+ inconclusive verification, SCN-003) | ~2551 | antithesis (T2) | 0, outcome `exhausted`, no findings | three-valued readiness: `verification_unknown` is a terminal structurally unable to reach `reported_ready` (18 states; 42 before exploration dedup) |
+| `edn/edn-hamel-change-after-validation.toml` | `hamel/validate-evaluator` (+ evaluator change after validation, SCN-004) | ~2742 | hamel (T2) | 0, outcome `exhausted`, no findings | EDN accept guard (evidence-present ×3) as guard arcs; `stale` reachable only through `accepted` (48 states; 1,031 before exploration dedup) |
+| `edn/edn-claude-api-missing-credentials.toml` | `anthropic/claude-api` (+ missing credentials, SCN-002) | ~2954 | provider (T2) | 0, outcome `exhausted`, no findings | `submitted` gated on `auth_resolved`; reconcile-before-any-retry via `mark_uncertain` → `reconcile` → `reconciled` terminal (100 states; 38,334 before exploration dedup) |
+| `edn/edn-renew-claim-conflict.toml` | `charly-vibes/incitaciones/renew` (+ claim conflict, SCN-002/SCN-004) | ~3172 | renew (T2) | 0, outcome `exhausted`, no findings | `working_context_ready` gated on `claim_confirmed`; conflict and lost-response routes are terminals that cannot reach the work context (36 states; 206 before exploration dedup) |
 
 ## Kernel validation protocol
 
@@ -28,8 +28,9 @@ heaven check tests/fixtures/skills/edn/<fixture>.toml
 ```
 
 - Expected for every row: **exit 0**, envelope `outcome = "exhausted"`,
-  `findings: []` (all verified against the kernel binary 2026-12-03;
-  orchestrator re-runs them).
+  `findings: []` (verified against the kernel binary 2026-12-03; re-verified
+  2026-12-21 after exploration dedup and failed-prob-attempt exploration,
+  heaven-pn6.1.7 — only the state counts changed).
 - Budget-exhaustion must never be presented as a pass: a row reporting
   `outcome = "unknown"` (BudgetHit) is an honest UNKNOWN — investigate, do
   not raise the budget silently (the reconciliation-branch explosion is a

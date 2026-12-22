@@ -30,7 +30,7 @@
 - [x] 4.2 GREEN: dead-marking classification (D2); verify 4.1,
       `kernel_reach`, `pbt_ceiling`, and `retry_checker` (the "exit 3 with a
       violation" scenario fixture) pass; add a CHANGELOG BREAKING line
-- [ ] 4.3 Corpus audit: run `heaven check` across
+- [x] 4.3 Corpus audit: run `heaven check` across
       `tests/fixtures/**/*.toml`, update expectations whose Deadlock became
       CeilingDeadlock, and list them in CHANGELOG; verify the fixture
       manifests pass

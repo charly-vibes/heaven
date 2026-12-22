@@ -2,6 +2,8 @@
 //! table row-shape violations, and exit-code semantics (2 usage / 4 shape).
 //! Table-shape/structure coverage lives in the sibling `skill_tables.rs`.
 
+#![cfg(feature = "skill-format")]
+
 mod common;
 
 #[path = "common/skill_fixture.rs"]

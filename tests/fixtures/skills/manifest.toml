@@ -13,7 +13,7 @@ role = "canonical"
 command = "check"
 expected_exit = 0
 expected_classes = []
-note = "clean E1 net (61 states)"
+note = "clean E1 net (16 states; 61 before exploration dedup, heaven-pn6.1)"
 
 [[fixture]]
 path = "tests/fixtures/skills/canonical/antithesis-setup.toml"
@@ -22,7 +22,7 @@ role = "canonical"
 command = "check"
 expected_exit = 0
 expected_classes = []
-note = "clean E1 net (14 states)"
+note = "clean E1 net (8 states; 14 before exploration dedup, heaven-pn6.1)"
 
 [[fixture]]
 path = "tests/fixtures/skills/canonical/hamel-evaluator.toml"
@@ -31,7 +31,7 @@ role = "canonical"
 command = "check"
 expected_exit = 0
 expected_classes = []
-note = "clean E1 net (143 states)"
+note = "clean E1 net (20 states; 143 before exploration dedup, heaven-pn6.1)"
 
 [[fixture]]
 path = "tests/fixtures/skills/canonical/claude-api.toml"
@@ -40,7 +40,7 @@ role = "canonical"
 command = "check"
 expected_exit = 0
 expected_classes = []
-note = "clean E1 net (242 states)"
+note = "clean E1 net (24 states; 242 before exploration dedup, heaven-pn6.1)"
 
 [[fixture]]
 path = "tests/fixtures/skills/canonical/incitaciones-renew.toml"
@@ -49,7 +49,7 @@ role = "canonical"
 command = "check"
 expected_exit = 0
 expected_classes = []
-note = "clean E1 net (4841 states)"
+note = "clean E1 net (88 states; 4841 before exploration dedup, heaven-pn6.1)"
 
 [[fixture]]
 path = "tests/fixtures/skills/canonical/glued-4.toml"
@@ -58,7 +58,7 @@ role = "canonical"
 command = "check"
 expected_exit = 0
 expected_classes = []
-note = "glued-4 reference net"
+note = "glued-4 reference net (15 states; 64 before exploration dedup, heaven-pn6.1). Still clean (exit 0) now that failed attempts of prob merge_branch (p = 0.9) are explored: the failure consumes branch_clean but check_branch re-mints it from review_ok, so no dead marking. Audited under heaven-pn6.1.7"
 
 [[fixture]]
 path = "tests/fixtures/skills/mutants/humanlayer-rpi-drop-guard-arc.toml"

@@ -3,6 +3,8 @@
 //! table shape freedoms (header-only, non-normative column order).
 //! Exit-code/error semantics live in the sibling `skill_parse.rs`.
 
+#![cfg(feature = "skill-format")]
+
 mod common;
 
 #[path = "common/skill_fixture.rs"]

@@ -19,6 +19,7 @@ pub mod reach;
 pub mod replay;
 pub mod retry;
 pub mod semantics;
+#[cfg(feature = "skill-format")]
 pub mod skill;
 
 /// PBT spike (heaven-i35): re-export the challenger engine so integration

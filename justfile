@@ -30,7 +30,7 @@ install:
 
 # Full test suite
 test:
-    cargo test
+    cargo test --all-features
 
 # === Quality Gates ===
 
@@ -40,7 +40,7 @@ fmt:
 
 # Lint (warnings are errors)
 lint:
-    cargo clippy --all-targets -- -D warnings
+    cargo clippy --all-targets --all-features -- -D warnings
 
 # Full CI pipeline
 ci: fmt lint test

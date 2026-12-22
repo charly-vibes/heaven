@@ -10,7 +10,8 @@
 - [ ] 2.1 `src/pnml.rs`: `export_pnml(&NetDoc) -> String` (XML escaping,
       initial marking, toolspecific annotations for kind/capacity/gate/
       evidence/p)
-- [ ] 2.2 Wire `pub mod pnml;` in `src/lib.rs` (+ CLI wiring by orchestrator)
+- [x] 2.2 Wire `pub mod pnml;` in `src/lib.rs` (+ CLI wiring by orchestrator:
+      `heaven diagram --format pnml`)
 
 ## 3. Tests (RED-first)
 

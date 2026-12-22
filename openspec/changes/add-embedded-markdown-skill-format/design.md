@@ -198,3 +198,12 @@ consumer.
 - ~~EARS pattern set~~ → resolved (D10).
 - Admission criteria for an advisory-class (class-6) lint rule — argued
   when a genuine smell rule appears, not before.
+
+## Decision (heaven-pn6.10): option B, feature `skill-format`
+
+The `src/skill` module (parser, tables, frontmatter) is gated behind the cargo
+feature `skill-format`, default off, with `pulldown-cmark` optional and enabled
+by it. A plain `cargo build` compiles no skill code; CI (`just test`/`just lint`,
+release workflow) runs `--all-features` so the module stays exercised.
+(A) The `heaven lint` and `heaven compile` commands remain unscheduled: no CLI
+wiring exists, so tasks 2.x–4.x stay open.

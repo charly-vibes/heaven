@@ -61,6 +61,7 @@ pub(super) fn diagram(path: &str, format: Format) -> Result<i32, crate::HeavenEr
     let rendered = match format {
         Format::Dot => crate::diagram::render_dot(&doc),
         Format::Mermaid => crate::diagram::render_mermaid(&doc),
+        Format::Pnml => crate::pnml::export_pnml(&doc),
     };
     print!("{rendered}");
     Ok(0)

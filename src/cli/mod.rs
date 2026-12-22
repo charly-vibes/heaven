@@ -83,6 +83,8 @@ pub enum Command {
 pub enum Format {
     Dot,
     Mermaid,
+    /// PNML XML export (one-way; no import path).
+    Pnml,
 }
 
 pub fn run(cli: Cli) -> Result<i32, crate::HeavenError> {

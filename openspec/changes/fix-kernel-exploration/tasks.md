@@ -43,7 +43,7 @@
 - [x] 4.2 GREEN: generate fire/consume successors per D3; update the
       `kernel_contracts.rs` "no branching on p" test to the new contract;
       verify `cargo test` passes
-- [ ] 4.3 Corpus audit: run `heaven check` over every
+- [x] 4.3 Corpus audit: run `heaven check` over every
       `tests/fixtures/**/*.toml` containing `prob`, update expectations for
       changed findings, and record each change in CHANGELOG; verify the
       fixture manifests (`tests/fixtures/skills/manifest.toml`) pass

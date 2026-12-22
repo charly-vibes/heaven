@@ -2,16 +2,16 @@
 
 ## 1. Format model and parser
 
-- [ ] 1.1 Add `pulldown-cmark` + `serde_yaml` deps; define `SkillDoc`
+- [x] 1.1 Add `pulldown-cmark` + `serde_yaml` deps; define `SkillDoc`
       (frontmatter, anchors, tables, fenced blocks with roles pending)
-- [ ] 1.2 Frontmatter parsing + EARS statement validation (`frontmatter` rule)
-- [ ] 1.3 Table extraction for the six v1 tables; unknown section ignored,
+- [x] 1.2 Frontmatter parsing + EARS statement validation (`frontmatter` rule)
+- [x] 1.3 Table extraction for the six v1 tables; unknown section ignored,
       unknown column in known table = error
-- [ ] 1.4 Anchor extraction (`### [STEP-002] ...`, `**[REQ-001]**`,
+- [x] 1.4 Anchor extraction (`### [STEP-002] ...`, `**[REQ-001]**`,
       `<a id="..."></a>`) and fenced-code-block inventory (a block cites a
       declared Resources row in its body); Resource Reference `#anchor`
       cells resolve against the anchor inventory
-- [ ] 1.5 Unit fixtures: complete skill, missing frontmatter field,
+- [x] 1.5 Unit fixtures: complete skill, missing frontmatter field,
       non-EARS statement, unknown column, unparseable cell in an
       invariant-bearing column (exit 4), malformed table and malformed
       frontmatter YAML (exit 2), pipe-escaped `|` in a Judges cell,

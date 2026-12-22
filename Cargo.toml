@@ -40,11 +40,11 @@ clap = { version = "4", features = ["derive"] }
 clap_complete = "4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-serde_yaml = "0.9"
+serde_yaml = { version = "0.9", optional = true }
 thiserror = "2"
 toml = "0.8"
 # Embedded markdown skill format (skill-format v1): GFM block events
-pulldown-cmark = { version = "0.13", default-features = false }
+pulldown-cmark = { version = "0.13", default-features = false, optional = true }
 # PBT spike challenger — optional (bin crate: never compiled unless --features spike-hegel)
 hegeltest = { version = "0.54", optional = true }
 
@@ -60,3 +60,5 @@ proptest = "1"
 # [dependencies] because cargo forbids optional dev-dependencies; as a bin
 # crate nothing ships unless the feature is on.
 spike-hegel = ["dep:hegeltest"]
+# Embedded markdown skill format (src/skill); off by default, CI uses --all-features.
+skill-format = ["dep:pulldown-cmark", "dep:serde_yaml"]
