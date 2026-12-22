@@ -23,6 +23,24 @@ exclude = [
     ".ddl",
     ".espectacular",
     "tmp",
+    # Agent tooling, CI, dev gates, and handoff docs — repo-only. Anchored
+    # with `/` so vendored fixtures under tests/ keep their own `.agents` etc.
+    "/.agents",
+    "/.claude",
+    "/.codex",
+    "/.cursor",
+    "/.genesis",
+    "/.github",
+    "/.beads.gate.lock",
+    "/AGENTS.md",
+    "/CLAUDE.md",
+    "/BRIEF.md",
+    "/BRIEF.json",
+    "/docs",
+    "/justfile",
+    "/lefthook.yml",
+    "/pretender.toml",
+    "/pretender-baseline.json",
 ]
 
 [lib]
