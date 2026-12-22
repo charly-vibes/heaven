@@ -154,7 +154,6 @@ fn unreachable_terminal_hypothesis() {
 }
 
 #[test]
-#[ignore = "deviation: GateViolation witness omits the violating transition's name — src/reach.rs:133 formats only the firing path, gated place, and missing prior, and per-(transition, place) dedup (src/reach.rs:128) keeps a first firing off the path"]
 fn gate_closes_all_paths() {
     // Producing into a gated place without having marked its prior is a
     // GateViolation (deduped per transition+place) even though a

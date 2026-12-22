@@ -46,6 +46,16 @@ fn unreachable_terminal(t: &str, states: usize) -> Finding {
     }
 }
 
+/// Witness for producing into a gated place without its prior: the firing
+/// path including the violating transition, and the facts it violates.
+fn gate_witness(fired: &[String], place: &str, prior: &str) -> String {
+    let transition = fired.last().map_or("", String::as_str);
+    format!(
+        "{}: transition `{transition}` produces into gated place `{place}` without prior `{prior}`",
+        path_text(fired)
+    )
+}
+
 /// The finding for a dead non-terminal marking reached by `path`: a proved
 /// Deadlock, or a CeilingDeadlock hypothesis when the implicit token ceiling
 /// is what blocks a transition.
@@ -128,13 +138,12 @@ impl<'a> Book<'a> {
                 .reported_gates
                 .insert((a.name.to_owned(), place_name.clone()))
             {
-                let path = path(&node.tip).join(" -> ");
+                let mut fired = path(&node.tip);
+                fired.push(a.name.to_owned());
                 self.findings.push(Finding {
                     kind: FindingKind::GateViolation,
                     label: Label::Proved,
-                    witness: format!(
-                        "path `init -> {path}` produces into gated place `{place_name}` without prior `{prior}`"
-                    ),
+                    witness: gate_witness(&fired, &place_name, &prior),
                 });
             }
         }

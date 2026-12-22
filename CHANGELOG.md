@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `GateViolation` witnesses name the violating transition and end the firing
+  path with it, e.g. "init -> bypass: transition `bypass` produces into gated
+  place `gated` without prior `prior`", as the spec requires.
+
 ## [0.2.0] - 2026-12-22
 
 ### BREAKING
