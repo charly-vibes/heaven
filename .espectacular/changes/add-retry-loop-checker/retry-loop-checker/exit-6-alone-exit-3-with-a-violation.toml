@@ -1,0 +1,9 @@
+id = "exit-6-alone-exit-3-with-a-violation"
+description = "exit-6-alone-exit-3-with-a-violation: hypothesis_never_masks_a_violation"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "hypothesis_never_masks_a_violation", timeout_seconds = 60 }]

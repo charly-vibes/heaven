@@ -1,0 +1,9 @@
+id = "acyclic-net-without-capacities-is-clean"
+description = "acyclic-net-without-capacities-is-clean: acyclic_net_is_never_flagged"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "acyclic_net_is_never_flagged", timeout_seconds = 60 }]

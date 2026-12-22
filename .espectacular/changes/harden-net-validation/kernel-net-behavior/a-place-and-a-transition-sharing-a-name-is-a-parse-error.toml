@@ -1,9 +1,9 @@
 id = "a-place-and-a-transition-sharing-a-name-is-a-parse-error"
-description = "a-place-and-a-transition-sharing-a-name-is-a-parse-error: name_collision_place_transition_rejected"
+description = "a-place-and-a-transition-sharing-a-name-is-a-parse-error: malformed_nets_rejected_with_named_error"
 archetype = "SA"
 status = "active"
 superseded_by = ""
 authored_with = "0.13.0"
 
 [tests]
-cargo = [{ flags = "name_collision_place_transition_rejected", timeout_seconds = 60 }]
+cargo = [{ flags = "malformed_nets_rejected_with_named_error", timeout_seconds = 60 }]

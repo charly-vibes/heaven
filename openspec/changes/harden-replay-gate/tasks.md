@@ -22,7 +22,7 @@
       three times reports ReplayMismatch on the 2nd and 3rd events and exits
       3; a place with no declared capacity at 9 tokens reports nothing;
       verify they fail at HEAD
-- [ ] 3.2 GREEN: overflow check after `fire_unbounded` (D1), reporting only
+- [x] 3.2 GREEN: overflow check after `fire_unbounded` (D1), reporting only
       when a count rises above capacity; verify 3.1 and `kernel_replay`
       pass; update the README "Budgets are modeled" bullet to say replay
       enforces declared capacities; add a CHANGELOG line
@@ -37,7 +37,7 @@
 
 ## 5. Integration
 
-- [ ] 5.1 `just ci` passes
+- [x] 5.1 `just ci` passes
 
 ## Workflow follow-up
 

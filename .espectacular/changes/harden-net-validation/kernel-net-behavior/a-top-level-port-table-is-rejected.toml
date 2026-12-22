@@ -1,9 +1,9 @@
 id = "a-top-level-port-table-is-rejected"
-description = "a-top-level-port-table-is-rejected: port_table_rejected"
+description = "a-top-level-port-table-is-rejected: malformed_nets_rejected_with_named_error"
 archetype = "SA"
 status = "active"
 superseded_by = ""
 authored_with = "0.13.0"
 
 [tests]
-cargo = [{ flags = "port_table_rejected", timeout_seconds = 60 }]
+cargo = [{ flags = "malformed_nets_rejected_with_named_error", timeout_seconds = 60 }]

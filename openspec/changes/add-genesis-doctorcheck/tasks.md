@@ -22,5 +22,5 @@
 
 ## 4. Verify (Main scope)
 
-- [ ] 4.1 `cargo test --test doctor_checks` green
-- [ ] 4.2 `openspec validate add-genesis-doctorcheck --strict`
+- [x] 4.1 `cargo test --test doctor_checks` green
+- [x] 4.2 `openspec validate add-genesis-doctorcheck --strict`

@@ -1,0 +1,9 @@
+id = "mismatch-catalogue"
+description = "mismatch-catalogue: mismatch_catalogue and gate_violations_are_reported_per_event"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "mismatch_catalogue", timeout_seconds = 60 }, { flags = "gate_violations_are_reported_per_event", timeout_seconds = 60 }]

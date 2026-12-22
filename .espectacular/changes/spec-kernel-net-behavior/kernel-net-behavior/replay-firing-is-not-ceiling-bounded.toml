@@ -1,0 +1,9 @@
+id = "replay-firing-is-not-ceiling-bounded"
+description = "replay-firing-is-not-ceiling-bounded: replay_capacity_overflow_is_a_mismatch_on_each_rising_event — events past the ceiling still fire"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "replay_capacity_overflow_is_a_mismatch_on_each_rising_event", timeout_seconds = 60 }]

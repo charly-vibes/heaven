@@ -1,9 +1,9 @@
 id = "a-duplicate-input-arc-is-a-parse-error"
-description = "a-duplicate-input-arc-is-a-parse-error: duplicate_input_arc_rejected"
+description = "a-duplicate-input-arc-is-a-parse-error: malformed_nets_rejected_with_named_error"
 archetype = "SA"
 status = "active"
 superseded_by = ""
 authored_with = "0.13.0"
 
 [tests]
-cargo = [{ flags = "duplicate_input_arc_rejected", timeout_seconds = 60 }]
+cargo = [{ flags = "malformed_nets_rejected_with_named_error", timeout_seconds = 60 }]

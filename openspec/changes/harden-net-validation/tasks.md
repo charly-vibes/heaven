@@ -16,20 +16,20 @@
 
 ## 3. Parse-time invariants (RED → GREEN)
 
-- [ ] 3.1 RED (`tests/cli_parse.rs`): `in = ["a","a"]`, `out = ["b","b"]`,
+- [x] 3.1 RED (`tests/cli_parse.rs`): `in = ["a","a"]`, `out = ["b","b"]`,
       `[place.run]` + `[transition.run]`, and top-level `[port.seam]` each
       exit 2 naming the culprit; verify they fail at HEAD
-- [ ] 3.2 GREEN: duplicate-arc and name-collision validation in
+- [x] 3.2 GREEN: duplicate-arc and name-collision validation in
       `NetDoc::parse`; remove `NetDoc.port` and its merge union; verify 3.1
       and `kernel_merge` pass, and `rg '^\[port\.' tests/fixtures` finds
       nothing; add a CHANGELOG migration note
 
 ## 4. Initial marking (RED → GREEN)
 
-- [ ] 4.1 RED: the zero-count gate fixture reports a GateViolation in
+- [x] 4.1 RED: the zero-count gate fixture reports a GateViolation in
       `check` and in `replay` (`tests/kernel_contracts.rs`,
       `tests/kernel_replay.rs`); verify it fails at HEAD
-- [ ] 4.2 GREEN: filter zero counts in `initial_marking()` (D4); verify 4.1
+- [x] 4.2 GREEN: filter zero counts in `initial_marking()` (D4); verify 4.1
       passes and `pbt_laws`/`pbt_ceiling` pass
 - [x] 4.3 RED → GREEN: an undeclared `[net.initial]` key is a DanglingArc
       (outcome `skipped`, exit 4) via `checks::dangling_declarations`;
@@ -47,13 +47,13 @@
       `cargo test --test prob_cli` passes
 - [x] 5.4 RED → GREEN (`tests/kernel_merge.rs`): merge with a dangling input
       exits 4 without output; verify `cargo test --test kernel_merge` passes
-- [ ] 5.5 Update README "Commands" and "Exit contract" for the replay, prob,
+- [x] 5.5 Update README "Commands" and "Exit contract" for the replay, prob,
       and merge refusals; verify each documented exit code matches a
       `cli_*` test asserting it
 
 ## 6. Integration
 
-- [ ] 6.1 `just ci` passes
+- [x] 6.1 `just ci` passes
 
 ## Workflow follow-up
 

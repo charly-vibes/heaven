@@ -1,9 +1,0 @@
-id = "require-terminal-needs-a-declared-terminal"
-description = "require-terminal-needs-a-declared-terminal: replay_require_terminal_without_declared_terminal_is_usage_error"
-archetype = "SA"
-status = "active"
-superseded_by = ""
-authored_with = "0.13.0"
-
-[tests]
-cargo = [{ flags = "replay_require_terminal_without_declared_terminal_is_usage_error", timeout_seconds = 60 }]

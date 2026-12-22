@@ -1,0 +1,9 @@
+id = "a-missing-artifact-fails-its-check"
+description = "a-missing-artifact-fails-its-check: runner_counts_failures_on_empty_repo"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "runner_counts_failures_on_empty_repo", timeout_seconds = 60 }]

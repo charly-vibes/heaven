@@ -1,0 +1,9 @@
+id = "terminal-contact-absorbs"
+description = "terminal-contact-absorbs: terminal_contact_stops_exploration"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "terminal_contact_stops_exploration", timeout_seconds = 60 }]

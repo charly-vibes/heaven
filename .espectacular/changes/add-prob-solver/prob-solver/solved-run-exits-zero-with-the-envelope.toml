@@ -1,0 +1,9 @@
+id = "solved-run-exits-zero-with-the-envelope"
+description = "solved-run-exits-zero-with-the-envelope: prob_subcommand_reports_probability_json"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "prob_subcommand_reports_probability_json", timeout_seconds = 60 }]

@@ -1,0 +1,9 @@
+id = "two-transition-retry-cycle-without-budget-is-flagged"
+description = "two-transition-retry-cycle-without-budget-is-flagged: retry_loop_without_budget_is_class6_hypothesis"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "retry_loop_without_budget_is_class6_hypothesis", timeout_seconds = 60 }]

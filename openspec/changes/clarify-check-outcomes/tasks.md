@@ -2,7 +2,7 @@
 
 ## 1. Correspondence wiring
 
-- [ ] 1.1 Declare one contract flag per new or changed scenario under
+- [x] 1.1 Declare one contract flag per new or changed scenario under
       `.espectacular/changes/clarify-check-outcomes/{kernel-net-behavior,retry-loop-checker}/`;
       verify `ah check --changes clarify-check-outcomes` lists them
 
@@ -40,13 +40,13 @@
 - [x] 5.1 RED (`tests/cli_check.rs`, `tests/prob_cli.rs`): `--budget 1`
       exits 0 without the flag and 5 with it, for check and prob; decided
       runs are unaffected by the flag; verify they fail at HEAD
-- [ ] 5.2 GREEN: the flag on `Check` and `Prob` (D3); update the README
+- [x] 5.2 GREEN: the flag on `Check` and `Prob` (D3); update the README
       exit contract (`5` = unknown under `--fail-on-unknown`); verify 5.1
       passes
 
 ## 6. Integration
 
-- [ ] 6.1 `just ci` passes
+- [x] 6.1 `just ci` passes
 
 ## Workflow follow-up
 

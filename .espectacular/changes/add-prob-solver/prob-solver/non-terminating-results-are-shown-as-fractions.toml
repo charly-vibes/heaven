@@ -1,0 +1,9 @@
+id = "non-terminating-results-are-shown-as-fractions"
+description = "non-terminating-results-are-shown-as-fractions: rational_exactness_and_display"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "rational_exactness_and_display", timeout_seconds = 60 }]

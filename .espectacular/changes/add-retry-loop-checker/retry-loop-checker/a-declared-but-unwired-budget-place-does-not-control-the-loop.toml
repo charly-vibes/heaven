@@ -1,0 +1,9 @@
+id = "a-declared-but-unwired-budget-place-does-not-control-the-loop"
+description = "a-declared-but-unwired-budget-place-does-not-control-the-loop: vestigial_drain_does_not_control_the_loop"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "vestigial_drain_does_not_control_the_loop", timeout_seconds = 60 }]

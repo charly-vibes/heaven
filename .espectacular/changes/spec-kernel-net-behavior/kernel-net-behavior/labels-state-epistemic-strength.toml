@@ -1,0 +1,9 @@
+id = "labels-state-epistemic-strength"
+description = "labels-state-epistemic-strength: deadlock_proved_witness and unreachable_terminal_hypothesis — proved vs hypothesis labels"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "deadlock_proved_witness", timeout_seconds = 60 }, { flags = "unreachable_terminal_hypothesis", timeout_seconds = 60 }]

@@ -9,7 +9,7 @@
 
 ## 2. Tidy First: shared firing semantics (refactor, no behavior change)
 
-- [ ] 2.1 Extract `src/semantics.rs` (`Marking`, `ceiling`, `enabled`,
+- [x] 2.1 Extract `src/semantics.rs` (`Marking`, `ceiling`, `enabled`,
       `fire`, `fire_unbounded`, `consume`; `//!` Purpose/Responsibilities/
       Rationale header) and route `reach.rs` through it; verify `cargo test`
       and `just lint` pass with `git diff --stat -- tests/` empty
@@ -56,7 +56,7 @@
 
 ## 6. Integration
 
-- [ ] 6.1 `just ci` passes (fmt, clippy -D warnings, tests, pretender)
+- [x] 6.1 `just ci` passes (fmt, clippy -D warnings, tests, pretender)
 
 ## Workflow follow-up
 

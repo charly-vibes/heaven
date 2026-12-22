@@ -1,0 +1,9 @@
+id = "kinds-map-to-classes"
+description = "kinds-map-to-classes: kinds_map_to_classes — violations 3, malformed 4, hypotheses 6"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "kinds_map_to_classes", timeout_seconds = 60 }]

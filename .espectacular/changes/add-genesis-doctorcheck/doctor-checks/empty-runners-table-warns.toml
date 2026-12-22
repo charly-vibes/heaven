@@ -1,0 +1,9 @@
+id = "empty-runners-table-warns"
+description = "empty-runners-table-warns: espectacular_warns_on_empty_runners"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "espectacular_warns_on_empty_runners", timeout_seconds = 60 }]

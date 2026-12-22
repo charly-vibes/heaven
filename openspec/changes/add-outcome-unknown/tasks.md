@@ -23,16 +23,16 @@
 
 ## 2. Gates
 
-- [ ] 2.1 `just ci` green: fmt, clippy -D warnings, all tests including the
+- [x] 2.1 `just ci` green: fmt, clippy -D warnings, all tests including the
       22 existing contract tests (backward compatibility gate)
 
 ## 3. Docs and archive
 
-- [ ] 3.1 Format primer worked example: timeout → reconcile idiom (uncertain
+- [x] 3.1 Format primer worked example: timeout → reconcile idiom (uncertain
       `det` producing into a reconciliation place consumed by a reconcile
       transition) in the README primer — owner: format-primer change
 - [ ] 3.2 At archive: sync `kernel-net-behavior` main spec — the
       `unknown` label is now emitted (supersedes spec-kernel D2's
       "never emitted at v1"), `outcome` joins the strict-parse cell list,
       `UnknownOutcome` joins the class-6 list
-- [ ] 3.3 At archive: close heaven-78l
+- [x] 3.3 At archive: close heaven-78l

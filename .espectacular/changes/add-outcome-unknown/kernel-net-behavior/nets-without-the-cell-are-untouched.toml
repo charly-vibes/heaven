@@ -1,0 +1,9 @@
+id = "nets-without-the-cell-are-untouched"
+description = "nets-without-the-cell-are-untouched: outcome_unknown_field_parses_first_class, unknown_fields_are_still_rejected"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "outcome_unknown_field_parses_first_class", timeout_seconds = 60 }, { flags = "unknown_fields_are_still_rejected", timeout_seconds = 60 }]

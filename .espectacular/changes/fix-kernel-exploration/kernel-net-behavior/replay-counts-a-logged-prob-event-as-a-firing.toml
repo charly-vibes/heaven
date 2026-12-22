@@ -1,0 +1,9 @@
+id = "replay-counts-a-logged-prob-event-as-a-firing"
+description = "replay-counts-a-logged-prob-event-as-a-firing: prob_inert_at_v1"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "prob_inert_at_v1", timeout_seconds = 60 }]

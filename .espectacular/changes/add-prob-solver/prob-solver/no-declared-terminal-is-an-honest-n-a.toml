@@ -1,0 +1,9 @@
+id = "no-declared-terminal-is-an-honest-n-a"
+description = "no-declared-terminal-is-an-honest-n-a: no_declared_terminal_is_honest_na"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "no_declared_terminal_is_honest_na", timeout_seconds = 60 }]

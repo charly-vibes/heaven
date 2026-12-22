@@ -1,0 +1,9 @@
+id = "acyclic-prob-edges-multiply"
+description = "acyclic-prob-edges-multiply: acyclic_prob_edges_multiply_exactly"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "acyclic_prob_edges_multiply_exactly", timeout_seconds = 60 }]

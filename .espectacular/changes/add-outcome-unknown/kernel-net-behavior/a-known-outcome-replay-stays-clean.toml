@@ -1,0 +1,9 @@
+id = "a-known-outcome-replay-stays-clean"
+description = "a-known-outcome-replay-stays-clean: replay_of_a_known_outcome_stays_clean"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "replay_of_a_known_outcome_stays_clean", timeout_seconds = 60 }]

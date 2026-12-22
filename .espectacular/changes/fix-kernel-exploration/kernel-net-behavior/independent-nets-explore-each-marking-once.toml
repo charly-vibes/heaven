@@ -1,9 +1,0 @@
-id = "independent-nets-explore-each-marking-once"
-description = "independent-nets-explore-each-marking-once: independent_nets_explore_each_marking_once — n independent det transitions explore exactly 2^n states and exhaust at the default budget"
-archetype = "SA"
-status = "active"
-superseded_by = ""
-authored_with = "0.13.0"
-
-[tests]
-cargo = [{ flags = "independent_nets_explore_each_marking_once", timeout_seconds = 60 }]

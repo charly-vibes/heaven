@@ -1,0 +1,9 @@
+id = "structure-downstream-of-an-uncertain-firing-stays-proved"
+description = "structure-downstream-of-an-uncertain-firing-stays-proved: deadlock_downstream_of_unknown_outcome_is_still_proved"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "deadlock_downstream_of_unknown_outcome_is_still_proved", timeout_seconds = 60 }]

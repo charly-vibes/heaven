@@ -31,10 +31,10 @@
 
 ## 4. Docs and integration
 
-- [ ] 4.1 Update the README "Port-only composition" bullet: protection is
+- [x] 4.1 Update the README "Port-only composition" bullet: protection is
       unioned and seeding is preserved; verify the wording matches the
       spec scenarios
-- [ ] 4.2 `just ci` passes
+- [x] 4.2 `just ci` passes
 
 ## Workflow follow-up
 

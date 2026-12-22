@@ -1,0 +1,26 @@
+[net]
+name = "absorb"
+version = "0.1.0"
+terminal = ["done"]
+
+[net.initial]
+task = 1
+
+[place.task]
+capacity = 1
+[place.done]
+capacity = 1
+[place.after]
+capacity = 1
+
+[transition.finish]
+kind = "det"
+expect_exit = 0
+in = ["task"]
+out = ["done"]
+
+[transition.continue]
+kind = "det"
+expect_exit = 0
+in = ["done"]
+out = ["after"]

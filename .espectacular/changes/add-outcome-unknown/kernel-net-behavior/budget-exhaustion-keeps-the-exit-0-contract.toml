@@ -1,0 +1,9 @@
+id = "budget-exhaustion-keeps-the-exit-0-contract"
+description = "budget-exhaustion-keeps-the-exit-0-contract: budget_exhaustion_keeps_the_exit_zero_contract"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "budget_exhaustion_keeps_the_exit_zero_contract", timeout_seconds = 60 }]

@@ -1,0 +1,9 @@
+id = "corrupt-jsonl-line-fails-the-check"
+description = "corrupt-jsonl-line-fails-the-check: beads_fails_on_corrupt_jsonl_line"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "beads_fails_on_corrupt_jsonl_line", timeout_seconds = 60 }]

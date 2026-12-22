@@ -1,0 +1,18 @@
+[net]
+name = "single-burn"
+version = "0.1.0"
+terminal = ["done"]
+
+[net.initial]
+task = 1
+
+[place.task]
+capacity = 1
+[place.done]
+capacity = 1
+
+[transition.attempt]
+kind = "prob"
+p = 0.5
+in = ["task"]
+out = ["done"]

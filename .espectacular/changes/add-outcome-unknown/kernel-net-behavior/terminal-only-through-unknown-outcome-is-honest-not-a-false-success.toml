@@ -1,0 +1,9 @@
+id = "terminal-only-through-unknown-outcome-is-honest-not-a-false-success"
+description = "terminal-only-through-unknown-outcome-is-honest-not-a-false-success: terminal_only_through_unknown_outcome_is_not_a_clean_pass"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "terminal_only_through_unknown_outcome_is_not_a_clean_pass", timeout_seconds = 60 }]

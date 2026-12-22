@@ -1,0 +1,9 @@
+id = "output-mode-selection"
+description = "output-mode-selection: output_mode_selection — --human/--json override autodetect"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "output_mode_selection", timeout_seconds = 60 }]

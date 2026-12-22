@@ -2,7 +2,7 @@
 
 ## 1. Correspondence wiring
 
-- [ ] 1.1 Declare the contract flags (one per scenario, names = test fns)
+- [x] 1.1 Declare the contract flags (one per scenario, names = test fns)
       under `.espectacular/changes/add-retry-loop-checker/retry-loop-checker/`
       and implement them as `tests/retry_checker.rs` cases;
       `ah check --changes add-retry-loop-checker --run-tests` stays green
@@ -27,23 +27,23 @@
 
 ## 3. Wiring (orchestrator-owned files — one-line changes)
 
-- [ ] 3.1 `src/lib.rs`: add `pub mod retry;` (alphabetical, after
+- [x] 3.1 `src/lib.rs`: add `pub mod retry;` (alphabetical, after
       `pub mod replay;`)
-- [ ] 3.2 `src/cli.rs` `Command::Check`, exhausted branch only (D4 —
+- [x] 3.2 `src/cli.rs` `Command::Check`, exhausted branch only (D4 —
       hypotheses withheld on `unknown`/`skipped`): after
       `all.extend(report.findings);` add
       `all.extend(crate::retry::retry_loop_checks(&doc));`
-- [ ] 3.3 GREEN: `cargo test --test retry_checker` green; full suite green
+- [x] 3.3 GREEN: `cargo test --test retry_checker` green; full suite green
       (frozen budget-exhaustion tests exercise ceiling-only loops only at
       `--budget` runs where hypotheses are withheld — D4 audit)
 
 ## 4. Gates
 
-- [ ] 4.1 `just ci` green (fmt, clippy -D warnings, tests)
+- [x] 4.1 `just ci` green (fmt, clippy -D warnings, tests)
 
 ## 5. Issue lifecycle
 
-- [ ] 5.1 At archive: close heaven-fxh; cross-check the heaven-nq4 E2
+- [x] 5.1 At archive: close heaven-fxh; cross-check the heaven-nq4 E2
       retry-no-budget specimen against D7 (strip budget + arcs + loop
       capacities, or adopt `retry_no_budget.toml`'s shape) and keep the
       detector↔corpus alignment noted there

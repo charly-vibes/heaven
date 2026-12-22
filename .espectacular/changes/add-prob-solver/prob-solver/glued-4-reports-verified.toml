@@ -1,0 +1,9 @@
+id = "glued-4-reports-verified"
+description = "glued-4-reports-verified: glued4_hand_derived_probability_is_exactly_one"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "glued4_hand_derived_probability_is_exactly_one", timeout_seconds = 60 }]

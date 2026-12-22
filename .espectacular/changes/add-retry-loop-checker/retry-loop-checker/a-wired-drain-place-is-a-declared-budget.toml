@@ -1,0 +1,9 @@
+id = "a-wired-drain-place-is-a-declared-budget"
+description = "a-wired-drain-place-is-a-declared-budget: loop_with_wired_drain_budget_is_clean"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "loop_with_wired_drain_budget_is_clean", timeout_seconds = 60 }]

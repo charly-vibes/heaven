@@ -1,0 +1,9 @@
+id = "any-other-value-is-rejected"
+description = "any-other-value-is-rejected: outcome_anything_but_unknown_is_a_parse_error"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "outcome_anything_but_unknown_is_a_parse_error", timeout_seconds = 60 }]

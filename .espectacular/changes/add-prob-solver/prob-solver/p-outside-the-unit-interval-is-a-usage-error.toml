@@ -1,0 +1,9 @@
+id = "p-outside-the-unit-interval-is-a-usage-error"
+description = "p-outside-the-unit-interval-is-a-usage-error: prob_p_outside_unit_interval_exits_two"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "prob_p_outside_unit_interval_exits_two", timeout_seconds = 60 }]

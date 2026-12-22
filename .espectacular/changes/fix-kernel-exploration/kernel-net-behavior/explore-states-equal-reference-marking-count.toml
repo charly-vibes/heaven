@@ -1,9 +1,0 @@
-id = "explore-states-equal-reference-marking-count"
-description = "explore-states-equal-reference-marking-count: explore_states_equal_reference_marking_count — explored states equal a reference BFS marking count"
-archetype = "SA"
-status = "active"
-superseded_by = ""
-authored_with = "0.13.0"
-
-[tests]
-cargo = [{ flags = "explore_states_equal_reference_marking_count", timeout_seconds = 60 }]

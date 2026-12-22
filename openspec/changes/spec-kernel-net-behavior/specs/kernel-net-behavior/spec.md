@@ -83,12 +83,22 @@ evidence) stand regardless of the outcome.
 ### Requirement: Findings carry kind, class, label, and witness
 
 Every finding SHALL name its kind, epistemic label, and witness, and the run
-exit SHALL be the lowest-numbered class present (0 when clean): violations —
-Deadlock, GateViolation, ForgedEvidence, ReplayMismatch, MergeConflict — are
-class 3; malformed documents — DanglingArc — are class 4; hypotheses —
-UnreachableTerminal — are class 6. Labels: `proved` (established by exhaustive
-exploration within the stated bounds) and `hypothesis` (suspected, never
-verified); `sampled` and `unknown` are reserved and never emitted at v1.
+exit SHALL be the lowest-numbered class present (0 when clean). Labels are
+`proved` and `hypothesis`; `sampled` and `unknown` are reserved and never
+emitted at v1.
+
+#### Scenario: Kinds map to classes
+
+- **WHEN** findings are classified
+- **THEN** violations — Deadlock, GateViolation, ForgedEvidence,
+  ReplayMismatch, MergeConflict — are class 3; malformed documents —
+  DanglingArc — are class 4; hypotheses — UnreachableTerminal — are class 6
+
+#### Scenario: Labels state epistemic strength
+
+- **WHEN** a finding is labelled
+- **THEN** `proved` means established by exhaustive exploration within the
+  stated bounds and `hypothesis` means suspected, never verified
 
 #### Scenario: Exit code is the lowest class present
 
@@ -164,18 +174,31 @@ when exploration ends unknown.
 
 ### Requirement: Replay validates firing logs as the runtime gate
 
-`heaven replay` SHALL validate a JSONL firing log against the net. An event
-carries `transition` (required), `exit`, and `actor`; unknown fields in log
-lines are ignored at v1 — logs are lenient where nets are strict (D3). Blank
-lines are skipped; a malformed log line is a parse error (exit 2). The kernel
-SHALL report ReplayMismatch (class 3, proved) for: an unknown transition; a
-`det` event whose exit is absent or differs from `expect_exit`; a `sem` event
-with no actor or an actor outside the declared judges; an event whose
-transition is not enabled at that marking. A non-enabled event SHALL NOT
-advance the marking; kind-contract violations are recorded while the event
-still advances (the lie is found, the token movement is counted). Gate
-violations are reported per event without deduplication. Replay firing is not
-ceiling-bounded — a logged event happened.
+`heaven replay` SHALL validate a JSONL firing log against the net and report
+ReplayMismatch (class 3, proved) for unknown transitions, kind-contract lies,
+and non-enabled events. A non-enabled event SHALL NOT advance the marking;
+kind-contract violations are recorded while the event still advances.
+
+#### Scenario: Log lines are lenient
+
+- **WHEN** a log has events with `transition` (required), `exit`, `actor`,
+  unknown extra fields, or blank lines
+- **THEN** unknown fields are ignored and blank lines skipped (D3: logs are
+  lenient where nets are strict); a malformed line is a parse error (exit 2)
+
+#### Scenario: Mismatch catalogue
+
+- **WHEN** an event names an unknown transition, a `det` event's exit is
+  absent or differs from `expect_exit`, a `sem` event has no actor or an actor
+  outside the declared judges, or the transition is not enabled at that marking
+- **THEN** a ReplayMismatch is reported; gate violations are reported per
+  event without deduplication
+
+#### Scenario: Replay firing is not ceiling-bounded
+
+- **WHEN** a logged event fires beyond the token ceiling
+- **THEN** it still fires — a logged event happened; the lie is found, the
+  token movement is counted
 
 #### Scenario: Det exit lie is a mismatch
 
@@ -197,15 +220,25 @@ ceiling-bounded — a logged event happened.
 ### Requirement: Composition glues only through declared ports
 
 `heaven merge` SHALL fuse same-named places exactly when both documents
-declare them as ports with compatible roles — one side produces and the other
-consumes (`out` + `in`), or either is `io` — and compatible capacities (one
-unset, or equal). Duplicate transition names SHALL conflict. Any conflict
-SHALL abort the glue entirely, reporting every conflict at exit 3 — an
-accidental name clash is refused, never silently merged. A successful glue
-keeps `a`'s place declarations (capacity backfilled from `b`), unions
-terminals, extends initial counts (shared keys take `b`'s value), and names
-the result `a+b` with `a`'s version. Merge is binary; N nets chain
-invocations.
+declare them as ports with compatible roles and capacities. Duplicate
+transition names SHALL conflict. Any conflict SHALL abort the glue entirely,
+reporting every conflict at exit 3 — an accidental name clash is refused,
+never silently merged.
+
+#### Scenario: Compatibility rules
+
+- **WHEN** two same-named ports are compared
+- **THEN** roles are compatible when one side produces and the other consumes
+  (`out` + `in`) or either is `io`; capacities are compatible when one is
+  unset or both are equal
+
+#### Scenario: Successful glue shape
+
+- **WHEN** a glue succeeds
+- **THEN** `a`'s place declarations are kept (capacity backfilled from `b`),
+  terminals are unioned, initial counts are extended (shared keys take `b`'s
+  value), and the result is named `a+b` with `a`'s version; merge is binary,
+  N nets chain invocations
 
 #### Scenario: Undeclared seam is refused
 
@@ -236,14 +269,21 @@ deferred (heaven-j1l).
 ### Requirement: Exit codes and envelopes are the command contract
 
 Every command SHALL exit 0 (clean, or honest unknown), 3 (violation),
-4 (malformed document), 6 (hypothesis), or 2 (usage, parse, IO — including
-unreadable inputs and malformed log lines). When piped, output SHALL be a
-genesis JSON envelope carrying the run facts (`outcome`, `states`, `budget`,
-`token_ceiling`, `findings`); on a TTY it SHALL be human-readable, with
-`--json`/`--human` overriding autodetect; `--version --json` parses before
-any command and errors emit the error envelope in JSON mode. `heaven diagram`
-renders read-only dot or mermaid output at exit 0 — a render is never a
-finding.
+4 (malformed document), 6 (hypothesis), or 2 (usage, parse, IO). When piped,
+output SHALL be a genesis JSON envelope carrying the run facts; on a TTY it
+SHALL be human-readable. `heaven diagram` renders read-only at exit 0 — a
+render is never a finding.
+
+#### Scenario: Usage errors exit 2
+
+- **WHEN** inputs are unreadable or a log line is malformed
+- **THEN** the command exits 2 (usage, parse, IO)
+
+#### Scenario: Output mode selection
+
+- **WHEN** `--json` or `--human` is passed
+- **THEN** it overrides autodetect; `--version --json` parses before any
+  command and errors emit the error envelope in JSON mode
 
 #### Scenario: Piped check emits the JSON envelope
 

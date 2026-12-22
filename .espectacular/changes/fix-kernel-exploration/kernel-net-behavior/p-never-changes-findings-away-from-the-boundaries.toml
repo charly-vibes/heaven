@@ -1,0 +1,9 @@
+id = "p-never-changes-findings-away-from-the-boundaries"
+description = "p-never-changes-findings-away-from-the-boundaries: prob_fail_outcomes_follow_p"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "prob_fail_outcomes_follow_p", timeout_seconds = 60 }]

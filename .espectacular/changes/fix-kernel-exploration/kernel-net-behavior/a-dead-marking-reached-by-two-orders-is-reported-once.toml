@@ -1,0 +1,9 @@
+id = "a-dead-marking-reached-by-two-orders-is-reported-once"
+description = "a-dead-marking-reached-by-two-orders-is-reported-once: diamond_reports_one_deadlock independent_8_reports_its_dead_marking_once"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "diamond_reports_one_deadlock", timeout_seconds = 60 }, { flags = "independent_8_reports_its_dead_marking_once", timeout_seconds = 60 }]

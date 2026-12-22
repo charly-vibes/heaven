@@ -1,9 +1,0 @@
-id = "prob-fail-outcomes-follow-p"
-description = "prob-fail-outcomes-follow-p: prob_fail_outcomes_follow_p — a failed prob attempt is a Deadlock witnessed as <t> (failed); p never changes findings off the boundaries; p = 1 never fails and p = 0 never fires"
-archetype = "SA"
-status = "active"
-superseded_by = ""
-authored_with = "0.13.0"
-
-[tests]
-cargo = [{ flags = "prob_fail_outcomes_follow_p", timeout_seconds = 60 }]

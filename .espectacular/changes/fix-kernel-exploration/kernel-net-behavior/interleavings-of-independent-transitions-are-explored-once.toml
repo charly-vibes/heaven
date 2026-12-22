@@ -1,0 +1,9 @@
+id = "interleavings-of-independent-transitions-are-explored-once"
+description = "interleavings-of-independent-transitions-are-explored-once: independent_nets_explore_each_marking_once"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "independent_nets_explore_each_marking_once", timeout_seconds = 60 }]

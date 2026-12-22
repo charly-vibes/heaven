@@ -1,0 +1,9 @@
+id = "declared-0-9-is-the-rational-9-10"
+description = "declared-0-9-is-the-rational-9-10: rational_exactness_and_display"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "rational_exactness_and_display", timeout_seconds = 60 }]

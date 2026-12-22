@@ -1,0 +1,30 @@
+# The only re-consumption candidate runs through an undeclared place (`ghost`,
+# a DanglingArc): no declared-place cycle exists, so no retry hypothesis.
+[net]
+name = "retry-undeclared-place"
+terminal = ["done"]
+
+[net.initial]
+work = 1
+
+[place.work]
+[place.done]
+evidence = true
+
+[transition.attempt]
+kind = "det"
+expect_exit = 0
+in = ["work"]
+out = ["ghost"]
+
+[transition.retry]
+kind = "det"
+expect_exit = 0
+in = ["ghost"]
+out = ["work"]
+
+[transition.finish]
+kind = "det"
+expect_exit = 0
+in = ["work"]
+out = ["done"]

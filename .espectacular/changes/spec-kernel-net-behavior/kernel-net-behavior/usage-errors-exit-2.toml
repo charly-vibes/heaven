@@ -1,0 +1,9 @@
+id = "usage-errors-exit-2"
+description = "usage-errors-exit-2: usage_errors_exit_2 — unreadable input and malformed log line exit 2"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "usage_errors_exit_2", timeout_seconds = 60 }]

@@ -1,0 +1,9 @@
+id = "repeated-checks-are-identical"
+description = "repeated-checks-are-identical: checker_is_pure_static_and_deterministic"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "checker_is_pure_static_and_deterministic", timeout_seconds = 60 }]
