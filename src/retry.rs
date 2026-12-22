@@ -6,7 +6,7 @@
 //! only loop control is the implicit per-place ceiling instead of a declared
 //! one: a `capacity` on a loop place, or a wired retry-budget (drain) place
 //! consumed by a loop transition. Each uncontrolled loop is one class-6
-//! finding (`UnreachableTerminal` family, exit 6, label `hypothesis`); the
+//! finding (`UncontrolledLoop`, exit 6, label `hypothesis`); the
 //! witness names the cycle.
 //!
 //! Disclosure follows the kernel's hypothesis discipline: call sites surface
@@ -197,7 +197,7 @@ fn loop_finding<'a>(scc: &[&'a str], succ: &BTreeMap<&'a str, Vec<Edge<'a>>>) ->
     let start = *members.iter().next().expect("non-empty SCC");
     let cycle = find_cycle(start, &members, succ)?;
     Some(Finding {
-        kind: FindingKind::UnreachableTerminal,
+        kind: FindingKind::UncontrolledLoop,
         label: Label::Hypothesis,
         witness: format!(
             "retry loop `{}` has no declared capacity or drain place; \

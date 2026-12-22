@@ -18,6 +18,7 @@ pub mod prob;
 pub mod reach;
 pub mod replay;
 pub mod retry;
+pub mod semantics;
 pub mod skill;
 
 /// PBT spike (heaven-i35): re-export the challenger engine so integration

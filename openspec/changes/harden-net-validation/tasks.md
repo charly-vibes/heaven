@@ -31,7 +31,7 @@
       `tests/kernel_replay.rs`); verify it fails at HEAD
 - [ ] 4.2 GREEN: filter zero counts in `initial_marking()` (D4); verify 4.1
       passes and `pbt_laws`/`pbt_ceiling` pass
-- [ ] 4.3 RED → GREEN: an undeclared `[net.initial]` key is a DanglingArc
+- [x] 4.3 RED → GREEN: an undeclared `[net.initial]` key is a DanglingArc
       (outcome `skipped`, exit 4) via `checks::dangling_declarations`;
       verify the new test and `cli_check` pass
 

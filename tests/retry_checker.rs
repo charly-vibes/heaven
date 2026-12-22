@@ -51,7 +51,7 @@ fn retry_findings(toml_text: &str) -> Vec<Finding> {
 /// A named predicate standing in for the lazily-evaluated boolean cluster:
 /// the unproved, class-6 loop hypothesis.
 fn is_hypothesis(f: &Finding) -> bool {
-    f.kind == FindingKind::UnreachableTerminal && f.label == Label::Hypothesis
+    f.kind == FindingKind::UncontrolledLoop && f.label == Label::Hypothesis
 }
 
 fn retry_hypotheses(toml_text: &str) -> Vec<Finding> {
@@ -77,7 +77,7 @@ fn retry_loop_without_budget_is_class6_hypothesis() {
         "one finding per uncontrolled loop: {findings:?}"
     );
     let f = &findings[0];
-    assert_eq!(f.kind, FindingKind::UnreachableTerminal, "class-6 family");
+    assert_eq!(f.kind, FindingKind::UncontrolledLoop, "class-6 family");
     assert_eq!(
         f.label,
         Label::Hypothesis,
@@ -186,8 +186,7 @@ fn hypothesis_never_masks_a_violation() {
         "the dead end is proved: {all:?}"
     );
     assert!(
-        all.iter()
-            .any(|f| f.kind == FindingKind::UnreachableTerminal),
+        all.iter().any(|f| f.kind == FindingKind::UncontrolledLoop),
         "the loop hypothesis stands alongside it: {all:?}"
     );
     assert_eq!(
@@ -206,4 +205,18 @@ fn checker_is_pure_static_and_deterministic() {
     // Repeated calls must not depend on any exploration state.
     let _ = explore(&doc, 10);
     assert_eq!(retry_loop_checks(&doc), a);
+}
+
+#[test]
+fn loop_finding_kind_is_uncontrolled_loop_not_terminal() {
+    let findings = retry_findings(fixtures::RETRY_NO_BUDGET);
+    assert_eq!(findings.len(), 1, "{findings:?}");
+    assert_eq!(findings[0].kind, FindingKind::UncontrolledLoop);
+    assert_eq!(findings[0].kind.class(), 6);
+    assert!(
+        findings
+            .iter()
+            .all(|f| f.kind != FindingKind::UnreachableTerminal),
+        "a loop is not a terminal claim: {findings:?}"
+    );
 }

@@ -1,0 +1,9 @@
+id = "a-loop-finding-is-not-a-terminal-claim"
+description = "a-loop-finding-is-not-a-terminal-claim: loop_finding_kind_is_uncontrolled_loop_not_terminal"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "loop_finding_kind_is_uncontrolled_loop_not_terminal", timeout_seconds = 60 }]

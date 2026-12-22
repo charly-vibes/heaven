@@ -49,7 +49,6 @@ fn empty_doc() -> NetDoc {
         },
         place: BTreeMap::new(),
         transition: BTreeMap::new(),
-        port: BTreeMap::new(),
     }
 }
 
@@ -169,15 +168,6 @@ fn draw_net_meta(tc: &hegeltest::ExplicitTestCase) -> (Vec<String>, BTreeMap<Str
     (terminal, initial)
 }
 
-/// Places carrying a port declaration surface it in the net's port table,
-/// as `pbt_laws.rs` builds it.
-fn port_map(place: &BTreeMap<String, Place>) -> BTreeMap<String, PortDecl> {
-    place
-        .iter()
-        .filter_map(|(name, p)| p.port.clone().map(|d| (name.clone(), d)))
-        .collect()
-}
-
 /// The single net `n0` this file's laws draw (identity needs one net; the
 /// associativity triple that used `idx` lives only in tests/pbt_laws.rs).
 fn draw_net(tc: &hegeltest::ExplicitTestCase) -> NetDoc {
@@ -191,7 +181,6 @@ fn draw_net(tc: &hegeltest::ExplicitTestCase) -> NetDoc {
             terminal,
             initial,
         },
-        port: port_map(&place),
         place,
         transition,
     }

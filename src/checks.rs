@@ -32,6 +32,9 @@ pub enum FindingKind {
     /// `outcome = "unknown"`): it may have taken effect remotely, so
     /// reconciliation is owed before a duplicative retry.
     UnknownOutcome,
+    /// A retry loop with no declared capacity or drain place: the implicit
+    /// token ceiling is its only control (hypothesis).
+    UncontrolledLoop,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -39,11 +42,9 @@ pub enum FindingKind {
 pub enum Label {
     /// Established by exhaustive exploration within the stated bounds.
     Proved,
-    /// Established by sampling within the stated bounds.
-    Sampled,
     /// Suspected, never verified.
     Hypothesis,
-    /// The run completed within bounds without deciding.
+    /// Undecided: a remote outcome is unresolved, so the run cannot decide.
     Unknown,
 }
 
@@ -57,7 +58,9 @@ impl FindingKind {
             | FindingKind::ReplayMismatch
             | FindingKind::MergeConflict => 3,
             FindingKind::DanglingArc => 4,
-            FindingKind::UnreachableTerminal | FindingKind::UnknownOutcome => 6,
+            FindingKind::UnreachableTerminal
+            | FindingKind::UnknownOutcome
+            | FindingKind::UncontrolledLoop => 6,
         }
     }
 }
@@ -104,11 +107,12 @@ fn dangling_arcs(doc: &NetDoc) -> Vec<Finding> {
         .collect()
 }
 
-/// Dangling gate priors and terminal declarations.
+/// Dangling gate priors, terminal declarations, and initial-marking keys.
 fn dangling_declarations(doc: &NetDoc) -> Vec<Finding> {
     gate_priors(doc)
         .into_iter()
         .chain(terminal_decls(doc))
+        .chain(initial_decls(doc))
         .collect()
 }
 
@@ -141,6 +145,19 @@ fn terminal_decls(doc: &NetDoc) -> Vec<Finding> {
             kind: FindingKind::DanglingArc,
             label: Label::Proved,
             witness: format!("[net] terminal references unknown place `{t}`"),
+        })
+        .collect()
+}
+
+fn initial_decls(doc: &NetDoc) -> Vec<Finding> {
+    doc.net
+        .initial
+        .keys()
+        .filter(|k| !doc.place.contains_key(*k))
+        .map(|k| Finding {
+            kind: FindingKind::DanglingArc,
+            label: Label::Proved,
+            witness: format!("[net.initial] references unknown place `{k}`"),
         })
         .collect()
 }

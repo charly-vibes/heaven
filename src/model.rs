@@ -12,8 +12,6 @@ pub struct NetDoc {
     pub place: BTreeMap<String, Place>,
     #[serde(default)]
     pub transition: BTreeMap<String, Transition>,
-    #[serde(default)]
-    pub port: BTreeMap<String, PortDecl>,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -112,8 +110,7 @@ impl Kind {
     }
 }
 
-/// Port declaration (top-level `[port.<name>]` table, or `port = {...}` on a
-/// place — same shape either way).
+/// Port declaration (`port = {...}` on a place).
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct PortDecl {
@@ -165,6 +162,22 @@ fn validate_outcome(name: &str, t: &Transition) -> Result<(), crate::HeavenError
     Ok(())
 }
 
+/// A transition may list a place at most once per `in`/`out` list.
+fn validate_unique_arcs(
+    name: &str,
+    side: &str,
+    places: &[String],
+) -> Result<(), crate::HeavenError> {
+    for (i, p) in places.iter().enumerate() {
+        if places[..i].contains(p) {
+            return Err(parse_err(format!(
+                "transition `{name}` lists place `{p}` more than once in `{side}`"
+            )));
+        }
+    }
+    Ok(())
+}
+
 fn validate_transition(name: &str, t: &Transition) -> Result<(), crate::HeavenError> {
     validate_kind(name, t)?;
     validate_outcome(name, t)
@@ -178,8 +191,17 @@ impl NetDoc {
     pub fn parse(text: &str) -> Result<Self, crate::HeavenError> {
         let doc: NetDoc =
             toml::from_str(text).map_err(|e| crate::HeavenError::Parse(e.to_string()))?;
+        for name in doc.transition.keys() {
+            if doc.place.contains_key(name) {
+                return Err(parse_err(format!(
+                    "`{name}` is declared as both a place and a transition"
+                )));
+            }
+        }
         for (name, t) in &doc.transition {
             validate_transition(name, t)?;
+            validate_unique_arcs(name, "in", &t.from)?;
+            validate_unique_arcs(name, "out", &t.to)?;
         }
         Ok(doc)
     }
@@ -197,7 +219,14 @@ impl NetDoc {
     /// (places with no incoming arcs) start with one token.
     pub fn initial_marking(&self) -> BTreeMap<String, usize> {
         if !self.net.initial.is_empty() {
-            return self.net.initial.clone();
+            // Zero counts seed no token (and so never satisfy a gate prior).
+            return self
+                .net
+                .initial
+                .iter()
+                .filter(|(_, n)| **n > 0)
+                .map(|(p, &n)| (p.clone(), n))
+                .collect();
         }
         self.source_places().into_iter().map(|p| (p, 1)).collect()
     }

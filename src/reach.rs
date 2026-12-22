@@ -2,13 +2,10 @@
 
 use crate::checks::{Finding, FindingKind, Label, violated_gates};
 use crate::model::NetDoc;
+use crate::semantics::{self, Marking};
 use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 
-/// Per-place token ceiling when no capacity is declared — keeps the state
-/// space finite. Declared capacities below this are respected.
-pub const TOKEN_CEILING: usize = 8;
-
-type Marking = BTreeMap<String, usize>;
+pub use crate::semantics::TOKEN_CEILING;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ReachReport {
@@ -23,13 +20,6 @@ pub enum Outcome {
     Exhausted,
     /// The budget ran out — the result is UNKNOWN, never a clean pass.
     BudgetHit,
-}
-
-fn ceiling(doc: &NetDoc, place: &str) -> usize {
-    doc.place
-        .get(place)
-        .and_then(|p| p.capacity)
-        .unwrap_or(TOKEN_CEILING)
 }
 
 /// Gate-relevant prior subset: only places some gate `requires_prior` matter
@@ -134,20 +124,9 @@ pub fn explore(doc: &NetDoc, budget: usize) -> ReachReport {
         }
 
         // Enabled transitions: inputs marked, outputs have room.
-        let enabled: Vec<String> = doc
-            .transition
-            .iter()
-            .filter(|(_, t)| {
-                t.from
-                    .iter()
-                    .all(|p| marking.get(p).copied().unwrap_or(0) > 0)
-            })
-            .filter(|(_, t)| {
-                t.to.iter().all(|p| {
-                    marking.get(p).copied().unwrap_or(0) < ceiling(doc, p) || t.from.contains(p)
-                })
-            })
-            .map(|(name, _)| name.clone())
+        let enabled: Vec<String> = semantics::enabled_names(doc, &marking)
+            .into_iter()
+            .map(str::to_owned)
             .collect();
 
         if enabled.is_empty() {
@@ -191,24 +170,7 @@ pub fn explore(doc: &NetDoc, budget: usize) -> ReachReport {
                 }
             }
 
-            // Fire: consume, then produce (room already checked).
-            let mut next = marking.clone();
-            for p in &t.from {
-                if let Some(c) = next.get_mut(p) {
-                    *c -= 1;
-                    if *c == 0 {
-                        next.remove(p);
-                    }
-                }
-            }
-            for p in &t.to {
-                // Self-loops: consumed above, so re-adding respects ceilings.
-                let room = ceiling(doc, p);
-                let count = next.entry(p.clone()).or_insert(0);
-                if *count < room {
-                    *count += 1;
-                }
-            }
+            let next = semantics::fire(doc, &marking, t);
             let mut next_priors = priors.clone();
             next_priors.extend(marking.keys().cloned());
             next_priors.extend(next.keys().cloned());

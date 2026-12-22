@@ -1,0 +1,9 @@
+id = "a-hyphenated-name-renders-as-valid-dot"
+description = "a-hyphenated-name-renders-as-valid-dot: dot_quotes_hyphenated_ids — hyphenated names render as quoted DOT ids"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "dot_quotes_hyphenated_ids", timeout_seconds = 60 }]

@@ -1,0 +1,9 @@
+id = "quotes-in-names-are-escaped"
+description = "quotes-in-names-are-escaped: dot_escapes_quotes_in_names — quotes in names are escaped"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "dot_escapes_quotes_in_names", timeout_seconds = 60 }]

@@ -99,3 +99,20 @@ fn replay_not_enabled_no_advance() {
         "witness names the transition and the missing inputs: {w}"
     );
 }
+
+#[test]
+fn zero_initial_count_gate_violation_in_replay() {
+    let doc = common::parse(include_str!("fixtures/nets/zero_initial_gate.toml"));
+    let log = vec![ReplayEvent {
+        transition: "ship".into(),
+        exit: Some(0),
+        actor: None,
+    }];
+    let findings = replay::replay(&doc, &log);
+    assert!(
+        findings
+            .iter()
+            .any(|f| f.kind == FindingKind::GateViolation),
+        "zero_initial: replayed ship must be a GateViolation: {findings:?}"
+    );
+}

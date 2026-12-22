@@ -1,0 +1,9 @@
+id = "mermaid-distinguishes-an-evidence-place"
+description = "mermaid-distinguishes-an-evidence-place: mermaid_distinguishes_evidence_places — evidence places draw as double circles"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "mermaid_distinguishes_evidence_places", timeout_seconds = 60 }]

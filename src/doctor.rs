@@ -7,89 +7,12 @@
 //! fail. Checks are read-only over `repo_root`.
 
 use std::path::Path;
-use std::process::Command;
+
+mod beads;
+pub use beads::{BeadsExport, beads_dir};
 
 use genesis::doctor::DoctorCheck;
 use genesis::suite_linter::{LintResult, Severity};
-
-// ── beads export freshness ────────────────────────────────────────────
-
-/// `.beads/issues.jsonl` exists, parses as JSONL, and matches `bd list`.
-pub struct BeadsExport;
-
-impl DoctorCheck for BeadsExport {
-    fn name(&self) -> &'static str {
-        "heaven.beads-export"
-    }
-
-    fn description(&self) -> &'static str {
-        "Beads export freshness: .beads/issues.jsonl parses and matches bd list"
-    }
-
-    fn run(&self, repo_root: &Path) -> Result<Vec<LintResult>, Box<dyn std::error::Error>> {
-        let export = repo_root.join(".beads/issues.jsonl");
-        if !export.is_file() {
-            return Ok(vec![LintResult::with_fix(
-                ".beads/issues.jsonl not found",
-                Severity::Error,
-                "bd export",
-            )]);
-        }
-        let text = std::fs::read_to_string(&export)?;
-        let export_rows = match export_row_count(&text) {
-            Ok(rows) => rows,
-            Err(findings) => return Ok(findings),
-        };
-        if let Some(finding) = bd_mismatch_finding(export_rows) {
-            return Ok(vec![finding]);
-        }
-        Ok(vec![])
-    }
-}
-
-/// Count non-empty JSONL rows with an `id`, or the error finding for the first bad line.
-fn export_row_count(text: &str) -> Result<usize, Vec<LintResult>> {
-    let mut rows = 0usize;
-    for (i, line) in text.lines().enumerate() {
-        if line.trim().is_empty() {
-            continue;
-        }
-        let parsed: serde_json::Result<serde_json::Value> = serde_json::from_str(line);
-        match parsed {
-            Ok(v) if v.get("id").is_some() => rows += 1,
-            _ => {
-                return Err(vec![LintResult::new(
-                    format!(
-                        ".beads/issues.jsonl line {} is not a JSON object with an id",
-                        i + 1
-                    ),
-                    Severity::Error,
-                )]);
-            }
-        }
-    }
-    Ok(rows)
-}
-
-/// `bd list` row-count mismatch; `None` when bd is missing, errors, or unparsable.
-fn bd_mismatch_finding(export_rows: usize) -> Option<LintResult> {
-    let output = Command::new("bd").arg("list").arg("--json").output().ok()?;
-    if !output.status.success() {
-        return None;
-    }
-    let list: serde_json::Value = serde_json::from_slice(&output.stdout).ok()?;
-    let bd_rows = list.as_array().map_or(0, |a| a.len());
-    if bd_rows == export_rows {
-        return None;
-    }
-    Some(LintResult::new(
-        format!(
-            ".beads/issues.jsonl has {} rows but bd list reports {}",
-            export_rows, bd_rows
-        ),
-        Severity::Warning,
-    ))
-}
 
 // ── espectacular config ───────────────────────────────────────────────
 

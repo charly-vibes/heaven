@@ -1,0 +1,9 @@
+id = "a-zero-count-does-not-satisfy-a-gate"
+description = "a-zero-count-does-not-satisfy-a-gate: zero_initial_count"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "zero_initial_count", timeout_seconds = 60 }]

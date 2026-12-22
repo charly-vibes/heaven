@@ -31,12 +31,18 @@ impl TempRepo {
     }
 }
 
-fn findings(check: &dyn DoctorCheck, root: &Path) -> Vec<(String, Severity)> {
+type Ran = Result<Vec<genesis::suite_linter::LintResult>, Box<dyn std::error::Error>>;
+
+fn pairs(ran: Ran) -> Vec<(String, Severity)> {
     let mut out = Vec::new();
-    for r in check.run(root).expect("check runs") {
+    for r in ran.expect("check runs") {
         out.push((r.message, r.severity));
     }
     out
+}
+
+fn findings(check: &dyn DoctorCheck, root: &Path) -> Vec<(String, Severity)> {
+    pairs(check.run(root))
 }
 
 /// True when no finding carries Error severity (a stray `bd` may Warn).
@@ -118,6 +124,31 @@ fn beads_fails_on_missing_export() {
     assert!(
         found[0].0.contains("issues.jsonl"),
         "names the file: {found:?}"
+    );
+}
+
+#[test]
+fn beads_dir_env_relocates_export() {
+    let t = TempRepo::new();
+    t.write((".ddl/beads/issues.jsonl", "{\"id\":\"a-1\"}\n"));
+    let found = pairs(BeadsExport.run_with_env(t.path(), Some(".ddl/beads".into())));
+    assert!(
+        free_of_errors(&found),
+        "expected no Error findings: {found:?}"
+    );
+}
+
+#[test]
+fn beads_dir_missing_export_names_resolved_path() {
+    let t = TempRepo::new();
+    let found = BeadsExport.run_with_env(t.path(), None).unwrap_or_default();
+    assert_eq!(found.len(), 1, "exactly one finding: {found:?}");
+    assert_eq!(found[0].severity, Severity::Error);
+    let expected = t.path().join(".beads/issues.jsonl");
+    assert!(
+        found[0].message.contains(&expected.display().to_string())
+            && found[0].message.contains("BEADS_DIR"),
+        "names resolved path and BEADS_DIR: {found:?}"
     );
 }
 

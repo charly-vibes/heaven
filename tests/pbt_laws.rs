@@ -32,7 +32,6 @@ fn empty_doc() -> NetDoc {
         },
         place: BTreeMap::new(),
         transition: BTreeMap::new(),
-        port: BTreeMap::new(),
     }
 }
 
@@ -97,13 +96,6 @@ fn same_net_modulo_name(a: &NetDoc, b: &NetDoc) -> bool {
                 eq: same_transition,
             },
             &b.transition,
-        )
-        && maps_agree(
-            MapCmp {
-                map: &a.port,
-                eq: |x: &PortDecl, y: &PortDecl| x.role == y.role && x.capacity == y.capacity,
-            },
-            &b.port,
         )
 }
 
@@ -176,10 +168,6 @@ fn net_for_merge(idx: u8) -> impl Strategy<Value = NetDoc> {
                     },
                 );
             }
-            let port: BTreeMap<String, PortDecl> = place
-                .iter()
-                .filter_map(|(n, p)| p.port.clone().map(|d| (n.clone(), d)))
-                .collect();
             NetDoc {
                 net: NetMeta {
                     name: format!("n{idx}"),
@@ -192,7 +180,6 @@ fn net_for_merge(idx: u8) -> impl Strategy<Value = NetDoc> {
                 },
                 place,
                 transition,
-                port,
             }
         })
 }

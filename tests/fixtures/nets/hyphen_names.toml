@@ -1,0 +1,11 @@
+[net]
+name = "hyphen_names"
+terminal = ["tests-green"]
+[place.run-tests]
+[place.tests-green]
+evidence = true
+[transition.run]
+kind = "det"
+expect_exit = 0
+in = ["run-tests"]
+out = ["tests-green"]

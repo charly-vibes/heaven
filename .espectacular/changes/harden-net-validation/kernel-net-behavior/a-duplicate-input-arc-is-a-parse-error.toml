@@ -1,0 +1,9 @@
+id = "a-duplicate-input-arc-is-a-parse-error"
+description = "a-duplicate-input-arc-is-a-parse-error: duplicate_input_arc_rejected"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "duplicate_input_arc_rejected", timeout_seconds = 60 }]

@@ -117,11 +117,9 @@ pub fn merge(a: &NetDoc, b: &NetDoc) -> Result<NetDoc, Vec<Finding>> {
     };
     let place = merge_places(&a.place, &b.place);
     let transition = merge_maps(&a.transition, &b.transition);
-    let port = merge_maps(&a.port, &b.port);
     Ok(NetDoc {
         net,
         place,
         transition,
-        port,
     })
 }

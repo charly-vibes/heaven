@@ -207,3 +207,22 @@ fn forged_evidence_sem_mint() {
         forged.witness
     );
 }
+
+#[test]
+fn zero_initial_count_does_not_satisfy_gate() {
+    let doc = common::parse(include_str!("fixtures/nets/zero_initial_gate.toml"));
+    assert_eq!(
+        doc.initial_marking(),
+        [("s".to_string(), 1usize)].into_iter().collect(),
+        "zero count seeds no token"
+    );
+    let report = reach::explore(&doc, 10_000);
+    assert!(
+        report
+            .findings
+            .iter()
+            .any(|f| f.kind == FindingKind::GateViolation),
+        "zero_initial: ship into gated done must violate: {:?}",
+        report.findings
+    );
+}

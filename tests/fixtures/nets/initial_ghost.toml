@@ -1,0 +1,13 @@
+[net]
+name = "initial_ghost"
+terminal = ["done"]
+[net.initial]
+s = 1
+ghost = 1
+[place.s]
+[place.done]
+[transition.ship]
+kind = "det"
+expect_exit = 0
+in = ["s"]
+out = ["done"]

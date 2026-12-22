@@ -97,10 +97,6 @@ fn reach_net() -> impl Strategy<Value = NetDoc> {
                     (n, p)
                 })
                 .collect();
-            let port: BTreeMap<String, PortDecl> = place
-                .iter()
-                .filter_map(|(n, p)| p.port.clone().map(|d| (n.clone(), d)))
-                .collect();
             let initial = clamp_initials(initials, &place);
             NetDoc {
                 net: NetMeta {
@@ -111,7 +107,6 @@ fn reach_net() -> impl Strategy<Value = NetDoc> {
                 },
                 place,
                 transition,
-                port,
             }
         })
 }

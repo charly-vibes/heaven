@@ -8,16 +8,16 @@
 
 ## 2. Tidy First: label vocabulary (refactor, no output change)
 
-- [ ] 2.1 Remove `Label::Sampled`; fix the `Label` docs to list `unknown`
+- [x] 2.1 Remove `Label::Sampled`; fix the `Label` docs to list `unknown`
       as emitted (D4); verify `cargo test` passes and
       `rg -n Sampled src tests` finds nothing
 
 ## 3. `uncontrolled-loop` kind (RED → GREEN)
 
-- [ ] 3.1 RED (`tests/retry_checker.rs`): loop findings assert kind
+- [x] 3.1 RED (`tests/retry_checker.rs`): loop findings assert kind
       `uncontrolled-loop`; a terminal-less loop net emits no
       `unreachable-terminal`; verify they fail at HEAD
-- [ ] 3.2 GREEN: add `FindingKind::UncontrolledLoop` (class 6) and emit it
+- [x] 3.2 GREEN: add `FindingKind::UncontrolledLoop` (class 6) and emit it
       from `retry.rs`; update `retry_checker` assertions; verify
       `cargo test` passes; add a CHANGELOG BREAKING line
 

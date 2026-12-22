@@ -52,3 +52,15 @@ fn merge_complementary_glue() {
     );
     assert_eq!(glued.net.terminal, vec!["fixed"], "terminals union");
 }
+
+#[test]
+fn glued_output_has_no_port_table() {
+    let a = common::parse(nets::REVIEW_OUT);
+    let b = common::parse(nets::REVIEW_IN);
+    let glued = common::expect_some(merge::merge(&a, &b).ok(), "port-declared seam glues");
+    let text = common::expect_some(toml::to_string(&glued).ok(), "serialize glued net");
+    assert!(
+        !text.lines().any(|l| l.trim() == "[port]"),
+        "no top-level [port] table: {text}"
+    );
+}

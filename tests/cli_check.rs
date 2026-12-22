@@ -255,3 +255,24 @@ fn check_budget_unknown_exit0() {
         "UNKNOWN claims no findings: {stdout}"
     );
 }
+
+#[test]
+fn initial_ghost_is_dangling_arc_and_skipped() {
+    let sb = sandbox();
+    let net = write_net(
+        &sb,
+        Fixture {
+            name: "initial_ghost.toml",
+            content: include_str!("fixtures/nets/initial_ghost.toml"),
+        },
+    );
+    let out = heaven()
+        .arg("--json")
+        .args(["check", &net])
+        .assert()
+        .code(4);
+    let stdout = stdout_of(&out);
+    assert!(stdout.contains("dangling-arc"), "kind named: {stdout}");
+    assert!(stdout.contains("ghost"), "ghost key named: {stdout}");
+    assert!(stdout.contains("skipped"), "exploration skipped: {stdout}");
+}
