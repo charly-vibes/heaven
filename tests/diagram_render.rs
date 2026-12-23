@@ -76,14 +76,25 @@ fn dot_smoke_graphviz_accepts_hyphen_names() {
 }
 
 #[test]
-fn mermaid_ids_carry_declared_names() {
+fn mermaid_uses_generated_ids_and_quoted_labels() {
     let m = diagram::render_mermaid(&common::parse(HYPHEN));
-    assert!(m.contains("run_tests((\"run-tests\"))"), "{m}");
-    assert!(m.contains("tests_green(((\"tests-green\")))"), "{m}");
-    assert!(m.contains("run[\"run\"]"), "{m}");
-    assert!(m.contains("run_tests --> run"), "{m}");
-    assert!(m.contains("run --> tests_green"), "{m}");
+    assert!(m.contains("p0((\"run-tests\"))"), "{m}");
+    assert!(m.contains("p1(((\"tests-green\")))"), "{m}");
+    assert!(m.contains("t0[\"run\"]"), "{m}");
+    assert!(m.contains("p0 --> t0"), "{m}");
+    assert!(m.contains("t0 --> p1"), "{m}");
     assert!(!m.contains('$'), "stray $: {m}");
+    for line in m.lines().skip(1) {
+        let id: String = line
+            .trim()
+            .chars()
+            .take_while(char::is_ascii_alphanumeric)
+            .collect();
+        let ok = id.len() > 1
+            && (id.starts_with('p') || id.starts_with('t'))
+            && id[1..].chars().all(|c| c.is_ascii_digit());
+        assert!(ok, "id not ^[pt][0-9]+$ in line: {line}");
+    }
 }
 
 #[test]
@@ -94,33 +105,10 @@ fn mermaid_distinguishes_evidence_places() {
         m.contains("((\"run-tests\"))") && !m.contains("(((\"run-tests\")))"),
         "{m}"
     );
-    assert!(m.contains("classDef evidence"), "{m}");
-    assert!(m.contains("class tests_green"), "{m}");
-    assert!(!m.contains("class run_tests"), "{m}");
 }
 
 #[test]
 fn mermaid_escapes_quotes_in_labels() {
     let m = diagram::render_mermaid(&common::parse(QUOTED));
-    assert!(m.contains("a_x((\"a#quot;x\"))"), "{m}");
-    assert!(m.contains("go[\"go\"]"), "{m}");
-    assert!(m.contains("a_x --> go"), "{m}");
-}
-
-#[test]
-fn mermaid_suffixes_colliding_ids() {
-    let both: &str = r#"[net]
-name = "collide"
-terminal = ["a_b"]
-[place."a-b"]
-[place."a_b"]
-[transition.go]
-kind = "det"
-expect_exit = 0
-in = ["a-b"]
-out = ["a_b"]
-"#;
-    let m = diagram::render_mermaid(&common::parse(both));
-    assert!(m.contains("a_b(("), "{m}");
-    assert!(m.contains("a_b_1(("), "{m}");
+    assert!(m.contains("((\"a#quot;x\"))"), "{m}");
 }

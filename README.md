@@ -81,26 +81,27 @@ heaven replay --json verification.toml log.jsonl
    blocks `git commit` in Claude Code until the tests passed on the current
    files. See the [guide](docs/src/gate.md).
 
-The commit-gate net reads as a cycle — `run_tests` fills the evidence place,
-an edit drains it, `commit` spends it — so `git commit` stays blocked until a
-fresh, green test run is in the log:
+In the commit-gate net, `run_tests` fills the evidence place and any edit drains
+it. `commit` needs that token and puts it back, so `git commit` stays blocked
+until the tests have passed on the current files:
 
 ```mermaid
 flowchart LR
-  tests_green((("tests_green")))
-  unverified(("unverified"))
-  commit["commit"]
-  tests_green --> commit
-  commit --> tests_green
-  edit["edit"]
-  tests_green --> edit
-  edit --> unverified
-  run_tests["run_tests"]
-  unverified --> run_tests
-  run_tests --> tests_green
-  classDef evidence stroke-width:4px,stroke-dasharray: 5 2
-  class tests_green
+  p0((("tests_green")))
+  p1(("unverified"))
+  t0["commit"]
+  p0 --> t0
+  t0 --> p0
+  t1["edit"]
+  p0 --> t1
+  t1 --> p1
+  t2["run_tests"]
+  p1 --> t2
+  t2 --> p0
 ```
+
+New to Petri nets? [Play one](https://charly-vibes.github.io/heaven/theory/tokens.html)
+in your browser.
 
 ## Commands
 

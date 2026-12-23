@@ -69,9 +69,8 @@ static checks. `gate` answers `halted` for a net that fails static checks.
 ## Reading diagrams
 
 `heaven diagram --format dot` emits Graphviz DOT; the
-[net format](configuration.html) page shows the documented nets rendered
-from it. For a quick sketch in the terminal, pipe the DOT through
-[`gently`](https://crates.io/crates/gently), which draws the same graph
+nets drawn in this book are rendered from it. For a quick sketch in the terminal, pipe the DOT through
+[`gently`](https://github.com/charly-vibes/gently), which draws the same graph
 with ASCII boxes:
 
 ```sh
