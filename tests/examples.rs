@@ -10,6 +10,13 @@ const RECONCILE: &str = concat!(
     "/examples/timeout-reconcile.toml"
 );
 
+const COMMIT_GATE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/examples/commit-gate.toml");
+const COMMIT_HOOK: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/examples/commit-gate.hook.toml"
+);
+const UNBOUND_COMMAND: &str = r#"{"hook_event_name":"PreToolUse","tool_name":"Bash","session_id":"example","cwd":".","tool_input":{"command":"ls"}}"#;
+
 /// Exit code of `heaven check --json <net>`.
 fn check_exit(net: &str) -> Option<i32> {
     let run = heaven().args(["check", "--json", net]).assert();
@@ -31,6 +38,21 @@ fn replay(log: &str) -> (Option<i32>, String) {
 fn shipped_nets_exit_as_documented() {
     assert_eq!(check_exit(NET), Some(0));
     assert_eq!(check_exit(RECONCILE), Some(6));
+    assert_eq!(check_exit(COMMIT_GATE), Some(0));
+}
+
+#[test]
+fn commit_gate_binding_loads_and_ignores_unbound_commands() {
+    let state = sandbox();
+    heaven()
+        .args(["hook", "claude-code", "--bind", COMMIT_HOOK, "--state-dir"])
+        .arg(state.path())
+        .write_stdin(UNBOUND_COMMAND)
+        .assert()
+        .code(0)
+        .stdout("");
+    let written = std::fs::read_dir(state.path()).map(Iterator::count);
+    assert_eq!(written.ok(), Some(0), "an unbound command writes no log");
 }
 
 #[test]
