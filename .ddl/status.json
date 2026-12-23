@@ -1,0 +1,890 @@
+{
+  "ok": true,
+  "envelope_version": "0.1",
+  "schema_version": "repo-status.v1",
+  "generated_at": "2026-12-23T02:31:58.379913573+00:00",
+  "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
+  "data": {
+    "feeds": [
+      {
+        "name": "podras",
+        "observed_at": "2026-12-23T02:31:57.522922310+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "cli_version": "0.5.1",
+          "data": {
+            "as_of": "2026-12-23",
+            "blocked": [],
+            "curation": {
+              "confirmed_at": null,
+              "updated_at": "2026-12-23T02:26:00.014958227Z"
+            },
+            "focus": [],
+            "generated_at": "2026-12-23T02:31:57.448487334Z",
+            "head_sha": "98f6b1148d1934cb035fb2d3eb13d3a7800c433a",
+            "health": {
+              "basis": "signals",
+              "owner": null,
+              "reason": "orphan_commits: 17 commits in the 14-day window link no tracker id or open work-item path: 0114b940bb4a16ee49e7dd6d9de9ca8c466d2f73 (chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape); 069d56bfb568718b97474d6ea781f9b3526c86d4 (docs+spec: README/CHANGELOG for review fixes; contract flags for every scenario; reconcile tasks.md); 0a1a34f10672914cde0296f887bfd5e6f7dfdac7 (build: exclude agent tooling, CI, and dev-gate files from the published crate); 14613cbf8ef3200524c9784085a5929c564aee5b (chore: micro-pass - bajan 0.4.2, ddl 0.15.1 bootstrap, wai relocation symlink); 1978d83ffdb5f29badff1d76f9f6e4d0a13e3c6a (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); 1fa259fd9aa2cc8f8f9d484530c047ff93aff131 (fix: wave 4 — corpus audits, diagram --format pnml, skill-format feature gate); 27fa6645b1017ec8d0e3b60a3789b2b005cf2c58 (fix: wave 1 — shared semantics module, parse-time invariants, diagram quoting, doctor BEADS_DIR); 43ae825cf187ff710801032cda7cb6769eeea836 (chore(spec): archive the five base changes and the seven review-fix changes; deployed specs validate strict); 6e9db418fbe980f7f32e6aff152d5f08cc927b83 (fix: wave 2 — explore each state once, failed prob attempts, checked-net loader, merge provenance); 870969c8b842efbed396f3cd7bf2c1a2ec293ab3 (docs(openspec): propose fixes for the 2026-12-21 architecture review); 98f6b1148d1934cb035fb2d3eb13d3a7800c433a (fix(reach): GateViolation witness names the violating transition); c20a9bf98738e4f95f7d3814af36d829a8923c23 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); d0c4437e6019cc63270943a1de50f10df8428e1e (chore: micro-pass follow-up - add .wai symlink for released wai); d86fddc7b42073053ab6e882f74658dbc0bf7f06 (fix: wave 3 — ceiling-deadlock, parent-pointer witnesses, replay gate, --fail-on-unknown); db8052e7671a59ba85aa8adf83c90df2e4e34f21 (chore(release): 0.2.0); f294ee99892eb3a2f4e107c54a9aa178943e2893 (chore(beads): anchor review tickets and apply issue-review fixes); fe88e8b357c9a6a2d5094803d52849923f68a696 (chore: bump ddl to 0.14.3 and guard the bootstrap against rust-cache shadowing); spec_change_without_bead: openspec changes link no tracker id: `add-embedded-markdown-skill-format` changed 1 days ago, `add-pnml-export` changed 1 days ago",
+              "signals": [
+                {
+                  "kind": "orphan_commits",
+                  "reason": "17 commits in the 14-day window link no tracker id or open work-item path: 0114b940bb4a16ee49e7dd6d9de9ca8c466d2f73 (chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape); 069d56bfb568718b97474d6ea781f9b3526c86d4 (docs+spec: README/CHANGELOG for review fixes; contract flags for every scenario; reconcile tasks.md); 0a1a34f10672914cde0296f887bfd5e6f7dfdac7 (build: exclude agent tooling, CI, and dev-gate files from the published crate); 14613cbf8ef3200524c9784085a5929c564aee5b (chore: micro-pass - bajan 0.4.2, ddl 0.15.1 bootstrap, wai relocation symlink); 1978d83ffdb5f29badff1d76f9f6e4d0a13e3c6a (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); 1fa259fd9aa2cc8f8f9d484530c047ff93aff131 (fix: wave 4 — corpus audits, diagram --format pnml, skill-format feature gate); 27fa6645b1017ec8d0e3b60a3789b2b005cf2c58 (fix: wave 1 — shared semantics module, parse-time invariants, diagram quoting, doctor BEADS_DIR); 43ae825cf187ff710801032cda7cb6769eeea836 (chore(spec): archive the five base changes and the seven review-fix changes; deployed specs validate strict); 6e9db418fbe980f7f32e6aff152d5f08cc927b83 (fix: wave 2 — explore each state once, failed prob attempts, checked-net loader, merge provenance); 870969c8b842efbed396f3cd7bf2c1a2ec293ab3 (docs(openspec): propose fixes for the 2026-12-21 architecture review); 98f6b1148d1934cb035fb2d3eb13d3a7800c433a (fix(reach): GateViolation witness names the violating transition); c20a9bf98738e4f95f7d3814af36d829a8923c23 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); d0c4437e6019cc63270943a1de50f10df8428e1e (chore: micro-pass follow-up - add .wai symlink for released wai); d86fddc7b42073053ab6e882f74658dbc0bf7f06 (fix: wave 3 — ceiling-deadlock, parent-pointer witnesses, replay gate, --fail-on-unknown); db8052e7671a59ba85aa8adf83c90df2e4e34f21 (chore(release): 0.2.0); f294ee99892eb3a2f4e107c54a9aa178943e2893 (chore(beads): anchor review tickets and apply issue-review fixes); fe88e8b357c9a6a2d5094803d52849923f68a696 (chore: bump ddl to 0.14.3 and guard the bootstrap against rust-cache shadowing)"
+                },
+                {
+                  "kind": "spec_change_without_bead",
+                  "reason": "openspec changes link no tracker id: `add-embedded-markdown-skill-format` changed 1 days ago, `add-pnml-export` changed 1 days ago"
+                }
+              ],
+              "status": "amber"
+            },
+            "in_flight": [
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-193",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Decide podras purpose, focus and roadmap"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-2hp",
+                "priority": 2,
+                "reason": null,
+                "status": "in_progress",
+                "title": "v0.2: genesis DoctorCheck integration (replace doctor stub)"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-41o",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Refactor reach.rs + replay.rs to pretender limits (kernel files)"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-8fc",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "kernel v0.2: findings surfaced by wave-1 test/fixture work"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-8l9",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "v0.2: add-net-gate-command — stateless Petri-net gate (rule-of-5-revised proposal)"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-945",
+                "priority": 2,
+                "reason": null,
+                "status": "in_progress",
+                "title": "Fleet standard conformance: docs site, record, brief, release pipeline"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-945.3",
+                "priority": 2,
+                "reason": null,
+                "status": "in_progress",
+                "title": "Record: kaya capture, publish, verify and lag gates, record.yml"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-cri",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Format: account for sketch tables Invariants/Effects/Evidence dropped from v1 table set"
+              },
+              {
+                "age_days": 21,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-j1l",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Roadmap v0.2: prob solver (stochastic reachability with declared p), extract (draft net from SKILL.md), PNML export, markdown authoring format, harness hook enforcement (replay as gate), genesis DoctorCheck integration (replaces doctor stub)"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-jru",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Human output prints a Rust debug dump"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-lnm",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Verify MCP 2026-07-28 spec claims + provider free-plan matrix, then draft heaven-mcp openspec proposal"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-qzj",
+                "priority": 2,
+                "reason": null,
+                "status": "in_progress",
+                "title": "v0.2: PNML export — NetDoc to Petri Net Markup Language"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-sjx",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Implement heaven lint, heaven compile and SKILL.md input"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-v26",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "v0.2: extract — draft net from SKILL.md"
+              },
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-vqc",
+                "priority": 3,
+                "reason": null,
+                "status": "open",
+                "title": "retry-loop-checker spec fails strict validation under openspec 2.1.0"
+              }
+            ],
+            "needs_retriage": [],
+            "next": [
+              {
+                "age_days": 0,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-193",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Decide podras purpose, focus and roadmap"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-41o",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Refactor reach.rs + replay.rs to pretender limits (kernel files)"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-8fc",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "kernel v0.2: findings surfaced by wave-1 test/fixture work"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-8l9",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "v0.2: add-net-gate-command — stateless Petri-net gate (rule-of-5-revised proposal)"
+              },
+              {
+                "age_days": 20,
+                "blocked_by": [],
+                "confirmed_at": null,
+                "id": "heaven-cri",
+                "priority": 2,
+                "reason": null,
+                "status": "open",
+                "title": "Format: account for sketch tables Invariants/Effects/Evidence dropped from v1 table set"
+              }
+            ],
+            "parked": [],
+            "purpose_lite": null,
+            "recent": [
+              {
+                "committed_at": "2026-12-22T20:42:24Z",
+                "outcome": null,
+                "sha": "98f6b1148d1934cb035fb2d3eb13d3a7800c433a",
+                "subject": "fix(reach): GateViolation witness names the violating transition"
+              },
+              {
+                "committed_at": "2026-12-22T20:22:34Z",
+                "outcome": null,
+                "sha": "0a1a34f10672914cde0296f887bfd5e6f7dfdac7",
+                "subject": "build: exclude agent tooling, CI, and dev-gate files from the published crate"
+              },
+              {
+                "committed_at": "2026-12-22T20:12:13Z",
+                "outcome": null,
+                "sha": "db8052e7671a59ba85aa8adf83c90df2e4e34f21",
+                "subject": "chore(release): 0.2.0"
+              },
+              {
+                "committed_at": "2026-12-22T01:13:39Z",
+                "outcome": null,
+                "sha": "43ae825cf187ff710801032cda7cb6769eeea836",
+                "subject": "chore(spec): archive the five base changes and the seven review-fix changes; deployed specs validate strict"
+              },
+              {
+                "committed_at": "2026-12-22T01:06:48Z",
+                "outcome": null,
+                "sha": "069d56bfb568718b97474d6ea781f9b3526c86d4",
+                "subject": "docs+spec: README/CHANGELOG for review fixes; contract flags for every scenario; reconcile tasks.md"
+              }
+            ],
+            "schema_version": "brief.v1",
+            "source_hash": "3c6cc561478e847f4d0b2bd02277e1b4f705568464575c63a39bb56e56ea4074",
+            "sources": [
+              {
+                "detail": null,
+                "name": "beads",
+                "observed_at": "2026-12-23T02:31:57Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "git",
+                "observed_at": "2026-12-22T20:42:24Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "openspec",
+                "observed_at": "2026-12-22T01:13:39Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "whisper",
+                "observed_at": "2026-12-23T02:17:57Z",
+                "staleness": "fresh",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "curation",
+                "observed_at": "2026-12-23T02:26:00.014958227Z",
+                "staleness": "fresh",
+                "status": "present"
+              }
+            ],
+            "truncation": {
+              "applied": true,
+              "omitted_counts": {
+                "next": 6,
+                "recent": 66
+              }
+            },
+            "warnings": []
+          },
+          "envelope_kind": "ok",
+          "envelope_version": "0.1",
+          "hints": [],
+          "meta": {
+            "duration_ms": 0,
+            "request_id": null,
+            "tx": null
+          },
+          "ok": true,
+          "warnings": []
+        }
+      },
+      {
+        "name": "bd",
+        "observed_at": "2026-12-23T02:31:58.188011863+00:00",
+        "staleness": "fresh",
+        "payload": [
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-23T02:31:05Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-23T02:31:05Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-945",
+                "issue_id": "heaven-193",
+                "metadata": "{}",
+                "type": "discovered-from"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Human-owned: agents do not write .podras/roadmap.toml. Proposed purpose: 'heaven models agent skills as typed Petri nets, checks the process and validates agent logs against it.' Proposed bets, all shaping: (1) SKILL.md as input: lint, compile and embedded nets, horizon next; (2) live gate command for harnesses (heaven-8l9), horizon next; (3) first release with prebuilt binaries, horizon now. Proposed no-gos: never report unknown as a pass; never let a non-det step mint evidence; no built-in retry policy. Commands: podras focus <id>; podras bet add ...",
+            "id": "heaven-193",
+            "issue_type": "decision",
+            "metadata": {
+              "estimate_minutes": 15,
+              "lane": "hitl"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Decide podras purpose, focus and roadmap",
+            "updated_at": "2026-12-23T02:31:05Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-23T02:31:03Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-23T02:31:03Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-945",
+                "issue_id": "heaven-jru",
+                "metadata": "{}",
+                "type": "discovered-from"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "heaven <cmd> --human (and any TTY run) prints 'Object {\"budget\": Number(100000), ...}' instead of readable text. Reproduce: heaven --human check examples/verification.toml. Docs use --json until this is fixed.",
+            "id": "heaven-jru",
+            "issue_type": "bug",
+            "metadata": {
+              "estimate_minutes": 60,
+              "lane": "afk"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Human output prints a Rust debug dump",
+            "updated_at": "2026-12-23T02:31:03Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-23T02:31:03Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-23T02:31:03Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-945",
+                "issue_id": "heaven-sjx",
+                "metadata": "{}",
+                "type": "discovered-from"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "openspec change add-embedded-markdown-skill-format tasks 2.x-5.x are unchecked although heaven-ll0 is closed; heaven-pn6.10 left them unscheduled. Includes SKILL.md versions of the two worked examples and the docs/src/examples/migrate.md update.",
+            "id": "heaven-sjx",
+            "issue_type": "feature",
+            "metadata": {
+              "estimate_minutes": 240,
+              "lane": "afk"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Implement heaven lint, heaven compile and SKILL.md input",
+            "updated_at": "2026-12-23T02:31:03Z"
+          },
+          {
+            "assignee": "charly vibes",
+            "comment_count": 0,
+            "created_at": "2026-12-23T02:25:56Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-23T02:25:56Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-945",
+                "issue_id": "heaven-945.3",
+                "metadata": "{}",
+                "type": "parent-child"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Refresh the ledger, commit docs/public, wire just record-* recipes, CI gate and nightly capture.",
+            "heartbeat_at": "2026-12-23T02:25:57Z",
+            "id": "heaven-945.3",
+            "issue_type": "task",
+            "lease_expires_at": "2026-12-23T02:30:57Z",
+            "metadata": {
+              "estimate_minutes": 60,
+              "lane": "afk"
+            },
+            "owner": "charly.vibes@proton.me",
+            "parent": "heaven-945",
+            "priority": 2,
+            "started_at": "2026-12-23T02:25:57Z",
+            "status": "in_progress",
+            "title": "Record: kaya capture, publish, verify and lag gates, record.yml",
+            "updated_at": "2026-12-23T02:25:57Z"
+          },
+          {
+            "assignee": "charly vibes",
+            "comment_count": 0,
+            "created_at": "2026-12-23T02:25:54Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Bring heaven to dulce-de-leche docs/standardization.md sections 1-7: ddl gates, kaya record, podras curation, mdBook on Pages, README front door, five-target release.",
+            "heartbeat_at": "2026-12-23T02:25:57Z",
+            "id": "heaven-945",
+            "issue_type": "epic",
+            "lease_expires_at": "2026-12-23T02:30:57Z",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "started_at": "2026-12-23T02:25:57Z",
+            "status": "in_progress",
+            "title": "Fleet standard conformance: docs site, record, brief, release pipeline",
+            "updated_at": "2026-12-23T02:25:57Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T21:10:24Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-21T22:15:38Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-pn6.1.6",
+                "issue_id": "heaven-41o",
+                "metadata": "{}",
+                "type": "blocks"
+              },
+              {
+                "created_at": "2026-12-21T22:15:38Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-pn6.1.4",
+                "issue_id": "heaven-41o",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 2,
+            "dependent_count": 0,
+            "description": "Both files still violate pretender (reach explore() 197 lines cyclo 22 cog 58 abc 82; replay() cyclo 10+; file mut_ratios 0.48/0.50). Remediation agent attempt 2026-12-03 died on provider rate limit (429, resets 2026-12-07). Currently baselined (kernel-precedent adoption); refactor then re-adopt to shrink baseline. Tests: kernel_reach (6), kernel_replay (4), outcome_unknown (9) are the behavior contract.",
+            "id": "heaven-41o",
+            "issue_type": "task",
+            "metadata": {
+              "estimate_minutes": 120,
+              "lane": "afk"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Refactor reach.rs + replay.rs to pretender limits (kernel files)",
+            "updated_at": "2026-12-03T21:10:24Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T16:53:09Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Two frozen-v0.1 kernel facts discovered by heaven-3tt contract tests and the heaven-i35 PBT spike, deferred to the v0.2 kernel line: (1) gate-violation witness omits the firing transition's name — reach.rs:133 renders only prior-path/gated-place/prior, so contract producing-without-prior-is-a-gate-violation cannot assert the witness it declares (test #[ignore]d, tests/CONTRACT-DEVIATIONS.md). (2) NetDoc::initial_marking auto-seeds source places to 1 token regardless of declared capacity, so a capacity-0 source place violates its own ceiling at the initial marking (PBT law domain excludes it; notes/pbt-engine-spike-decision.md records the counterexample).",
+            "id": "heaven-8fc",
+            "issue_type": "feature",
+            "metadata": {
+              "estimate_minutes": 30,
+              "lane": "afk"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "kernel v0.2: findings surfaced by wave-1 test/fixture work",
+            "updated_at": "2026-12-03T16:53:09Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T15:08:06Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T15:08:06Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-j1l",
+                "issue_id": "heaven-lnm",
+                "metadata": "{}",
+                "type": "related"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "From check of chatgpt conv 6b117af6 \"Compare Agent Plans\" (2026-12-03; research record\n.wai/projects/heaven/research/2026-12-03-check-chatgpt-6b117af6-heaven-as-portable-skill-runtime.md,\nRO5U review .wai/resources/heaven-ro5u-review-2026-12-03-mcp-runtime-proposal-check.md).\n\nProposal (source design is README-level — source LLM never inspected the zip):\nheaven as portable skill runtime; profiles A portable SKILL.md / B Heaven-MCP / C embedded\nharness; heaven-mcp MVP tools (list_skills, describe_skill, start_run, inspect_run,\nrequest_transition, get_evidence); stateless Cloudflare Workers deployment (D1 run state +\nrevision CAS, R2 evidence, idempotency keys, evidence only from runtime).\n\nSteps:\n1. ONLINE VERIFY (unverified externals, date-stamped 2026-12-03): MCP 2026-07-28 spec\n   claims — stateless requests (initialize/Mcp-Session-Id removed), MRTR\n   (resultType input_required + requestState + inputResponses), Tasks extension\n   io.modelcontextprotocol/tasks (working/input_required/completed/failed), MCP Apps\n   SEP-1865, deprecations (ping/roots/sampling/logging), Rust SDK beta status;\n   free-plan matrix — Claude Free (skills + code exec + 1 custom MCP connector),\n   Gemini (custom MCP US-only per docs), ChatGPT Free (no custom MCP).\n2. Decide sequencing vs heaven-j1l v0.2 roadmap explicitly (default: defer; no\n   displacement of P1/P2; this ticket is NOT a v0.2 commitment).\n3. If green-lit: draft heaven-mcp openspec proposal (stateless, explicit run_id +\n   revision on every state-changing request, evidence-only-from-runtime, skills.list/\n   describe/runs.create/inspect/advance/approve/evidence/cancel interface contract,\n   assurance levels for non-enforcing hosts).\n\nAcceptance:\n- Spec claims each marked verified/contradicted with citation (spec section URLs).\n- Sequencing decision recorded (bd comment or wai note).\n- If green-lit: openspec validate --strict clean proposal referencing this research.\n",
+            "id": "heaven-lnm",
+            "issue_type": "task",
+            "labels": [
+              "complexity:s"
+            ],
+            "metadata": {
+              "base_commit": "e5efa90333dc3ff483640b665793fdc9dfb5c9d1",
+              "estimate_minutes": 30,
+              "files": [
+                ".wai/projects/heaven/research/2026-12-03-check-chatgpt-6b117af6-heaven-as-portable-skill-runtime.md",
+                "openspec/changes/"
+              ],
+              "lane": "design"
+            },
+            "notes": "HITL HANDOFF (issue-review 2026-12-03): steps 1-2 (online spec verification + sequencing recommendation vs heaven-j1l) are agent-runnable; step 3 (heaven-mcp openspec proposal) requires an explicit human green-light — record the decision as a bd comment or wai note before starting step 3.\nPIPELINE tdd-ro5 — research-mode run (design lane, no code): `wai pipeline start tdd-ro5 --topic=\"heaven-lnm\"`. orient/plan = verification protocol per claim. GREEN oracle = every MCP 2026-07-28 claim carries a spec-section citation + dated check; provider free-plan matrix recorded; sequencing decision vs heaven-j1l recorded. REFACTOR n/a. ro5u-review of the research record, max_critical=0. ship-close AND the heaven-mcp openspec proposal are BOTH gated on explicit human green-light (HITL note above) — cite spec sections when verifying; do not trust the transcript.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Verify MCP 2026-07-28 spec claims + provider free-plan matrix, then draft heaven-mcp openspec proposal",
+            "updated_at": "2026-12-03T15:47:03Z"
+          },
+          {
+            "assignee": "charly vibes",
+            "comment_count": 0,
+            "created_at": "2026-12-03T12:35:43Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T12:35:43Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-j1l",
+                "issue_id": "heaven-2hp",
+                "metadata": "{}",
+                "type": "discovered-from"
+              },
+              {
+                "created_at": "2026-12-03T12:35:43Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-3tt",
+                "issue_id": "heaven-2hp",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "description": "Replace the doctor stub with a real genesis DoctorCheck: runs heaven check on a configured net and reports findings as genesis diagnostics. SPEC-FIRST: openspec propose required. Envelope contract per genesis-vibes (Output::emit, CliFormat); findings map to the kernel class taxonomy (3/4/6).",
+            "heartbeat_at": "2026-12-03T18:15:40Z",
+            "id": "heaven-2hp",
+            "issue_type": "feature",
+            "labels": [
+              "complexity:l"
+            ],
+            "lease_expires_at": "2026-12-03T18:20:40Z",
+            "metadata": {
+              "base_commit": "e5efa90333dc3ff483640b665793fdc9dfb5c9d1",
+              "estimate_minutes": 120,
+              "files": [
+                "src/cli.rs"
+              ],
+              "lane": "afk"
+            },
+            "notes": "PIPELINE tdd-ro5 — propose-first: `openspec propose` (validate --strict) first, then `wai pipeline start tdd-ro5 --topic=\"heaven-2hp\"`. RED = doctor stub reports nothing. GREEN = genesis DoctorCheck registered, reports heaven health, genesis suite green. REFACTOR separate commits; ro5u-review max_critical=0; ship-close = HUMAN checkpoint (`wai pipeline approve`).",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "started_at": "2026-12-03T18:15:40Z",
+            "status": "in_progress",
+            "title": "v0.2: genesis DoctorCheck integration (replace doctor stub)",
+            "updated_at": "2026-12-03T18:15:40Z"
+          },
+          {
+            "assignee": "charly vibes",
+            "comment_count": 0,
+            "created_at": "2026-12-03T12:35:43Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T12:35:43Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-j1l",
+                "issue_id": "heaven-qzj",
+                "metadata": "{}",
+                "type": "discovered-from"
+              },
+              {
+                "created_at": "2026-12-03T12:35:43Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-3tt",
+                "issue_id": "heaven-qzj",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "description": "Emit standard PNML from compiled NetDoc for interop with external Petri-net tools/model checkers. SPEC-FIRST: openspec propose required. Export-only — round-trip import is a non-goal for v0.2; state that boundary in the proposal. Det/prob/sem kinds must map to PNML constructs or be documented as lossy.",
+            "heartbeat_at": "2026-12-03T18:15:39Z",
+            "id": "heaven-qzj",
+            "issue_type": "feature",
+            "labels": [
+              "complexity:l"
+            ],
+            "lease_expires_at": "2026-12-03T18:20:39Z",
+            "metadata": {
+              "base_commit": "e5efa90333dc3ff483640b665793fdc9dfb5c9d1",
+              "estimate_minutes": 120,
+              "files": [
+                "src/"
+              ],
+              "lane": "afk"
+            },
+            "notes": "PIPELINE tdd-ro5 — propose-first: `openspec propose` (validate --strict) first, then `wai pipeline start tdd-ro5 --topic=\"heaven-qzj\"`. RED = PNML export absent. GREEN = exported PNML validates against the PNML schema; places/transitions 1:1 with NetDoc; suite green. REFACTOR separate commits; ro5u-review max_critical=0; ship-close = HUMAN checkpoint (`wai pipeline approve`).",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "started_at": "2026-12-03T18:15:39Z",
+            "status": "in_progress",
+            "title": "v0.2: PNML export — NetDoc to Petri Net Markup Language",
+            "updated_at": "2026-12-03T18:15:39Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T12:35:42Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T12:35:42Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-j1l",
+                "issue_id": "heaven-v26",
+                "metadata": "{}",
+                "type": "discovered-from"
+              },
+              {
+                "created_at": "2026-12-03T12:35:42Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-ll0",
+                "issue_id": "heaven-v26",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "description": "Read an embedded-markdown skill (the add-embedded-markdown-skill-format canonical format) and emit a draft NetDoc TOML for human tightening. SPEC-FIRST: openspec propose required. Draft-only by design: output is advisory input, never auto-trusted — heaven lint + heaven check apply unchanged to the draft; no new trust path. Depends on the shipped markdown format (heaven-ll0).",
+            "id": "heaven-v26",
+            "issue_type": "feature",
+            "labels": [
+              "complexity:xl"
+            ],
+            "metadata": {
+              "base_commit": "e5efa90333dc3ff483640b665793fdc9dfb5c9d1",
+              "estimate_minutes": 240,
+              "files": [
+                "src/",
+                "openspec/changes/"
+              ],
+              "lane": "afk"
+            },
+            "notes": "E5 of notes/experiments-benchmarks.org: round-trip over the 118-file SKILL.md corpus (conv 3c25ea53, 8 repos) — lint-fail rate + md==toml equivalence on compilable files.\nMULTI-RUN PROTOCOL (issue-review 2026-12-03; est 240min > 1 afk context budget): at each run boundary record done / safe-resume point / blockers via bd note; resume from bd show, never from transcripts; split into children if a run exceeds 2 cycles.\nPIPELINE tdd-ro5 — propose-first: `openspec propose` (validate --strict) first, then `wai pipeline start tdd-ro5 --topic=\"heaven-v26\"`. RED = `heaven extract` absent. GREEN = draft NetDoc from a canonical SKILL.md compiles exit 0 with anchors/tables preserved; suite green. REFACTOR separate commits; ro5u-review max_critical=0; ship-close = HUMAN checkpoint (`wai pipeline approve`).",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "v0.2: extract — draft net from SKILL.md",
+            "updated_at": "2026-12-03T15:46:52Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T12:25:56Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T12:35:50Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-ll0",
+                "issue_id": "heaven-8l9",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "description": "Decision function, not runtime. heaven gate <net> --log <log.jsonl> --phase pre|post; stdin: proposed/reported event JSON; stdout: allow|deny(reason)|needs-judge(X)|halted. Pure function like replay (replay.rs stays the 80% base). Contract points from rule-of-5 review: (1) TWO phases — pre: enabled? + judge needed?; post: exit==expect_exit, actor in judges, commit event; (2) HARNESS OWNS THE LOG — gate never writes, stays filesystem-pure; (3) match-first mapping: declared Resource patterns force the transition mapping, agent self-declaration only for unmapped actions, deny-consequential-only (det-with-expect-exit, sem-with-judges, evidence producers); (4) Gate Guarantee as named contract: mapped actions through the gate follow the declared process; replay audits the boundary; (5) preconditions: single-flight, monotonic event sequence numbers detect concurrency + log truncation; fail-closed halted on any ReplayMismatch in log prefix until human clears; (6) sem: pre returns needs-judge(X), post verifies actor in judges — gate never blocks on humans; (7) degenerate case: net without consequential transitions = advisory (allow-all) is valid. Tier story: T0 replay audit (v1, shipped), T1 in-loop advisory, T2 pre-action deny (this change), T3 interpreter rejected. Layer: enforced state finally transitions (replayed -> enforced, guard: gate contract). Sequencing note: depends on gateable nets existing (extract ordering question open). Spec change name: add-net-gate-command.",
+            "id": "heaven-8l9",
+            "issue_type": "feature",
+            "labels": [
+              "complexity:xl"
+            ],
+            "metadata": {
+              "base_commit": "e5efa90333dc3ff483640b665793fdc9dfb5c9d1",
+              "estimate_minutes": 240,
+              "files": [
+                "src/replay.rs",
+                "src/cli.rs"
+              ],
+              "lane": "afk"
+            },
+            "notes": "MULTI-RUN PROTOCOL (issue-review 2026-12-03; est 240min > 1 afk context budget): at each run boundary record done / safe-resume point / blockers via bd note; resume from bd show, never from transcripts; split into children if a run exceeds 2 cycles.\nPIPELINE tdd-ro5 — propose-first: run `openspec propose` (validate --strict) FIRST, then `wai pipeline start tdd-ro5 --topic=\"heaven-8l9\"`. RED = the new change gate-command contracts red (gate transition unreachable without budget place). GREEN = gate command exits per contract, existing suite green. REFACTOR separate commits. RED precedes production edits; ro5u-review max_critical=0; ship-close = HUMAN checkpoint (`wai pipeline approve`); update plan coverage table after propose.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "v0.2: add-net-gate-command — stateless Petri-net gate (rule-of-5-revised proposal)",
+            "updated_at": "2026-12-03T15:46:51Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-03T11:35:54Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-03T12:35:49Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-ll0",
+                "issue_id": "heaven-cri",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "description": "design.md D2 says the research sketched thirteen table types and v1 'folds Arcs..., folds Guards..., defers Disclosure + Types'. Accounting: Arcs->In/Out cells, Guards->Transition column, Disclosure->deferred, Types->deferred. Unaccounted (silently dropped): (1) Invariants ('conditions that must always hold') — v1 equivalent is only place gates requires_prior, no general net-level invariant; (2) Effects (side-effect classes :pure/:read/:write/:external) — nothing in kernel/format; (3) Evidence as a table (source/method/freshness) — partially covered by Places.Evidence + det-provenance, but freshness is only 'modeled structurally' (Claude conv 3c25ea53). Also unrecorded: the sketch's :authority namespace (human/scoped/approval) for permissions. Needed: a decision per table (fold / defer with revision note / reject with rationale) written into D2 and the format primer's revision policy — the anti-pattern this format kills is silent drift between sketch and spec. Placeholders for v0.2+: effects+authority pair naturally lands with harness-hook enforcement (heaven-j1l).",
+            "id": "heaven-cri",
+            "issue_type": "task",
+            "labels": [
+              "complexity:l"
+            ],
+            "metadata": {
+              "base_commit": "e5efa90333dc3ff483640b665793fdc9dfb5c9d1",
+              "estimate_minutes": 120,
+              "files": [
+                "openspec/changes/add-embedded-markdown-skill-format/design.md"
+              ],
+              "lane": "afk"
+            },
+            "notes": "PIPELINE tdd-ro5 — propose-first: `openspec propose` (validate --strict) first, then `wai pipeline start tdd-ro5 --topic=\"heaven-cri\"`. RED = fixture with Invariants/Effects/Evidence sketch table mishandled by current parser. GREEN = rows inventoried or documented v1 non-goal per the new change contracts; `spk lint` green. REFACTOR separate commits; ro5u-review max_critical=0; ship-close = HUMAN checkpoint (`wai pipeline approve`).",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Format: account for sketch tables Invariants/Effects/Evidence dropped from v1 table set",
+            "updated_at": "2026-12-03T15:46:51Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-02T23:23:02Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "id": "heaven-j1l",
+            "issue_type": "chore",
+            "metadata": {
+              "base_commit": "e5efa90333dc3ff483640b665793fdc9dfb5c9d1",
+              "estimate_minutes": 15,
+              "files": [
+                "notes/experiments-benchmarks.org"
+              ],
+              "lane": "afk"
+            },
+            "notes": "Prob-solver verification anchor from research (Claude conv 3c25ea53): prototype's prob command gave 0.874329 on the four-skill glued net, matching an independent hand calculation — use as a ready-made oracle when specifying/testing stochastic reachability. Also: retry-loop-without-budget detector (heaven-<see 3tt follow-ups>) predates the roadmap and is filed separately.\nDecomposed 2026-12-03 into child tickets: heaven-pzq (prob solver, 0.874329 oracle), heaven-v26 (extract), heaven-qzj (PNML export), heaven-2hp (DoctorCheck). Markdown authoring format line is PRUNED per design D14 (delivered by add-embedded-markdown-skill-format / heaven-ll0). Harness hook enforcement (replay as gate) = heaven-8l9 (gate command, tier T2). This umbrella closes when all children close.\nExperiment/benchmark suite defined: notes/experiments-benchmarks.org (E1-E6, B1-B4) from the catitas skill corpus; children heaven-nq4 (fixtures) + heaven-xes (harness) added to the graph.\nStage 2 broadening filed: heaven-syb (2A EDN contracts), heaven-6st (2B corpus acquisition), heaven-tm0 (2C register+T2 selection) — tiered T1/T2/T3 per notes/experiments-benchmarks.org.\nUMBRELLA (issue-review 2026-12-03): not independently schedulable — container for v0.2 children; bd-ready exposure is an artifact of having no blocking deps; do not claim. Closes when all children close.\nUMBRELLA — never pipeline-started on its own; no tdd-ro5 run. Closes last when all children close (plan dependency step 6). Children each carry their own PIPELINE note and run tdd-ro5 individually.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Roadmap v0.2: prob solver (stochastic reachability with declared p), extract (draft net from SKILL.md), PNML export, markdown authoring format, harness hook enforcement (replay as gate), genesis DoctorCheck integration (replaces doctor stub)",
+            "updated_at": "2026-12-03T15:47:05Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-23T02:31:04Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-12-23T02:31:04Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "heaven-945",
+                "issue_id": "heaven-vqc",
+                "metadata": "{}",
+                "type": "discovered-from"
+              }
+            ],
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "openspec 2.1.0 (the pinned version) rejects requirement 'The hypothesis follows the class-6 disclosure discipline': scenario 'Exit 6 alone, exit 3 with a violation' has no THEN step. openspec 1.15.0 accepted it.",
+            "id": "heaven-vqc",
+            "issue_type": "bug",
+            "metadata": {
+              "estimate_minutes": 15,
+              "lane": "afk"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 3,
+            "status": "open",
+            "title": "retry-loop-checker spec fails strict validation under openspec 2.1.0",
+            "updated_at": "2026-12-23T02:31:04Z"
+          }
+        ]
+      },
+      {
+        "name": "git",
+        "observed_at": "2026-12-23T02:31:58.198792658+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "ahead": 1,
+          "behind": 0,
+          "branch": "main",
+          "dirty_files": 33,
+          "upstream_detail": null
+        }
+      },
+      {
+        "name": "openspec",
+        "observed_at": "2026-12-23T02:31:58.379889827+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "active_changes": 2,
+          "changes": [
+            {
+              "completedTasks": 2,
+              "lastModified": "2026-12-22T00:55:53.137Z",
+              "name": "add-pnml-export",
+              "status": "in-progress",
+              "totalTasks": 5
+            },
+            {
+              "completedTasks": 5,
+              "lastModified": "2026-12-22T00:55:41.444Z",
+              "name": "add-embedded-markdown-skill-format",
+              "status": "in-progress",
+              "totalTasks": 26
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

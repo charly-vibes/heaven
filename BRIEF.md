@@ -10,7 +10,21 @@ none
 
 ## In flight
 
-none
+- heaven-193 — Decide podras purpose, focus and roadmap (status: open; priority: 2; age: 0d)
+- heaven-2hp — v0.2: genesis DoctorCheck integration (replace doctor stub) (status: in_progress; priority: 2; age: 20d)
+- heaven-41o — Refactor reach.rs + replay.rs to pretender limits (kernel files) (status: open; priority: 2; age: 20d)
+- heaven-8fc — kernel v0.2: findings surfaced by wave-1 test/fixture work (status: open; priority: 2; age: 20d)
+- heaven-8l9 — v0.2: add-net-gate-command — stateless Petri-net gate (rule-of-5-revised proposal) (status: open; priority: 2; age: 20d)
+- heaven-945 — Fleet standard conformance: docs site, record, brief, release pipeline (status: in_progress; priority: 2; age: 0d)
+- heaven-945.3 — Record: kaya capture, publish, verify and lag gates, record.yml (status: in_progress; priority: 2; age: 0d)
+- heaven-cri — Format: account for sketch tables Invariants/Effects/Evidence dropped from v1 table set (status: open; priority: 2; age: 20d)
+- heaven-j1l — Roadmap v0.2: prob solver (stochastic reachability with declared p), extract (draft net from SKILL.md), PNML export, markdown authoring format, harness hook enforcement (replay as gate), genesis DoctorCheck integration (replaces doctor stub) (status: open; priority: 2; age: 21d)
+- heaven-jru — Human output prints a Rust debug dump (status: open; priority: 2; age: 0d)
+- heaven-lnm — Verify MCP 2026-07-28 spec claims + provider free-plan matrix, then draft heaven-mcp openspec proposal (status: open; priority: 2; age: 20d)
+- heaven-qzj — v0.2: PNML export — NetDoc to Petri Net Markup Language (status: in_progress; priority: 2; age: 20d)
+- heaven-sjx — Implement heaven lint, heaven compile and SKILL.md input (status: open; priority: 2; age: 0d)
+- heaven-v26 — v0.2: extract — draft net from SKILL.md (status: open; priority: 2; age: 20d)
+- heaven-vqc — retry-loop-checker spec fails strict validation under openspec 2.1.0 (status: open; priority: 3; age: 0d)
 
 ## Blocked / waiting
 
@@ -18,7 +32,12 @@ none
 
 ## Next / ready
 
-none
+- heaven-193 — Decide podras purpose, focus and roadmap (status: open; priority: 2; age: 0d)
+- heaven-41o — Refactor reach.rs + replay.rs to pretender limits (kernel files) (status: open; priority: 2; age: 20d)
+- heaven-8fc — kernel v0.2: findings surfaced by wave-1 test/fixture work (status: open; priority: 2; age: 20d)
+- heaven-8l9 — v0.2: add-net-gate-command — stateless Petri-net gate (rule-of-5-revised proposal) (status: open; priority: 2; age: 20d)
+- heaven-cri — Format: account for sketch tables Invariants/Effects/Evidence dropped from v1 table set (status: open; priority: 2; age: 20d)
+(6 more omitted)
 
 ## Parked
 
@@ -30,27 +49,29 @@ none
 
 ## Recent
 
-- 4124ef3d121be0904e06ebb4ebdb9fb059a424b8 chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape (2026-12-15T18:45:54Z)
-- fe88e8b357c9a6a2d5094803d52849923f68a696 chore: bump ddl to 0.14.3 and guard the bootstrap against rust-cache shadowing (2026-12-15T15:22:38Z)
-- c20a9bf98738e4f95f7d3814af36d829a8923c23 chore: declare the tool environment and convert CI to the lock (DDL-5f0m) (2026-12-15T14:34:45Z)
-- 1978d83ffdb5f29badff1d76f9f6e4d0a13e3c6a chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11) (2026-12-12T14:19:57Z)
-- 6b855ba69f6065b9e9bdeb221cad9d3d89c5b8c6 chore(kaya): compile research record (orientation research-map + handoff) (2026-12-04T00:14:43Z)
-(51 more omitted)
+- 98f6b1148d1934cb035fb2d3eb13d3a7800c433a fix(reach): GateViolation witness names the violating transition (2026-12-22T20:42:24Z)
+- 0a1a34f10672914cde0296f887bfd5e6f7dfdac7 build: exclude agent tooling, CI, and dev-gate files from the published crate (2026-12-22T20:22:34Z)
+- db8052e7671a59ba85aa8adf83c90df2e4e34f21 chore(release): 0.2.0 (2026-12-22T20:12:13Z)
+- 43ae825cf187ff710801032cda7cb6769eeea836 chore(spec): archive the five base changes and the seven review-fix changes; deployed specs validate strict (2026-12-22T01:13:39Z)
+- 069d56bfb568718b97474d6ea781f9b3526c86d4 docs+spec: README/CHANGELOG for review fixes; contract flags for every scenario; reconcile tasks.md (2026-12-22T01:06:48Z)
+(66 more omitted)
 
 ## Health + confidence
 
-Health: **unknown** — basis: none — owner: none — reason: none
+Health: **amber** — basis: signals — owner: none — reason: orphan_commits: 17 commits in the 14-day window link no tracker id or open work-item path: 0114b940bb4a16ee49e7dd6d9de9ca8c466d2f73 (chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape); 069d56bfb568718b97474d6ea781f9b3526c86d4 (docs+spec: README/CHANGELOG for review fixes; contract flags for every scenario; reconcile tasks.md); 0a1a34f10672914cde0296f887bfd5e6f7dfdac7 (build: exclude agent tooling, CI, and dev-gate files from the published crate); 14613cbf8ef3200524c9784085a5929c564aee5b (chore: micro-pass - bajan 0.4.2, ddl 0.15.1 bootstrap, wai relocation symlink); 1978d83ffdb5f29badff1d76f9f6e4d0a13e3c6a (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); 1fa259fd9aa2cc8f8f9d484530c047ff93aff131 (fix: wave 4 — corpus audits, diagram --format pnml, skill-format feature gate); 27fa6645b1017ec8d0e3b60a3789b2b005cf2c58 (fix: wave 1 — shared semantics module, parse-time invariants, diagram quoting, doctor BEADS_DIR); 43ae825cf187ff710801032cda7cb6769eeea836 (chore(spec): archive the five base changes and the seven review-fix changes; deployed specs validate strict); 6e9db418fbe980f7f32e6aff152d5f08cc927b83 (fix: wave 2 — explore each state once, failed prob attempts, checked-net loader, merge provenance); 870969c8b842efbed396f3cd7bf2c1a2ec293ab3 (docs(openspec): propose fixes for the 2026-12-21 architecture review); 98f6b1148d1934cb035fb2d3eb13d3a7800c433a (fix(reach): GateViolation witness names the violating transition); c20a9bf98738e4f95f7d3814af36d829a8923c23 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); d0c4437e6019cc63270943a1de50f10df8428e1e (chore: micro-pass follow-up - add .wai symlink for released wai); d86fddc7b42073053ab6e882f74658dbc0bf7f06 (fix: wave 3 — ceiling-deadlock, parent-pointer witnesses, replay gate, --fail-on-unknown); db8052e7671a59ba85aa8adf83c90df2e4e34f21 (chore(release): 0.2.0); f294ee99892eb3a2f4e107c54a9aa178943e2893 (chore(beads): anchor review tickets and apply issue-review fixes); fe88e8b357c9a6a2d5094803d52849923f68a696 (chore: bump ddl to 0.14.3 and guard the bootstrap against rust-cache shadowing); spec_change_without_bead: openspec changes link no tracker id: `add-embedded-markdown-skill-format` changed 1 days ago, `add-pnml-export` changed 1 days ago
+- signal: orphan commits — 17 commits in the 14-day window link no tracker id or open work-item path: 0114b940bb4a16ee49e7dd6d9de9ca8c466d2f73 (chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape); 069d56bfb568718b97474d6ea781f9b3526c86d4 (docs+spec: README/CHANGELOG for review fixes; contract flags for every scenario; reconcile tasks.md); 0a1a34f10672914cde0296f887bfd5e6f7dfdac7 (build: exclude agent tooling, CI, and dev-gate files from the published crate); 14613cbf8ef3200524c9784085a5929c564aee5b (chore: micro-pass - bajan 0.4.2, ddl 0.15.1 bootstrap, wai relocation symlink); 1978d83ffdb5f29badff1d76f9f6e4d0a13e3c6a (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); 1fa259fd9aa2cc8f8f9d484530c047ff93aff131 (fix: wave 4 — corpus audits, diagram --format pnml, skill-format feature gate); 27fa6645b1017ec8d0e3b60a3789b2b005cf2c58 (fix: wave 1 — shared semantics module, parse-time invariants, diagram quoting, doctor BEADS_DIR); 43ae825cf187ff710801032cda7cb6769eeea836 (chore(spec): archive the five base changes and the seven review-fix changes; deployed specs validate strict); 6e9db418fbe980f7f32e6aff152d5f08cc927b83 (fix: wave 2 — explore each state once, failed prob attempts, checked-net loader, merge provenance); 870969c8b842efbed396f3cd7bf2c1a2ec293ab3 (docs(openspec): propose fixes for the 2026-12-21 architecture review); 98f6b1148d1934cb035fb2d3eb13d3a7800c433a (fix(reach): GateViolation witness names the violating transition); c20a9bf98738e4f95f7d3814af36d829a8923c23 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); d0c4437e6019cc63270943a1de50f10df8428e1e (chore: micro-pass follow-up - add .wai symlink for released wai); d86fddc7b42073053ab6e882f74658dbc0bf7f06 (fix: wave 3 — ceiling-deadlock, parent-pointer witnesses, replay gate, --fail-on-unknown); db8052e7671a59ba85aa8adf83c90df2e4e34f21 (chore(release): 0.2.0); f294ee99892eb3a2f4e107c54a9aa178943e2893 (chore(beads): anchor review tickets and apply issue-review fixes); fe88e8b357c9a6a2d5094803d52849923f68a696 (chore: bump ddl to 0.14.3 and guard the bootstrap against rust-cache shadowing)
+- signal: spec change without bead — openspec changes link no tracker id: `add-embedded-markdown-skill-format` changed 1 days ago, `add-pnml-export` changed 1 days ago
 
 ## Sources & freshness
 
 | source | status | observed_at | staleness | detail |
 | --- | --- | --- | --- | --- |
-| beads | missing | none | unknown | .beads/issues.jsonl does not exist |
-| git | present | 2026-12-15T18:45:54Z | fresh | none |
-| openspec | present | 2026-12-03T20:20:22Z | fresh | none |
-| whisper | present | 2026-12-03T15:17:06Z | fresh | none |
-| curation | missing | none | unknown | .podras/curation.toml does not exist |
+| beads | present | 2026-12-23T02:31:57Z | fresh | none |
+| git | present | 2026-12-22T20:42:24Z | fresh | none |
+| openspec | present | 2026-12-22T01:13:39Z | fresh | none |
+| whisper | present | 2026-12-23T02:17:57Z | fresh | none |
+| curation | present | 2026-12-23T02:26:00Z | fresh | none |
 
-Curation: updated_at none; confirmed_at none.
+Curation: updated_at 2026-12-23T02:26:00Z; confirmed_at none.
 
-Freshness: generated_at 2026-12-15T18:46:03Z; per-source observed_at and staleness are listed above.
+Freshness: generated_at 2026-12-23T02:31:57Z; per-source observed_at and staleness are listed above.

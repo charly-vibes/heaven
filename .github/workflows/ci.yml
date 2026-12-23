@@ -12,12 +12,16 @@ concurrency:
 
 jobs:
   ci:
+    name: Test & Build
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The record-lag gate counts commits since the last capture.
+          fetch-depth: 0
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -63,6 +67,12 @@ jobs:
           done
           echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
 
+      - name: Run record gates (warn on pull requests, fail on main)
+        run: |
+          mode=warn
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then mode=fail; fi
+          just record-check "$mode"
+
       # Same commands as local: just ci = fmt + clippy -D warnings + test + pretender
       - name: Full gate pipeline
         run: just ci
@@ -71,3 +81,7 @@ jobs:
         run: |
           spk lint openspec/specs || test $? -eq 2
           ah check
+
+      # Last, so a push that also changes the docs gives the deploy time to land.
+      - name: Smoke live Pages URL
+        run: curl -fsS --max-time 10 --retry 2 https://charly-vibes.github.io/heaven/ >/dev/null

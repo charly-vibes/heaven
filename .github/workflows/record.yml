@@ -1,0 +1,105 @@
+# Record workflow — capture a scheduled snapshot on main
+#
+# Runs nightly (and on demand) on main only: observe the wai artifact tree and
+# recent commits, rebuild the research and publication products, and commit the
+# snapshot deliberately. Capture never runs in a pre-commit hook or on a pull
+# request; kaya evaluates no thresholds here.
+#
+# Deliberately NOT triggered on push: a capture derived from push N collides
+# with local commits landing while the run executes. The nightly snapshot
+# already covers pushed state; dispatch runs the capture whenever an immediate
+# one is wanted.
+
+name: Record
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: record
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
+    name: Capture record snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Install just
+        uses: extractions/setup-just@dd310ad5a97d8e7b41793f8ef055398d51ad4de6 # v2.0.0
+
+      - name: Bootstrap ddl (pinned release, checksum-verified)
+        run: |
+          tmp=$(mktemp -d)
+          cd "$tmp"
+          # sha256sum -c checks the checksums.txt entry against the file
+          # NAME, so download under the published names.
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.15.1/ddl_0.15.1_linux_amd64.tar.gz
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.15.1/checksums.txt
+          grep 'linux_amd64' checksums.txt | sha256sum -c -
+          tar -xzf ddl_0.15.1_linux_amd64.tar.gz
+          # rust-cache restores stale cargo-installed ddl binaries that
+          # would shadow the bootstrapped release — remove any first.
+          rm -f "$HOME/.cargo/bin/ddl"
+          sudo mv ddl /usr/local/bin/ddl
+
+      - name: Install kaya (version locked in .ddl/tools.lock)
+        run: |
+          ddl sync --locked
+          ddl install kaya
+          # The install stamps the tracked manifest, and record-capture skips
+          # a dirty tree.
+          git checkout -- .ddl/manifest.json
+          echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
+
+      - name: Configure git
+        run: |
+          git config user.name "heaven record"
+          git config user.email "record@heaven.invalid"
+
+      - name: Capture and compile
+        run: just record-capture
+
+      # Rebase-conflict recovery (a capture commit collides with concurrently
+      # landed ledger/projection edits — kaya's pattern hit this twice):
+      #   1. `git rebase --abort` locally, or rerun the failed step with
+      #      `git pull --rebase origin main` from a clean checkout.
+      #   2. Regenerate from the remote state instead of hand-merging:
+      #      `git checkout origin/main -- .kaya docs/research docs/public`
+      #      then `just record-capture` and commit the fresh snapshot.
+      #   3. Push. Never hand-edit the generated projections.
+      - name: Commit the snapshot
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "record is current; nothing to commit"
+            exit 0
+          fi
+          git commit -m "chore(record): capture scheduled snapshot"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            if [ -d .git/rebase-merge ]; then
+              echo "snapshot push abandoned: rebase conflict — resolve manually" >&2
+              exit 1
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              sleep $((attempt * 5))
+            fi
+          done
+          echo "snapshot push failed after 5 attempts" >&2
+          exit 1

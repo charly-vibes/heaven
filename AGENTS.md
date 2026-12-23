@@ -1,3 +1,34 @@
+# heaven
+
+heaven lets agent-harness authors and skill maintainers gate consequential agent
+effects behind explicit process contracts. Each skill is a typed Petri net with
+`det`, `prob` and `sem` transitions; `check` proves facts about it by bounded
+exploration, and `replay` validates live behavior against it.
+
+- The CLI is built on [genesis-vibes](https://github.com/charly-vibes/genesis):
+  JSON envelope (`Output::emit`), `CliFormat`, `--version --json` pre-parse.
+- Run `just ci` before committing, and `just docs` after changing anything in
+  `docs/`, `examples/` or `openspec/specs/`.
+- `examples/` is quoted by the book and checked by `tests/examples.rs`; change
+  them together.
+- `docs/research/`, `docs/public/` and `.kaya/ledger.jsonl` are written by
+  `just record-capture`; never edit them by hand.
+
+<!-- PODRAS:START -->
+## podras
+
+- Run `podras brief --json` first; it is the machine-readable status contract.
+- Check freshness before inference: stale or missing sources are warnings, not facts.
+- Beads owns issue lifecycle; focus is intent, not permission.
+- Never silently change focus or unpark an item; ask the human and use the verbs.
+- Never hand-edit committed renders; regenerate them with `podras brief --write`.
+- Roadmap `later`/`shaping`/`deferred` items are not requirements; no-gos are hard constraints.
+- Never edit `.podras/roadmap.toml`; admission, deferral and kill are human decisions.
+- `.podras/capabilities.toml` is a human decision record; agents read the lens, never edit it.
+
+<!-- provenance: generator=podras version=0.5.1 source=PODRAS sha=5365ef86 -->
+<!-- PODRAS:END -->
+
 <!-- WAI:START --># Workflow Tools
 
 This project uses **wai** to track the *why* behind decisions — research,
@@ -139,98 +170,8 @@ Write specs so `spk lint` passes; embedded format revision: specodelic.md Revisi
 Refresh this block after upgrading: `spk init --force`.
 <!-- SPECODELIC:END -->
 
-<!-- BEADS:START -->
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal -->
 
-## Primary Objective
 
-**heaven** will enable **agent-harness authors and skill maintainers** to
-**gate consequential agent effects behind explicit process contracts** by
-**describing each skill as a typed Petri net with `det`/`prob`/`sem`
-transitions, proving structural facts with bounded exploration, and
-validating live behavior with `replay`** — compared to **the pre-heaven
-baseline of skills as prose an agent is merely expected to follow**.
-
-## Beads Issue Tracker
-
-This project uses **bd (beads)** for issue tracking. Run `bd prime` for full
-workflow context and commands.
-
-### Quick Reference
-
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>         # Complete work
-```
-
-### Rules
-
-- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
-- Run `bd prime` for detailed command reference and session close protocol
-- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
-- After any `bd` issue change: `bd export -o .beads/issues.jsonl && git add -f .beads/issues.jsonl && git commit`
-
-## Development
-
-- CLI built on [genesis-vibes](https://github.com/charly-vibes/genesis):
-  JSON envelope output (`Output::emit`), `CliFormat` (`--json`/`--human` with
-  TTY autodetect), `--version --json` pre-parse, error envelopes for agents.
-- Repo layout follows the dulce-de-leche tool pattern.
-- TDD via wai tdd-ro5 pipeline: RED → GREEN → REFACTOR → review → fixes → ship.
-
-<!-- END BEADS INTEGRATION -->
-<!-- BEADS:END -->
-<!-- DDL:START -->
-
-## dulce-de-leche (ddl v0.12.0)
-
-Orchestrator for the charly-vibes tool ecosystem. Run `ddl init` to
-install and configure all tools. Run `ddl status` for a health overview.
-
-Commands:
-- init     Bootstrap the toolset
-- install  Install a single tool
-- status   Show health overview
-- doctor   Run diagnostics
-- version  Show versions
-- upgrade  Update tools
-- migrate  Migrate configs
-- scope    Show active .ddl/
-
-<!-- DDL:END -->
-<!-- SESSION-PROTOCOL:START -->
-
-## Session-close protocol (every harness, every session)
-
-A work session is NOT complete when the edits are done — it is complete
-when the tracker and git reflect it. Close out with this ritual:
-
-1. File issues for remaining work: `bd create <title>` (bd owns issue
-   lifecycle; do not leave follow-ups in chat or TODO comments).
-2. Run the quality gates: `just ci` (tests/linters/build; red -> green
-   before you commit).
-3. Close finished work with evidence: `bd close <id> -r "<what shipped,
-   how verified>"`.
-4. Export the tracker (git is the sync mechanism; the global gitignore
-   excludes `.beads/`, hence the forced add):
-   `bd export -o .beads/issues.jsonl && git add -f .beads/issues.jsonl && git commit`
-5. `git pull --rebase` then `git push`. Work is NOT complete until the
-   push succeeds; never say "ready to push when you are" — push.
-6. `wai close` so the next session can resume cleanly.
-
-<!-- SESSION-PROTOCOL:END -->
-<!-- BEADS-SEMANTICS:START -->
-
-## Beads storage semantics
-
-- The live bd database is per-machine — it is never committed.
-- `.beads/issues.jsonl` is the committed export, an output of `bd export`.
-- Git is the sync mechanism: commit and pull/push the export like any
-  tracked file. There is no dolt remote and no `bd dolt push`/`bd dolt pull`.
-
-<!-- BEADS-SEMANTICS:END -->
 
 <!-- WAI:REFLECT:REF:START -->
 ## Accumulated Project Patterns
@@ -245,3 +186,60 @@ context before starting research or creating tickets.
 
 <!-- provenance: generator=wai version=0.13.0 source=WAI:REFLECT:REF sha=73879972 -->
 <!-- WAI:REFLECT:REF:END -->
+<!-- DDL:START -->
+## dulce-de-leche (ddl v0.15.1)
+
+Orchestrator for the charly-vibes tool ecosystem. Run `ddl init` to
+install and configure all tools. Run `ddl status` for a health overview.
+
+Commands:
+- init     Bootstrap the toolset
+- install  Install a single tool
+- status   Show health overview
+- doctor   Run diagnostics
+- version  Show versions
+- upgrade  Update tools
+- migrate  Migrate configs
+- scope    Show active .ddl/
+
+## Beads storage semantics
+
+- The live bd database is per-machine — it is never committed.
+- `.beads/issues.jsonl` is the committed export, an output of `bd export`.
+- Git is the sync mechanism: commit and pull/push the export like any
+  tracked file. There is no dolt remote and no `bd dolt push`/`bd dolt pull`.
+
+## Session-close protocol (every harness, every session)
+
+A work session is NOT complete when the edits are done — it is complete
+when the tracker and git reflect it. Close out with this ritual:
+
+1. File issues for remaining work: `bd create <title>` (bd owns issue
+   lifecycle; do not leave follow-ups in chat or TODO comments).
+2. Run the quality gates: `just ci` (tests/linters/build; red -> green
+   before you commit).
+3. Close finished work with evidence: `bd close <id> -r "<what shipped,
+   how verified>"`.
+4. Export the tracker (git is the sync mechanism; bd lives under
+   `.ddl/beads/`, which no global gitignore excludes):
+   `bd export -o .ddl/beads/issues.jsonl && git add .ddl/beads/issues.jsonl && git commit`
+5. `git pull --rebase` then `git push`. Work is NOT complete until the
+   push succeeds; never say "ready to push when you are" — push.
+6. `wai close` so the next session can resume cleanly.
+
+## bd
+
+- Tracker storage: the live bd database is per-machine and never committed; `.beads/issues.jsonl` is the committed export — commit and pull/push it like any tracked file; never merge stores by hand.
+- Session close exports the tracker:
+  `bd export -o .ddl/beads/issues.jsonl && git add .ddl/beads/issues.jsonl && git commit`
+
+## Guides
+
+Read a guide when its trigger applies:
+
+- Read when writing or validating behavioral scenarios and change bindings. — .ddl/agents/ah.md
+- Read before any tracker work: creating, updating, or exporting issues. — .ddl/agents/bd.md
+- Read at session start for the project brief, focus, and parked items. — .ddl/agents/podras.md
+- Read when writing or refactoring a Markdown spec. — .ddl/agents/specodelic.md
+
+<!-- DDL:END -->
