@@ -2,16 +2,16 @@
   "ok": true,
   "envelope_version": "0.1",
   "schema_version": "repo-status.v1",
-  "generated_at": "2026-12-23T02:31:58.379913573+00:00",
+  "generated_at": "2026-12-23T02:32:29.383608231+00:00",
   "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
   "data": {
     "feeds": [
       {
         "name": "podras",
-        "observed_at": "2026-12-23T02:31:57.522922310+00:00",
+        "observed_at": "2026-12-23T02:32:28.379478116+00:00",
         "staleness": "fresh",
         "payload": {
-          "cli_version": "0.5.1",
+          "cli_version": "0.5.0",
           "data": {
             "as_of": "2026-12-23",
             "blocked": [],
@@ -20,16 +20,16 @@
               "updated_at": "2026-12-23T02:26:00.014958227Z"
             },
             "focus": [],
-            "generated_at": "2026-12-23T02:31:57.448487334Z",
-            "head_sha": "98f6b1148d1934cb035fb2d3eb13d3a7800c433a",
+            "generated_at": "2026-12-23T02:32:28.281731452Z",
+            "head_sha": "a6e4503f3681ca2529659485b94d5f5ee3353bd1",
             "health": {
               "basis": "signals",
               "owner": null,
-              "reason": "orphan_commits: 17 commits in the 14-day window link no tracker id or open work-item path: 0114b940bb4a16ee49e7dd6d9de9ca8c466d2f73 (chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape); 069d56bfb568718b97474d6ea781f9b3526c86d4 (docs+spec: README/CHANGELOG for review fixes; contract flags for every scenario; reconcile tasks.md); 0a1a34f10672914cde0296f887bfd5e6f7dfdac7 (build: exclude agent tooling, CI, and dev-gate files from the published crate); 14613cbf8ef3200524c9784085a5929c564aee5b (chore: micro-pass - bajan 0.4.2, ddl 0.15.1 bootstrap, wai relocation symlink); 1978d83ffdb5f29badff1d76f9f6e4d0a13e3c6a (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); 1fa259fd9aa2cc8f8f9d484530c047ff93aff131 (fix: wave 4 — corpus audits, diagram --format pnml, skill-format feature gate); 27fa6645b1017ec8d0e3b60a3789b2b005cf2c58 (fix: wave 1 — shared semantics module, parse-time invariants, diagram quoting, doctor BEADS_DIR); 43ae825cf187ff710801032cda7cb6769eeea836 (chore(spec): archive the five base changes and the seven review-fix changes; deployed specs validate strict); 6e9db418fbe980f7f32e6aff152d5f08cc927b83 (fix: wave 2 — explore each state once, failed prob attempts, checked-net loader, merge provenance); 870969c8b842efbed396f3cd7bf2c1a2ec293ab3 (docs(openspec): propose fixes for the 2026-12-21 architecture review); 98f6b1148d1934cb035fb2d3eb13d3a7800c433a (fix(reach): GateViolation witness names the violating transition); c20a9bf98738e4f95f7d3814af36d829a8923c23 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); d0c4437e6019cc63270943a1de50f10df8428e1e (chore: micro-pass follow-up - add .wai symlink for released wai); d86fddc7b42073053ab6e882f74658dbc0bf7f06 (fix: wave 3 — ceiling-deadlock, parent-pointer witnesses, replay gate, --fail-on-unknown); db8052e7671a59ba85aa8adf83c90df2e4e34f21 (chore(release): 0.2.0); f294ee99892eb3a2f4e107c54a9aa178943e2893 (chore(beads): anchor review tickets and apply issue-review fixes); fe88e8b357c9a6a2d5094803d52849923f68a696 (chore: bump ddl to 0.14.3 and guard the bootstrap against rust-cache shadowing); spec_change_without_bead: openspec changes link no tracker id: `add-embedded-markdown-skill-format` changed 1 days ago, `add-pnml-export` changed 1 days ago",
+              "reason": "orphan_commits: 19 commits in the 14-day window link no tracker id or open work-item path: 0114b940bb4a16ee49e7dd6d9de9ca8c466d2f73 (chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape); 069d56bfb568718b97474d6ea781f9b3526c86d4 (docs+spec: README/CHANGELOG for review fixes; contract flags for every scenario; reconcile tasks.md); 0a1a34f10672914cde0296f887bfd5e6f7dfdac7 (build: exclude agent tooling, CI, and dev-gate files from the published crate); 14613cbf8ef3200524c9784085a5929c564aee5b (chore: micro-pass - bajan 0.4.2, ddl 0.15.1 bootstrap, wai relocation symlink); 1978d83ffdb5f29badff1d76f9f6e4d0a13e3c6a (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); 1fa259fd9aa2cc8f8f9d484530c047ff93aff131 (fix: wave 4 — corpus audits, diagram --format pnml, skill-format feature gate); 27fa6645b1017ec8d0e3b60a3789b2b005cf2c58 (fix: wave 1 — shared semantics module, parse-time invariants, diagram quoting, doctor BEADS_DIR); 43ae825cf187ff710801032cda7cb6769eeea836 (chore(spec): archive the five base changes and the seven review-fix changes; deployed specs validate strict); 6e9db418fbe980f7f32e6aff152d5f08cc927b83 (fix: wave 2 — explore each state once, failed prob attempts, checked-net loader, merge provenance); 76fe3ffb1cb16e7679b1b87829ae0087d22efdc7 (Merge pull request #1 from charly-vibes/feat/ddl-5f0m-env-rollout); 870969c8b842efbed396f3cd7bf2c1a2ec293ab3 (docs(openspec): propose fixes for the 2026-12-21 architecture review); 98f6b1148d1934cb035fb2d3eb13d3a7800c433a (fix(reach): GateViolation witness names the violating transition); 9c1de58699ff78b24eb1375ad6cf89f516b0c029 (Merge pull request #2 from charly-vibes/feat/fleet-pass-0.15.0); c20a9bf98738e4f95f7d3814af36d829a8923c23 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); d0c4437e6019cc63270943a1de50f10df8428e1e (chore: micro-pass follow-up - add .wai symlink for released wai); d86fddc7b42073053ab6e882f74658dbc0bf7f06 (fix: wave 3 — ceiling-deadlock, parent-pointer witnesses, replay gate, --fail-on-unknown); db8052e7671a59ba85aa8adf83c90df2e4e34f21 (chore(release): 0.2.0); f294ee99892eb3a2f4e107c54a9aa178943e2893 (chore(beads): anchor review tickets and apply issue-review fixes); fe88e8b357c9a6a2d5094803d52849923f68a696 (chore: bump ddl to 0.14.3 and guard the bootstrap against rust-cache shadowing); spec_change_without_bead: openspec changes link no tracker id: `add-embedded-markdown-skill-format` changed 1 days ago, `add-pnml-export` changed 1 days ago",
               "signals": [
                 {
                   "kind": "orphan_commits",
-                  "reason": "17 commits in the 14-day window link no tracker id or open work-item path: 0114b940bb4a16ee49e7dd6d9de9ca8c466d2f73 (chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape); 069d56bfb568718b97474d6ea781f9b3526c86d4 (docs+spec: README/CHANGELOG for review fixes; contract flags for every scenario; reconcile tasks.md); 0a1a34f10672914cde0296f887bfd5e6f7dfdac7 (build: exclude agent tooling, CI, and dev-gate files from the published crate); 14613cbf8ef3200524c9784085a5929c564aee5b (chore: micro-pass - bajan 0.4.2, ddl 0.15.1 bootstrap, wai relocation symlink); 1978d83ffdb5f29badff1d76f9f6e4d0a13e3c6a (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); 1fa259fd9aa2cc8f8f9d484530c047ff93aff131 (fix: wave 4 — corpus audits, diagram --format pnml, skill-format feature gate); 27fa6645b1017ec8d0e3b60a3789b2b005cf2c58 (fix: wave 1 — shared semantics module, parse-time invariants, diagram quoting, doctor BEADS_DIR); 43ae825cf187ff710801032cda7cb6769eeea836 (chore(spec): archive the five base changes and the seven review-fix changes; deployed specs validate strict); 6e9db418fbe980f7f32e6aff152d5f08cc927b83 (fix: wave 2 — explore each state once, failed prob attempts, checked-net loader, merge provenance); 870969c8b842efbed396f3cd7bf2c1a2ec293ab3 (docs(openspec): propose fixes for the 2026-12-21 architecture review); 98f6b1148d1934cb035fb2d3eb13d3a7800c433a (fix(reach): GateViolation witness names the violating transition); c20a9bf98738e4f95f7d3814af36d829a8923c23 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); d0c4437e6019cc63270943a1de50f10df8428e1e (chore: micro-pass follow-up - add .wai symlink for released wai); d86fddc7b42073053ab6e882f74658dbc0bf7f06 (fix: wave 3 — ceiling-deadlock, parent-pointer witnesses, replay gate, --fail-on-unknown); db8052e7671a59ba85aa8adf83c90df2e4e34f21 (chore(release): 0.2.0); f294ee99892eb3a2f4e107c54a9aa178943e2893 (chore(beads): anchor review tickets and apply issue-review fixes); fe88e8b357c9a6a2d5094803d52849923f68a696 (chore: bump ddl to 0.14.3 and guard the bootstrap against rust-cache shadowing)"
+                  "reason": "19 commits in the 14-day window link no tracker id or open work-item path: 0114b940bb4a16ee49e7dd6d9de9ca8c466d2f73 (chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape); 069d56bfb568718b97474d6ea781f9b3526c86d4 (docs+spec: README/CHANGELOG for review fixes; contract flags for every scenario; reconcile tasks.md); 0a1a34f10672914cde0296f887bfd5e6f7dfdac7 (build: exclude agent tooling, CI, and dev-gate files from the published crate); 14613cbf8ef3200524c9784085a5929c564aee5b (chore: micro-pass - bajan 0.4.2, ddl 0.15.1 bootstrap, wai relocation symlink); 1978d83ffdb5f29badff1d76f9f6e4d0a13e3c6a (chore(gates): arm EGRP gates via ddl init --gates (DDL-c0a9.11)); 1fa259fd9aa2cc8f8f9d484530c047ff93aff131 (fix: wave 4 — corpus audits, diagram --format pnml, skill-format feature gate); 27fa6645b1017ec8d0e3b60a3789b2b005cf2c58 (fix: wave 1 — shared semantics module, parse-time invariants, diagram quoting, doctor BEADS_DIR); 43ae825cf187ff710801032cda7cb6769eeea836 (chore(spec): archive the five base changes and the seven review-fix changes; deployed specs validate strict); 6e9db418fbe980f7f32e6aff152d5f08cc927b83 (fix: wave 2 — explore each state once, failed prob attempts, checked-net loader, merge provenance); 76fe3ffb1cb16e7679b1b87829ae0087d22efdc7 (Merge pull request #1 from charly-vibes/feat/ddl-5f0m-env-rollout); 870969c8b842efbed396f3cd7bf2c1a2ec293ab3 (docs(openspec): propose fixes for the 2026-12-21 architecture review); 98f6b1148d1934cb035fb2d3eb13d3a7800c433a (fix(reach): GateViolation witness names the violating transition); 9c1de58699ff78b24eb1375ad6cf89f516b0c029 (Merge pull request #2 from charly-vibes/feat/fleet-pass-0.15.0); c20a9bf98738e4f95f7d3814af36d829a8923c23 (chore: declare the tool environment and convert CI to the lock (DDL-5f0m)); d0c4437e6019cc63270943a1de50f10df8428e1e (chore: micro-pass follow-up - add .wai symlink for released wai); d86fddc7b42073053ab6e882f74658dbc0bf7f06 (fix: wave 3 — ceiling-deadlock, parent-pointer witnesses, replay gate, --fail-on-unknown); db8052e7671a59ba85aa8adf83c90df2e4e34f21 (chore(release): 0.2.0); f294ee99892eb3a2f4e107c54a9aa178943e2893 (chore(beads): anchor review tickets and apply issue-review fixes); fe88e8b357c9a6a2d5094803d52849923f68a696 (chore: bump ddl to 0.14.3 and guard the bootstrap against rust-cache shadowing)"
                 },
                 {
                   "kind": "spec_change_without_bead",
@@ -88,26 +88,6 @@
                 "reason": null,
                 "status": "open",
                 "title": "v0.2: add-net-gate-command — stateless Petri-net gate (rule-of-5-revised proposal)"
-              },
-              {
-                "age_days": 0,
-                "blocked_by": [],
-                "confirmed_at": null,
-                "id": "heaven-945",
-                "priority": 2,
-                "reason": null,
-                "status": "in_progress",
-                "title": "Fleet standard conformance: docs site, record, brief, release pipeline"
-              },
-              {
-                "age_days": 0,
-                "blocked_by": [],
-                "confirmed_at": null,
-                "id": "heaven-945.3",
-                "priority": 2,
-                "reason": null,
-                "status": "in_progress",
-                "title": "Record: kaya capture, publish, verify and lag gates, record.yml"
               },
               {
                 "age_days": 20,
@@ -247,6 +227,24 @@
             "purpose_lite": null,
             "recent": [
               {
+                "committed_at": "2026-12-23T02:32:26Z",
+                "outcome": null,
+                "sha": "a6e4503f3681ca2529659485b94d5f5ee3353bd1",
+                "subject": "docs: add the documentation site, skill migration guide and runnable examples (heaven-945.2)"
+              },
+              {
+                "committed_at": "2026-12-23T02:32:24Z",
+                "outcome": null,
+                "sha": "e79b5bf7f862b18eb4da532bfa22e03081617dc1",
+                "subject": "ci(release): build the five standard targets with checksums and provenance (heaven-945.4)"
+              },
+              {
+                "committed_at": "2026-12-23T02:32:14Z",
+                "outcome": null,
+                "sha": "a44fc5f2f034987288ca745d2d7cabd6475a0188",
+                "subject": "chore(ddl): wire fleet gates, kaya record and podras brief (heaven-945.1, heaven-945.3)"
+              },
+              {
                 "committed_at": "2026-12-22T20:42:24Z",
                 "outcome": null,
                 "sha": "98f6b1148d1934cb035fb2d3eb13d3a7800c433a",
@@ -257,40 +255,22 @@
                 "outcome": null,
                 "sha": "0a1a34f10672914cde0296f887bfd5e6f7dfdac7",
                 "subject": "build: exclude agent tooling, CI, and dev-gate files from the published crate"
-              },
-              {
-                "committed_at": "2026-12-22T20:12:13Z",
-                "outcome": null,
-                "sha": "db8052e7671a59ba85aa8adf83c90df2e4e34f21",
-                "subject": "chore(release): 0.2.0"
-              },
-              {
-                "committed_at": "2026-12-22T01:13:39Z",
-                "outcome": null,
-                "sha": "43ae825cf187ff710801032cda7cb6769eeea836",
-                "subject": "chore(spec): archive the five base changes and the seven review-fix changes; deployed specs validate strict"
-              },
-              {
-                "committed_at": "2026-12-22T01:06:48Z",
-                "outcome": null,
-                "sha": "069d56bfb568718b97474d6ea781f9b3526c86d4",
-                "subject": "docs+spec: README/CHANGELOG for review fixes; contract flags for every scenario; reconcile tasks.md"
               }
             ],
             "schema_version": "brief.v1",
-            "source_hash": "3c6cc561478e847f4d0b2bd02277e1b4f705568464575c63a39bb56e56ea4074",
+            "source_hash": "6257352a48e5a1cc15c03af6a05df290e16a40abf81266798fc0feeb2ef1e828",
             "sources": [
               {
                 "detail": null,
                 "name": "beads",
-                "observed_at": "2026-12-23T02:31:57Z",
+                "observed_at": "2026-12-23T02:32:27Z",
                 "staleness": "fresh",
                 "status": "present"
               },
               {
                 "detail": null,
                 "name": "git",
-                "observed_at": "2026-12-22T20:42:24Z",
+                "observed_at": "2026-12-23T02:32:26Z",
                 "staleness": "fresh",
                 "status": "present"
               },
@@ -320,7 +300,7 @@
               "applied": true,
               "omitted_counts": {
                 "next": 6,
-                "recent": 66
+                "recent": 69
               }
             },
             "warnings": []
@@ -339,7 +319,7 @@
       },
       {
         "name": "bd",
-        "observed_at": "2026-12-23T02:31:58.188011863+00:00",
+        "observed_at": "2026-12-23T02:32:29.143907707+00:00",
         "staleness": "fresh",
         "payload": [
           {
@@ -428,59 +408,6 @@
             "status": "open",
             "title": "Implement heaven lint, heaven compile and SKILL.md input",
             "updated_at": "2026-12-23T02:31:03Z"
-          },
-          {
-            "assignee": "charly vibes",
-            "comment_count": 0,
-            "created_at": "2026-12-23T02:25:56Z",
-            "created_by": "charly vibes",
-            "dependencies": [
-              {
-                "created_at": "2026-12-23T02:25:56Z",
-                "created_by": "charly vibes",
-                "depends_on_id": "heaven-945",
-                "issue_id": "heaven-945.3",
-                "metadata": "{}",
-                "type": "parent-child"
-              }
-            ],
-            "dependency_count": 0,
-            "dependent_count": 0,
-            "description": "Refresh the ledger, commit docs/public, wire just record-* recipes, CI gate and nightly capture.",
-            "heartbeat_at": "2026-12-23T02:25:57Z",
-            "id": "heaven-945.3",
-            "issue_type": "task",
-            "lease_expires_at": "2026-12-23T02:30:57Z",
-            "metadata": {
-              "estimate_minutes": 60,
-              "lane": "afk"
-            },
-            "owner": "charly.vibes@proton.me",
-            "parent": "heaven-945",
-            "priority": 2,
-            "started_at": "2026-12-23T02:25:57Z",
-            "status": "in_progress",
-            "title": "Record: kaya capture, publish, verify and lag gates, record.yml",
-            "updated_at": "2026-12-23T02:25:57Z"
-          },
-          {
-            "assignee": "charly vibes",
-            "comment_count": 0,
-            "created_at": "2026-12-23T02:25:54Z",
-            "created_by": "charly vibes",
-            "dependency_count": 0,
-            "dependent_count": 0,
-            "description": "Bring heaven to dulce-de-leche docs/standardization.md sections 1-7: ddl gates, kaya record, podras curation, mdBook on Pages, README front door, five-target release.",
-            "heartbeat_at": "2026-12-23T02:25:57Z",
-            "id": "heaven-945",
-            "issue_type": "epic",
-            "lease_expires_at": "2026-12-23T02:30:57Z",
-            "owner": "charly.vibes@proton.me",
-            "priority": 2,
-            "started_at": "2026-12-23T02:25:57Z",
-            "status": "in_progress",
-            "title": "Fleet standard conformance: docs site, record, brief, release pipeline",
-            "updated_at": "2026-12-23T02:25:57Z"
           },
           {
             "comment_count": 0,
@@ -851,19 +778,19 @@
       },
       {
         "name": "git",
-        "observed_at": "2026-12-23T02:31:58.198792658+00:00",
+        "observed_at": "2026-12-23T02:32:29.162052212+00:00",
         "staleness": "fresh",
         "payload": {
-          "ahead": 1,
+          "ahead": 4,
           "behind": 0,
           "branch": "main",
-          "dirty_files": 33,
+          "dirty_files": 5,
           "upstream_detail": null
         }
       },
       {
         "name": "openspec",
-        "observed_at": "2026-12-23T02:31:58.379889827+00:00",
+        "observed_at": "2026-12-23T02:32:29.383596358+00:00",
         "staleness": "fresh",
         "payload": {
           "active_changes": 2,
