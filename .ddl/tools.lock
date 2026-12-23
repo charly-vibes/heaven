@@ -99,6 +99,8 @@ source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.2/kaya_0.4
 
 [tools.kaya.targets.linux-amd64]
 source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.2/kaya_0.4.2_linux_amd64.tar.gz"
+sha256 = "8a5970a9fe1b9ee68f821061138bc4992a9638ccfcd740842a59b1b05caf9356"
+provenance = "machine-verified"
 
 [tools.kaya.targets.linux-arm64]
 source = "https://github.com/charly-vibes/kaya/releases/download/v0.4.2/kaya_0.4.2_linux_arm64.tar.gz"
