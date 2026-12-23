@@ -1,0 +1,9 @@
+id = "a-failing-run-mints-nothing"
+description = "a-failing-run-mints-nothing: a_failing_run_mints_nothing"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_failing_run_mints_nothing", timeout_seconds = 60 }]

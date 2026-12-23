@@ -1,0 +1,9 @@
+id = "the-session-log-replays-clean"
+description = "the-session-log-replays-clean: the_session_log_replays_clean"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "the_session_log_replays_clean", timeout_seconds = 60 }]

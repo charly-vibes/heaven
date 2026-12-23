@@ -1,0 +1,9 @@
+id = "a-piped-or-chained-run-mints-nothing"
+description = "a-piped-or-chained-run-mints-nothing: a_piped_or_chained_run_mints_nothing"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_piped_or_chained_run_mints_nothing", timeout_seconds = 60 }]

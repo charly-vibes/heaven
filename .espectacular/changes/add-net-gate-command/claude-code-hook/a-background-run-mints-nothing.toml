@@ -1,0 +1,9 @@
+id = "a-background-run-mints-nothing"
+description = "a-background-run-mints-nothing: a_background_run_mints_nothing"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_background_run_mints_nothing", timeout_seconds = 60 }]

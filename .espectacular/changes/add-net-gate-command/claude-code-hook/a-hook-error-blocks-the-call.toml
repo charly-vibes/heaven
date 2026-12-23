@@ -1,0 +1,9 @@
+id = "a-hook-error-blocks-the-call"
+description = "a-hook-error-blocks-the-call: a_hook_error_blocks_the_call"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_hook_error_blocks_the_call", timeout_seconds = 60 }]

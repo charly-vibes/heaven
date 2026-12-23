@@ -1,0 +1,9 @@
+id = "a-commit-that-changed-files-is-reported"
+description = "a-commit-that-changed-files-is-reported: a_commit_that_changed_files_is_reported"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_commit_that_changed_files_is_reported", timeout_seconds = 60 }]

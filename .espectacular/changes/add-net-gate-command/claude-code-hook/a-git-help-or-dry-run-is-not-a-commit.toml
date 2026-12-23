@@ -1,0 +1,9 @@
+id = "a-git-help-or-dry-run-is-not-a-commit"
+description = "a_git_help_or_dry_run_is_not_a_commit: a_git_help_or_dry_run_is_not_a_commit"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_git_help_or_dry_run_is_not_a_commit", timeout_seconds = 60 }]

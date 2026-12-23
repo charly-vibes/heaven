@@ -1,0 +1,9 @@
+id = "evidence-that-cannot-go-stale-is-a-binding-error"
+description = "evidence-that-cannot-go-stale-is-a-binding-error: evidence_that_cannot_go_stale_is_a_binding_error"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "evidence_that_cannot_go_stale_is_a_binding_error", timeout_seconds = 60 }]

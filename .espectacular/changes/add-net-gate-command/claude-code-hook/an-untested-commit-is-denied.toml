@@ -1,0 +1,9 @@
+id = "an-untested-commit-is-denied"
+description = "an-untested-commit-is-denied: an_untested_commit_is_denied"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "an_untested_commit_is_denied", timeout_seconds = 60 }]

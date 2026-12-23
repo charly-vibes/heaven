@@ -1,0 +1,9 @@
+id = "pre-allows-an-enabled-det-step"
+description = "pre-allows-an-enabled-det-step: pre_allows_an_enabled_det_step"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "pre_allows_an_enabled_det_step", timeout_seconds = 60 }]

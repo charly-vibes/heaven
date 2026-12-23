@@ -1,0 +1,9 @@
+id = "a-net-that-fails-static-checks-halts-the-gate"
+description = "a-net-that-fails-static-checks-halts-the-gate: a_net_that_fails_static_checks_halts_the_gate"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_net_that_fails_static_checks_halts_the_gate", timeout_seconds = 60 }]

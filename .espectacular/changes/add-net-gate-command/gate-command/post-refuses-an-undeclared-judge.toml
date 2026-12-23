@@ -1,0 +1,9 @@
+id = "post-refuses-an-undeclared-judge"
+description = "post-refuses-an-undeclared-judge: post_refuses_an_undeclared_judge"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "post_refuses_an_undeclared_judge", timeout_seconds = 60 }]

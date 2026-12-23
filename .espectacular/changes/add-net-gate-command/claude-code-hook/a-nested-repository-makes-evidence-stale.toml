@@ -1,0 +1,9 @@
+id = "a-nested-repository-makes-evidence-stale"
+description = "a_nested_repository_makes_evidence_stale: a_nested_repository_makes_evidence_stale"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_nested_repository_makes_evidence_stale", timeout_seconds = 60 }]

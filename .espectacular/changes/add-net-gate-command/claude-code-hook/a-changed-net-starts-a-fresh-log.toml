@@ -1,0 +1,9 @@
+id = "a-changed-net-starts-a-fresh-log"
+description = "a_changed_net_starts_a_fresh_log: a_changed_net_starts_a_fresh_log"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_changed_net_starts_a_fresh_log", timeout_seconds = 60 }]

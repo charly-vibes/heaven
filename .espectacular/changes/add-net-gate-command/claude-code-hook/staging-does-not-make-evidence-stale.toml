@@ -1,0 +1,9 @@
+id = "staging-does-not-make-evidence-stale"
+description = "staging-does-not-make-evidence-stale: staging_does_not_make_evidence_stale"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "staging_does_not_make_evidence_stale", timeout_seconds = 60 }]

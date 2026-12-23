@@ -1,0 +1,9 @@
+id = "unbound-commands-are-ignored"
+description = "unbound-commands-are-ignored: unbound_commands_are_ignored"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "unbound_commands_are_ignored", timeout_seconds = 60 }]

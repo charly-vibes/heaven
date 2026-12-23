@@ -1,0 +1,9 @@
+id = "a-tested-commit-passes-silently"
+description = "a-tested-commit-passes-silently: a_tested_commit_passes_silently"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_tested_commit_passes_silently", timeout_seconds = 60 }]

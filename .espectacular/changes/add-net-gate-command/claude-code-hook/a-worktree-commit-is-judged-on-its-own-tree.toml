@@ -1,0 +1,9 @@
+id = "a-worktree-commit-is-judged-on-its-own-tree"
+description = "a_worktree_commit_is_judged_on_its_own_tree: a_worktree_commit_is_judged_on_its_own_tree"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_worktree_commit_is_judged_on_its_own_tree", timeout_seconds = 60 }]

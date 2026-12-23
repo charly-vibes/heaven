@@ -1,0 +1,9 @@
+id = "post-refuses-a-wrong-exit-code"
+description = "post-refuses-a-wrong-exit-code: post_refuses_a_wrong_exit_code"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "post_refuses_a_wrong_exit_code", timeout_seconds = 60 }]

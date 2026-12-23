@@ -1,0 +1,9 @@
+id = "audit-records-without-blocking"
+description = "audit-records-without-blocking: audit_records_without_blocking"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "audit_records_without_blocking", timeout_seconds = 60 }]

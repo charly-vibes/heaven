@@ -1,0 +1,9 @@
+id = "an-unresolved-outcome-does-not-halt-the-gate"
+description = "an-unresolved-outcome-does-not-halt-the-gate: an_unresolved_outcome_does_not_halt_the_gate"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "an_unresolved_outcome_does_not_halt_the_gate", timeout_seconds = 60 }]

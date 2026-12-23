@@ -1,0 +1,9 @@
+id = "a-torn-last-line-is-recovered"
+description = "a_torn_last_line_is_recovered: a_torn_last_line_is_recovered"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_torn_last_line_is_recovered", timeout_seconds = 60 }]

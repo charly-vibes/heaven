@@ -1,0 +1,9 @@
+id = "an-edit-after-the-tests-blocks-the-commit"
+description = "an-edit-after-the-tests-blocks-the-commit: an_edit_after_the_tests_blocks_the_commit"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "an_edit_after_the_tests_blocks_the_commit", timeout_seconds = 60 }]
