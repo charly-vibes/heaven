@@ -13,6 +13,8 @@ The net covers one path through it, sending a request.
 {{#include ../../../tests/fixtures/skills/canonical/claude-api.toml}}
 ```
 
+![The claude-api net](../diagrams/claude-api.svg)
+
 | In the net | Why |
 |---|---|
 | `credentials`, an evidence place | The skill's authentication section says to resolve credentials with a command, not by assumption |

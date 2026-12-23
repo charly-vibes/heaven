@@ -72,8 +72,22 @@ docs-src:
     - **Built from:** ${ref} @ ${sha::7}
     EOF
 
-# Build the book with the published record, then check every relative link
+# Render the documented nets to SVG, then build the book and check its links
 docs: docs-src
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cargo build -q
+    mkdir -p docs/src/diagrams
+    for net in examples/commit-gate.toml examples/verification.toml \
+        examples/timeout-reconcile.toml \
+        tests/fixtures/skills/canonical/claude-api.toml; do
+        name=$(basename "$net" .toml)
+        ./target/debug/heaven diagram "$net" --format dot | dot -Tsvg \
+            | sed -e 's/fill="black"/fill="currentColor"/g' \
+                  -e 's/stroke="black"/stroke="currentColor"/g' \
+                  -e 's/fill="white"/fill="none"/g' \
+            > "docs/src/diagrams/$name.svg"
+    done
     mdbook build
     python3 scripts/build-publications.py
     cp llms.txt llm.txt book/

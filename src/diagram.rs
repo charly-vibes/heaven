@@ -65,6 +65,26 @@ fn mermaid_label(s: &str) -> String {
     format!("\"{}\"", s.replace('"', "#quot;"))
 }
 
+/// A mermaid node id: alphanumerics and underscores only, so any legal
+/// declared name maps to one; a leading digit gets an underscore.
+fn mermaid_id(s: &str) -> String {
+    let id: String = s
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || c == '_' {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    if id.starts_with(|c: char| c.is_ascii_digit()) {
+        format!("_{id}")
+    } else {
+        id
+    }
+}
+
 /// One mermaid place node: `(((..)))` for evidence, `((..))` otherwise.
 fn mermaid_place(id: &str, name: &str, evidence: bool) -> String {
     let label = mermaid_label(name);
@@ -75,13 +95,31 @@ fn mermaid_place(id: &str, name: &str, evidence: bool) -> String {
     }
 }
 
-/// Generated node ids for every place: declared places first, then places
+/// An id unique against `used`: the sanitized name, or the name with a
+/// numeric suffix once taken.
+fn fresh_id(base: String, used: &mut Vec<String>) -> String {
+    let mut id = base.clone();
+    let mut n = 1;
+    while used.iter().any(|seen| seen == &id) {
+        id = format!("{base}_{n}");
+        n += 1;
+    }
+    used.push(id.clone());
+    id
+}
+
+/// Name-derived ids for every place: declared places first, then places
 /// named only by arcs (dangling nets still render).
 fn mermaid_places<'a>(out: &mut String, doc: &'a NetDoc) -> BTreeMap<&'a str, String> {
     let mut ids: BTreeMap<&str, String> = BTreeMap::new();
+    let mut used: Vec<String> = Vec::new();
+    let mut place_of = |name: &str, out: &mut String, evidence: bool| {
+        let id = fresh_id(mermaid_id(name), &mut used);
+        out.push_str(&mermaid_place(&id, name, evidence));
+        id
+    };
     for (name, place) in &doc.place {
-        let id = format!("p{}", ids.len());
-        out.push_str(&mermaid_place(&id, name, place.evidence));
+        let id = place_of(name, out, place.evidence);
         ids.insert(name, id);
     }
     let arcs = doc
@@ -89,12 +127,10 @@ fn mermaid_places<'a>(out: &mut String, doc: &'a NetDoc) -> BTreeMap<&'a str, St
         .values()
         .flat_map(|t| t.from.iter().chain(&t.to));
     for p in arcs {
-        if ids.contains_key(p.as_str()) {
-            continue;
+        if !ids.contains_key(p.as_str()) {
+            let id = place_of(p, out, false);
+            ids.insert(p, id);
         }
-        let id = format!("p{}", ids.len());
-        out.push_str(&mermaid_place(&id, p, false));
-        ids.insert(p, id);
     }
     ids
 }
@@ -102,27 +138,40 @@ fn mermaid_places<'a>(out: &mut String, doc: &'a NetDoc) -> BTreeMap<&'a str, St
 /// One mermaid transition node plus its input and output arcs.
 fn mermaid_transition(
     out: &mut String,
-    (n, (name, t)): (usize, (&String, &Transition)),
+    (name, t): (&String, &Transition),
     ids: &BTreeMap<&str, String>,
 ) {
-    let _ = writeln!(out, "  t{n}[{}]", mermaid_label(name));
+    let _ = writeln!(out, "  {}[{}]", mermaid_id(name), mermaid_label(name));
     for p in &t.from {
-        let _ = writeln!(out, "  {} --> t{n}", ids[p.as_str()]);
+        let _ = writeln!(out, "  {} --> {}", ids[p.as_str()], mermaid_id(name));
     }
     for p in &t.to {
-        let _ = writeln!(out, "  t{n} --> {}", ids[p.as_str()]);
+        let _ = writeln!(out, "  {} --> {}", mermaid_id(name), ids[p.as_str()]);
     }
 }
 
 /// Mermaid flowchart preview (not a complete net representation).
-/// Node ids are generated (`p<n>` places, `t<n>` transitions); labels carry
-/// the declared names.
+/// Node ids derive from the declared names; labels carry them verbatim;
+/// evidence places get the `evidence` class.
 pub fn render_mermaid(doc: &NetDoc) -> String {
     let mut out = String::new();
     let _ = writeln!(out, "flowchart LR");
     let ids = mermaid_places(&mut out, doc);
-    for item in doc.transition.iter().enumerate() {
-        mermaid_transition(&mut out, item, &ids);
+    let evidence: Vec<String> = doc
+        .place
+        .iter()
+        .filter(|(_, place)| place.evidence)
+        .map(|(name, _)| ids[name.as_str()].clone())
+        .collect();
+    for ((name, t), ids_ref) in doc.transition.iter().zip(std::iter::repeat(&ids)) {
+        mermaid_transition(&mut out, (name, t), ids_ref);
+    }
+    if !evidence.is_empty() {
+        let _ = writeln!(
+            out,
+            "  classDef evidence stroke-width:4px,stroke-dasharray: 5 2"
+        );
+        let _ = writeln!(out, "  class {}", evidence.join(","));
     }
     out
 }

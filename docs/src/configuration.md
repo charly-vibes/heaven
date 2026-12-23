@@ -3,6 +3,11 @@
 heaven has no configuration file. Its input is a net: a TOML document with
 places, transitions, and arcs. Unknown fields are rejected.
 
+The diagrams in this book are rendered from the same TOML: a circle is a
+place, a double circle is an evidence place, a box is a transition, and an
+arrow is an arc. A transition fires when every input place holds a token;
+firing consumes them and puts one token in every output place.
+
 ## `[net]`
 
 | Field | Default | Meaning |
@@ -46,6 +51,9 @@ consumes:
 ```toml
 {{#include ../../examples/timeout-reconcile.toml}}
 ```
+
+![The timeout-reconcile net: run may end in either outcome; reconcile
+collects the unknown](diagrams/timeout-reconcile.svg)
 
 `heaven check` exits 6: the end is reachable only through the uncertain step, so
 success stays a hypothesis. Remove `reconcile` and the net deadlocks (exit 3).

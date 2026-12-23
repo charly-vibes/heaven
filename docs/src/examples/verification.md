@@ -24,6 +24,13 @@ An agent can read this and still say "done" without running anything.
 {{#include ../../../examples/verification.toml}}
 ```
 
+![The verification-before-completion net](../diagrams/verification.svg)
+
+`tests_green` (double circle) is the only evidence place: claiming done
+requires a token there, and the only transition that fills it is the test
+run. `edit` withdraws it, so any file change between test and claim
+forces a rerun.
+
 | In the prose | In the net |
 |---|---|
 | Run the command and check the exit code | `run_tests`, `det` with `expect_exit = 0` |

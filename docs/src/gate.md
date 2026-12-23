@@ -29,6 +29,14 @@ The binding file, `commit-gate.hook.toml`, says which commands are which steps:
 | `[observe]` | Commands that produce evidence when they pass |
 | `[guard]` | Commands to block until the net allows their transition |
 
+![The commit-gate net: run_tests fills tests_green, an edit withdraws it,
+commit spends it](diagrams/commit-gate.svg)
+
+Read it as a cycle: `run_tests` fills the evidence place `tests_green`
+(double circle), `edit` drains it back into `unverified`, and `commit` can
+only fire while `tests_green` holds a token. Evidence never accumulates:
+the places are capped at one token.
+
 Replace `cargo test` with your own test command. Every bound transition must be
 `det`. An unknown key, an undeclared transition, or an empty command is an error.
 So is evidence that cannot go stale: each evidence place an observed command

@@ -66,6 +66,35 @@ Each finding has a `kind`, a `label` (how strong the claim is), and a `witness`
 `replay`, `prob`, and `merge` refuse nets with dangling references or failed
 static checks. `gate` answers `halted` for a net that fails static checks.
 
+## Reading diagrams
+
+`heaven diagram --format dot` emits Graphviz DOT; the
+[net format](configuration.html) page shows the documented nets rendered
+from it. For a quick sketch in the terminal, pipe the DOT through
+[`gently`](https://crates.io/crates/gently), which draws the same graph
+with ASCII boxes:
+
+```sh
+heaven diagram examples/commit-gate.toml | gently --from dot
+```
+
+```text
+  +-------------------+
+  v                   |
++-------------+     +------------+
+| tests_green | --> |   commit   |
++-------------+     +------------+
+  ^
+  +--------------------------------------+
+  v                                      |
++-------------+     +------------+     +-----------+
+|    edit     | --> | unverified | --> | run_tests |
++-------------+     +------------+     +-----------+
+```
+
+The mermaid format is a flowchart any mermaid renderer can draw, including
+a GitHub Markdown fence.
+
 ## `merge` and grouping
 
 Evidence flags, gates, and each side's starting tokens survive a merge. This is

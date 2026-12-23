@@ -22,6 +22,7 @@
 /docs/src/specs/
 /docs/src/release.md
 __pycache__/
+docs/src/diagrams/
 
 # kaya local caches; the ledger and its projections are committed
 .kaya/build-state.json
