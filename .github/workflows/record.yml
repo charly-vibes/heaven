@@ -59,9 +59,9 @@ jobs:
         run: |
           ddl sync --locked
           ddl install kaya
-          # The install stamps the tracked manifest, and record-capture skips
-          # a dirty tree.
-          git checkout -- .ddl/manifest.json
+          # The install stamps the tracked manifest and lock, and
+          # record-capture skips a dirty tree.
+          git checkout -- .ddl
           echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
 
       - name: Configure git
@@ -82,7 +82,7 @@ jobs:
       #   3. Push. Never hand-edit the generated projections.
       - name: Commit the snapshot
         run: |
-          git add -A
+          git add .kaya/ledger.jsonl docs/research docs/public
           if git diff --cached --quiet; then
             echo "record is current; nothing to commit"
             exit 0
