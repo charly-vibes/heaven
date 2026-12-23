@@ -1,0 +1,9 @@
+id = "an-unclear-commit-of-tested-files-is-not-reported"
+description = "an-unclear-commit-of-tested-files-is-not-reported: an_unclear_commit_of_tested_files_is_not_reported"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "an_unclear_commit_of_tested_files_is_not_reported", timeout_seconds = 60 }]

@@ -137,7 +137,9 @@ changed the files. `git add` does not change the fingerprint.
 A failed run of an observed command also withdraws the evidence.
 
 If an allowed command both changes files and commits, the hook cannot stop it in
-time. It tells the agent afterwards to rerun the tests.
+time. It tells the agent afterwards to rerun the tests. When the call ends with
+another exit code, as in `git commit -am x; grep y z`, the hook cannot tell whether
+the commit went through, so it says that it may have.
 
 ## Read the log
 
@@ -169,6 +171,8 @@ commands stay blocked.
   staged.
 - Files changed while the tests run are fingerprinted afterwards, so that run
   counts for the changed files.
+- A guarded command sent to the background is judged when it starts. If it changes
+  files later, the next guarded command is blocked, but no warning is sent.
 - Only the Bash tool is guarded and observed.
 - `sem` and `prob` steps cannot be bound. The hook cannot tell who vouched.
 - For one gate on one command, a git `pre-commit` hook that runs the tests does

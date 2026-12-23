@@ -7,23 +7,27 @@
 //! touching the decision code.
 
 use super::Desk;
-use crate::gate::{Decision, Phase, Request, Verdict};
+use crate::gate::{Decision, Request, Verdict};
+
+/// What happened to a guarded command that already ran, or, when its exit is
+/// not `certain`, may have.
+pub(super) fn aftermath(certain: bool, verdict: Verdict) -> String {
+    let went = if certain { "went" } else { "may have gone" };
+    let how = match verdict {
+        Verdict::Halted => "unchecked",
+        _ => "although files changed since the last passing run",
+    };
+    format!("the command {went} through {how}")
+}
 
 impl Desk<'_> {
     pub(super) fn refusal(&self, request: &Request, decision: &Decision) -> String {
-        let intro = match (request.phase, decision.decision) {
-            (Phase::Pre, _) => "",
-            (Phase::Post, Verdict::Halted) => "the command went through unchecked; ",
-            (Phase::Post, _) => {
-                "the command went through although files changed since the last passing run; "
-            }
-        };
         let remedy = match decision.decision {
             Verdict::Halted => self.distrust(request),
             _ => self.remedy(request),
         };
         format!(
-            "heaven: {intro}net `{}` does not allow `{}`: {}. {remedy}",
+            "net `{}` does not allow `{}`: {}. {remedy}",
             self.bindings.net.net.name,
             request.event.transition,
             decision.reason.as_deref().unwrap_or("no reason given"),

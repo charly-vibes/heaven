@@ -82,8 +82,9 @@ impl Judged<'_> {
         };
         desk.note_change()?;
         match call.moment {
-            Moment::After(exit) => desk.after(exit, self.hits),
-            Moment::Before | Moment::Unobserved => desk.before(&self.hits.guards),
+            Moment::Before => desk.before(&self.hits.guards),
+            Moment::After(exit) => desk.after(Some(exit), self.hits),
+            Moment::Unobserved => desk.after(None, self.hits),
         }
     }
 }
@@ -136,18 +137,17 @@ fn within(dir: &Path, root: &Path) -> bool {
 }
 
 /// The bound transitions a call touches.
-#[derive(Default)]
 struct Hits<'a> {
     observed: Option<&'a str>,
     guards: Vec<&'a str>,
 }
 
 impl<'a> Hits<'a> {
-    /// A call without a known exit code touches nothing.
+    /// Only a known exit code can be evidence, but a guarded command may have
+    /// run whatever the call reported.
     fn find(bindings: &'a Bindings, call: &Call, root: &Path) -> Self {
         let observed = match call.moment {
-            Moment::Unobserved => return Self::default(),
-            Moment::Before => None,
+            Moment::Before | Moment::Unobserved => None,
             Moment::After(_) => command::observed(&bindings.observe, &call.command),
         };
         Hits {
@@ -179,14 +179,16 @@ impl Desk<'_> {
             if decision.decision == Verdict::Allow {
                 log.push(event);
             } else if !self.audit {
-                return Ok(Some(denial(&self.refusal(&request, &decision))));
+                let reason = format!("heaven: {}", self.refusal(&request, &decision));
+                return Ok(Some(denial(&reason)));
             }
         }
         Ok(None)
     }
 
-    fn after(&mut self, exit: i64, hits: &Hits<'_>) -> Result<Option<Value>, HeavenError> {
-        if let Some(name) = hits.observed {
+    /// `exit` is `None` when the call ended without a known exit code.
+    fn after(&mut self, exit: Option<i64>, hits: &Hits<'_>) -> Result<Option<Value>, HeavenError> {
+        if let (Some(name), Some(exit)) = (hits.observed, exit) {
             self.observe(name, exit)?;
         }
         for guard in &hits.guards {
@@ -205,19 +207,26 @@ impl Desk<'_> {
         self.record(&self.bindings.completed(name)).map(drop)
     }
 
-    /// Logs a guarded command that ran; the reason when the net refuses it.
-    fn settle(&mut self, name: &str, exit: i64) -> Result<Option<String>, HeavenError> {
-        if self.bindings.expect_exit(name) != Some(exit) {
-            return Ok(None);
-        }
+    /// The reason when the net refuses a guarded command that ran. It is logged
+    /// only when its exit is the expected one: the exit is that of the whole
+    /// call, so in `git commit; grep x` it says nothing about the commit.
+    fn settle(&mut self, name: &str, exit: Option<i64>) -> Result<Option<String>, HeavenError> {
+        let certain = exit.is_some() && exit == self.bindings.expect_exit(name);
         let event = self.bindings.completed(name);
-        let decision = self.record(&event)?;
         let request = Request {
             phase: Phase::Post,
             event: &event,
         };
+        let decision = if certain {
+            self.record(&event)?
+        } else {
+            self.judge(&self.session.events, &request)?
+        };
         let refused = decision.decision != Verdict::Allow && !self.audit;
-        Ok(refused.then(|| self.refusal(&request, &decision)))
+        Ok(refused.then(|| {
+            let intro = answers::aftermath(certain, decision.decision);
+            format!("heaven: {intro}; {}", self.refusal(&request, &decision))
+        }))
     }
 
     fn record(&mut self, event: &ReplayEvent) -> Result<Decision, HeavenError> {

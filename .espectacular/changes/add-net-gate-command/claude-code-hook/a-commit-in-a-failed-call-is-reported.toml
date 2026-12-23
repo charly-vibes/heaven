@@ -1,0 +1,9 @@
+id = "a-commit-in-a-failed-call-is-reported"
+description = "a-commit-in-a-failed-call-is-reported: a_commit_in_a_failed_call_is_reported"
+archetype = "SA"
+status = "active"
+superseded_by = ""
+authored_with = "0.13.0"
+
+[tests]
+cargo = [{ flags = "a_commit_in_a_failed_call_is_reported", timeout_seconds = 60 }]

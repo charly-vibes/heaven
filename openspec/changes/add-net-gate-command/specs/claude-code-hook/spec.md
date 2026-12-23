@@ -155,11 +155,39 @@ and object store untouched.
 - **WHEN** `git add -A` runs between the tests and the commit
 - **THEN** the commit is not denied
 
+### Requirement: Guarded commands are judged again after they ran
+
+The exit a call reports is that of the whole call, so it does not show whether a
+guarded command inside it ran. After every call that matches a guard, whatever its
+exit, the hook SHALL judge the guarded transition against the current files and
+SHALL answer when the net refuses it. It SHALL log the transition only when the
+exit is the expected one.
+
 #### Scenario: A commit that changed files is reported
 
 - **WHEN** an allowed command both changes files and commits
 - **THEN** the hook answers `decision: "block"` after the call and tells the
   agent to rerun the tests
+
+#### Scenario: A commit with an unknown exit is reported
+
+- **WHEN** an allowed command changes files, commits, and ends with a search that
+  finds nothing, so the response carries a `returnCodeInterpretation`
+- **THEN** the hook answers `decision: "block"`, says the command may have gone
+  through, and withdraws the evidence
+
+#### Scenario: A commit in a failed call is reported
+
+- **WHEN** an allowed command changes files, commits, and then fails, so it
+  arrives as `PostToolUseFailure`
+- **THEN** the hook answers `decision: "block"` and says the command may have gone
+  through
+
+#### Scenario: An unclear commit of tested files is not reported
+
+- **WHEN** a guarded call ends with an unknown or unexpected exit and no file
+  changed since the tests passed
+- **THEN** the hook prints nothing and logs nothing
 
 ### Requirement: The session log is the harness's own record
 

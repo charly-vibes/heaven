@@ -61,7 +61,10 @@ edit. See [When evidence goes stale](gate.md#when-evidence-goes-stale).
 
 This showed up in 3 of 84 gated runs, all Sonnet on `rename`. In two, the hook
 flagged the commit afterwards and the run ended green. In the third there was no
-such flag, and the broken commit stayed. We have not explained the missing flag.
+such flag, and the broken commit stayed. The agent had added `git grep` after the
+commit. The search found nothing, which made the exit code of the whole call unclear,
+and the hook ignored such calls. It now sends the warning there too. The numbers on
+this page are from before that fix.
 
 A `pre-commit` hook has no such gap, because git runs it inside the commit.
 
@@ -87,8 +90,8 @@ long with Sonnet, 1.6 times with Haiku. The whole trial cost $5.02.
 ## Limits of this trial
 
 Six small tasks, two models, one harness, and a net with a single gate. The
-Sonnet cells have only 4 runs each. The raw transcripts were not kept, so to check
-these numbers you have to run it again.
+Sonnet cells have only 4 runs each. The raw transcripts are not published, so to
+check these numbers you have to run it again.
 
 ## Run it yourself
 
