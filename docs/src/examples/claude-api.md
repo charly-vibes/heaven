@@ -13,7 +13,7 @@ The net covers one path through it, sending a request.
 {{#include ../../../tests/fixtures/skills/canonical/claude-api.toml}}
 ```
 
-![The claude-api net](../diagrams/claude-api.svg)
+{{#include ../diagrams/claude-api.html}}
 
 | In the net | Why |
 |---|---|

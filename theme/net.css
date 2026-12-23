@@ -1,0 +1,46 @@
+/* Net figures: inline SVG that follows the page colors, plus the token game. */
+figure.net {
+  margin: 1.5em 0;
+  text-align: center;
+  color: var(--fg);
+}
+figure.net svg {
+  max-width: 100%;
+  height: auto;
+}
+figure.net text {
+  fill: currentColor;
+  font-family: Helvetica, Arial, sans-serif;
+}
+figure.net .token { fill: var(--links); }
+
+figure.net g[role="button"] { cursor: not-allowed; }
+figure.net g[role="button"] polygon { pointer-events: all; }
+figure.net g.enabled { cursor: pointer; }
+figure.net g.enabled polygon {
+  stroke: var(--links);
+  stroke-width: 2.5;
+}
+figure.net g.enabled:hover polygon { fill: var(--quote-bg); }
+figure.net g[role="button"]:focus { outline: none; }
+figure.net g[role="button"]:focus-visible polygon { stroke-width: 4; }
+
+.net-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  margin-top: 0.5em;
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--table-border-color);
+  text-align: left;
+}
+.net-panel .bad { color: var(--links); }
+.net-panel button {
+  padding: 0.2em 0.8em;
+  border: 1px solid var(--fg);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}

@@ -24,12 +24,10 @@ An agent can read this and still say "done" without running anything.
 {{#include ../../../examples/verification.toml}}
 ```
 
-![The verification-before-completion net](../diagrams/verification.svg)
+{{#include ../diagrams/verification.html}}
 
-`tests_green` (double circle) is the only evidence place: claiming done
-requires a token there, and the only transition that fills it is the test
-run. `edit` withdraws it, so any file change between test and claim
-forces a rerun.
+`tests_green` (double circle) is the only evidence place, and only `run_tests`
+fills it. `claim_done` needs that token, so there is no claim without a run.
 
 | In the prose | In the net |
 |---|---|

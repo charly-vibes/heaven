@@ -8,6 +8,7 @@ src = "docs/src"
 [output.html]
 default-theme = "coal"
 preferred-dark-theme = "coal"
-additional-css = ["theme/charly.css"]
+additional-css = ["theme/charly.css", "theme/net.css"]
+additional-js = ["theme/token-game.js"]
 git-repository-url = "https://github.com/charly-vibes/heaven"
 edit-url-template = "https://github.com/charly-vibes/heaven/edit/main/docs/src/{path}"

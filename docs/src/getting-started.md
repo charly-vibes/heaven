@@ -54,4 +54,5 @@ heaven check --fail-on-unknown skill.toml
 Any nonzero exit fails the job. Without `--fail-on-unknown`, a run that hits its
 budget exits 0 because it found no violation, even though it proved nothing.
 
-Next: [migrate one of your own skills](examples/migrate.md).
+Next: [see why this works](theory/tokens.md), or go straight to
+[migrating one of your own skills](examples/migrate.md).

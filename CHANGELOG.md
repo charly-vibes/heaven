@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   decisions without blocking; `--state-dir` moves the session logs.
 - Documentation site at <https://charly-vibes.github.io/heaven/>, with a guide to
   migrating a skill and two before-and-after examples.
+- Theory chapters in the documentation, with nets you can play in the page and a
+  tutorial that starts from a broken net.
 - Runnable nets and logs in `examples/`.
 - Releases will ship prebuilt binaries for Linux, macOS, and Windows, with
   checksums and provenance, starting with the next version.

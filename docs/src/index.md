@@ -38,6 +38,8 @@ process: a skipped gate, a wrong exit code, or an undeclared judge.
 ## Where to go next
 
 - [Getting started](getting-started.md): check a net and replay a log.
+- [Show me how you do that trick](theory/tokens.md): the idea behind heaven, with
+  nets you can play in the page, ending with one you build yourself.
 - [Migrate a skill](examples/migrate.md): turn a `SKILL.md` into a net, with two
   before-and-after examples.
 - [Status](status.md): what is implemented and what is not.

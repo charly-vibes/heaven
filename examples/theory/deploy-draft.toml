@@ -1,0 +1,33 @@
+# First draft of "build, test, get approval, then deploy". It looks right and
+# is wrong twice: see docs/src/theory/build.md.
+[net]
+name = "deploy-draft"
+terminal = ["live"]
+
+[net.initial]
+built = 1
+
+[place.built]
+[place.tests_green]
+evidence = true
+[place.approved]
+[place.live]
+gate = { requires_prior = "tests_green" }
+
+[transition.test]
+kind = "det"
+expect_exit = 0
+in = ["built"]
+out = ["tests_green"]
+
+[transition.approve]
+kind = "sem"
+judges = ["release-manager"]
+in = ["built"]
+out = ["approved"]
+
+[transition.deploy]
+kind = "det"
+expect_exit = 0
+in = ["approved"]
+out = ["live"]

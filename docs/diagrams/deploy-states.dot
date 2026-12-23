@@ -1,0 +1,18 @@
+// The 6 reachable markings of examples/theory/deploy.toml, drawn by hand;
+// tests/examples.rs pins the count.
+digraph deploy_states {
+  rankdir=LR;
+  node [shape=box, style=rounded];
+  s0 [label="source"];
+  s1 [label="untested\nunreviewed"];
+  s2 [label="tests_green\nunreviewed"];
+  s3 [label="untested\napproved"];
+  s4 [label="tests_green\napproved"];
+  s5 [label="live", peripheries=2];
+  s0 -> s1 [label="build"];
+  s1 -> s2 [label="test"];
+  s1 -> s3 [label="approve"];
+  s2 -> s4 [label="approve"];
+  s3 -> s4 [label="test"];
+  s4 -> s5 [label="deploy"];
+}

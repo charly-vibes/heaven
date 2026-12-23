@@ -12,6 +12,10 @@ envelope; results are under `data`.
 
 - [Introduction](https://charly-vibes.github.io/heaven/): why it exists and what a net enforces
 - [Getting started](https://charly-vibes.github.io/heaven/getting-started.html): check a net, replay a log
+- [Theory: tokens](https://charly-vibes.github.io/heaven/theory/tokens.html): what a Petri net is and the firing rule
+- [Theory: futures](https://charly-vibes.github.io/heaven/theory/futures.html): exploration, deadlocks, gates, and why `unknown` is not a pass
+- [Theory: evidence](https://charly-vibes.github.io/heaven/theory/evidence.html): `det`, `sem`, `prob`, unknown outcomes, and the limits
+- [Theory: build a net](https://charly-vibes.github.io/heaven/theory/build.html): tutorial that starts from a broken draft
 - [Migrate a skill](https://charly-vibes.github.io/heaven/examples/migrate.html): steps from `SKILL.md` to a net
 - [Example: verification-before-completion](https://charly-vibes.github.io/heaven/examples/verification.html): before, after, and what breaks
 - [Example: claude-api](https://charly-vibes.github.io/heaven/examples/claude-api.html): before, after, and what breaks

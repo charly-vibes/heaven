@@ -1,0 +1,42 @@
+# Testing and approval both happen, in either order, before the deploy.
+[net]
+name = "deploy"
+terminal = ["live"]
+
+[net.initial]
+source = 1
+
+[place.source]
+[place.untested]
+[place.unreviewed]
+[place.tests_green]
+evidence = true
+[place.approved]
+[place.live]
+gate = { requires_prior = "tests_green" }
+
+# One token in, two out: the two obligations are now independent.
+[transition.build]
+kind = "det"
+expect_exit = 0
+in = ["source"]
+out = ["untested", "unreviewed"]
+
+[transition.test]
+kind = "det"
+expect_exit = 0
+in = ["untested"]
+out = ["tests_green"]
+
+[transition.approve]
+kind = "sem"
+judges = ["release-manager"]
+in = ["unreviewed"]
+out = ["approved"]
+
+# Two inputs: deploy waits for both.
+[transition.deploy]
+kind = "det"
+expect_exit = 0
+in = ["tests_green", "approved"]
+out = ["live"]

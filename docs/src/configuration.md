@@ -6,7 +6,8 @@ places, transitions, and arcs. Unknown fields are rejected.
 The diagrams in this book are rendered from the same TOML: a circle is a
 place, a double circle is an evidence place, a box is a transition, and an
 arrow is an arc. A transition fires when every input place holds a token;
-firing consumes them and puts one token in every output place.
+firing takes one token from each and puts one in every output place. You can click
+the boxes to play a net. [The theory chapters](theory/tokens.md) explain the idea.
 
 ## `[net]`
 
@@ -52,8 +53,7 @@ consumes:
 {{#include ../../examples/timeout-reconcile.toml}}
 ```
 
-![The timeout-reconcile net: run may end in either outcome; reconcile
-collects the unknown](diagrams/timeout-reconcile.svg)
+{{#include diagrams/timeout-reconcile.html}}
 
 `heaven check` exits 6: the end is reachable only through the uncertain step, so
 success stays a hypothesis. Remove `reconcile` and the net deadlocks (exit 3).

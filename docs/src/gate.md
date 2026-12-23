@@ -29,13 +29,11 @@ The binding file, `commit-gate.hook.toml`, says which commands are which steps:
 | `[observe]` | Commands that produce evidence when they pass |
 | `[guard]` | Commands to block until the net allows their transition |
 
-![The commit-gate net: run_tests fills tests_green, an edit withdraws it,
-commit spends it](diagrams/commit-gate.svg)
+{{#include diagrams/commit-gate.html}}
 
-Read it as a cycle: `run_tests` fills the evidence place `tests_green`
-(double circle), `edit` drains it back into `unverified`, and `commit` can
-only fire while `tests_green` holds a token. Evidence never accumulates:
-the places are capped at one token.
+Read it as a cycle: `run_tests` fills the evidence place `tests_green` (double
+circle), and `edit` drains it back into `unverified`. `commit` needs a token in
+`tests_green` and puts it back, so you can commit again until something changes.
 
 Replace `cargo test` with your own test command. Every bound transition must be
 `det`. An unknown key, an undeclared transition, or an empty command is an error.

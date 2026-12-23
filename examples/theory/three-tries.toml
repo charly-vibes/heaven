@@ -1,0 +1,16 @@
+# A step that works nine times in ten, and a budget of three tries.
+[net]
+name = "three-tries"
+terminal = ["done"]
+
+[net.initial]
+tries = 3
+
+[place.tries]
+[place.done]
+
+[transition.attempt]
+kind = "prob"
+p = 0.9
+in = ["tries"]
+out = ["done"]

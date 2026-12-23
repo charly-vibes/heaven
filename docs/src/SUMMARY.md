@@ -2,6 +2,10 @@
 
 - [Introduction](index.md)
 - [Getting started](getting-started.md)
+- [Show me how you do that trick](theory/tokens.md)
+  - [Every possible future](theory/futures.md)
+  - [Who gets to say so?](theory/evidence.md)
+  - [Build one yourself](theory/build.md)
 - [Migrate a skill](examples/migrate.md)
   - [verification-before-completion](examples/verification.md)
   - [claude-api](examples/claude-api.md)
