@@ -11,6 +11,7 @@
 use heaven::model::NetDoc;
 
 pub mod cli;
+pub mod hook;
 pub mod nets;
 pub mod reference_bfs;
 

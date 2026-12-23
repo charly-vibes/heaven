@@ -31,9 +31,16 @@ pub struct ReplayOptions<'a> {
 }
 
 /// What replay carries between events.
-struct State {
+pub(crate) struct State {
     marking: Marking,
     priors: BTreeSet<String>,
+}
+
+impl State {
+    /// The tokens on the places; empty places are absent.
+    pub(crate) fn marking(&self) -> &Marking {
+        &self.marking
+    }
 }
 
 /// One event in context (bundled to bound parameters).
@@ -50,18 +57,46 @@ pub fn replay(doc: &NetDoc, log: &[ReplayEvent]) -> Vec<Finding> {
 
 /// [`replay`] with explicit log line numbers and end-of-log requirements.
 pub fn replay_with(doc: &NetDoc, log: &[ReplayEvent], opts: &ReplayOptions) -> Vec<Finding> {
-    let marking = doc.initial_marking();
-    let priors = marking.keys().cloned().collect();
-    let mut state = State { marking, priors };
-    let mut findings = Vec::new();
-    for (i, event) in log.iter().enumerate() {
-        let line = opts.lines.and_then(|l| l.get(i).copied()).unwrap_or(i + 1);
-        findings.extend(step::step(&Step { doc, event, line }, &mut state));
-    }
+    let (state, mut findings) = replay_state(doc, log, opts.lines);
     if opts.require_terminal {
         findings.extend(terminal_finding(doc, &state.marking));
     }
     findings
+}
+
+/// The state after the whole log, with every finding on the way. `lines` is
+/// [`ReplayOptions::lines`].
+pub(crate) fn replay_state(
+    doc: &NetDoc,
+    log: &[ReplayEvent],
+    lines: Option<&[usize]>,
+) -> (State, Vec<Finding>) {
+    let marking = doc.initial_marking();
+    let priors = marking.keys().cloned().collect();
+    let mut state = State { marking, priors };
+    let findings = log
+        .iter()
+        .enumerate()
+        .flat_map(|(i, event)| {
+            let line = lines.and_then(|l| l.get(i).copied()).unwrap_or(i + 1);
+            step::step(&Step { doc, event, line }, &mut state)
+        })
+        .collect();
+    (state, findings)
+}
+
+/// Findings of one event that is not in the log, tried after `state`; their
+/// witnesses cite no log line.
+pub(crate) fn try_event(doc: &NetDoc, event: &ReplayEvent, mut state: State) -> Vec<Finding> {
+    let line = 0;
+    let findings = step::step(&Step { doc, event, line }, &mut state);
+    findings.into_iter().map(without_line).collect()
+}
+
+fn without_line(finding: Finding) -> Finding {
+    let cited = finding.witness.strip_prefix("log line 0: ");
+    let witness = cited.unwrap_or(&finding.witness).to_owned();
+    Finding { witness, ..finding }
 }
 
 /// A mismatch when no declared terminal place holds a token.

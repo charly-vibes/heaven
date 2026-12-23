@@ -1,6 +1,7 @@
 //! CLI wiring (genesis envelope, format autodetect, version-json).
 
 mod commands;
+mod live;
 mod load;
 
 use clap::{Parser, Subcommand};
@@ -51,6 +52,8 @@ pub enum Command {
         #[arg(long)]
         require_terminal: bool,
     },
+    #[command(flatten)]
+    Live(live::LiveCommand),
     /// Glue two nets along shared declared ports.
     Merge {
         /// First net document (TOML).
@@ -161,9 +164,8 @@ impl Emitter {
 }
 
 fn run_inner(cli: Cli) -> Result<i32, crate::HeavenError> {
-    let emit = Emitter {
-        format: cli.format.format(),
-    };
+    let format = cli.format.format();
+    let emit = Emitter { format };
     match cli.command {
         Command::Check {
             path,
@@ -176,6 +178,7 @@ fn run_inner(cli: Cli) -> Result<i32, crate::HeavenError> {
             path_log,
             require_terminal,
         } => commands::replay(&emit, replay_args(&path, &path_log, require_terminal)),
+        Command::Live(command) => live::run(&emit, command),
         Command::Merge { a, b, out } => commands::merge(&emit, merge_args(&a, &b, out.as_ref())),
         Command::Prob {
             path,

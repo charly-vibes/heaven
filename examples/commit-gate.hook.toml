@@ -1,0 +1,12 @@
+# Binds commit-gate.toml to shell commands for `heaven hook claude-code`.
+net = "commit-gate.toml"
+# Fired when files changed since the last logged event.
+change = "edit"
+
+# Evidence: the whole command must equal one of these.
+[observe]
+run_tests = ["cargo test"]
+
+# Blocked, anywhere in a compound command, until the net allows the step.
+[guard]
+commit = ["git commit"]

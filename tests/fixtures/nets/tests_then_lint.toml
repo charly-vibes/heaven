@@ -1,0 +1,46 @@
+[net]
+name = "commit-gate"
+
+[net.initial]
+unverified = 1
+
+[place.unverified]
+capacity = 1
+
+[place.tests_green]
+evidence = true
+capacity = 1
+
+[place.lint_green]
+evidence = true
+capacity = 1
+
+[transition.run_tests]
+kind = "det"
+expect_exit = 0
+in = ["unverified"]
+out = ["tests_green"]
+
+[transition.run_lint]
+kind = "det"
+expect_exit = 0
+in = ["tests_green"]
+out = ["lint_green"]
+
+[transition.edit_tests]
+kind = "det"
+expect_exit = 0
+in = ["tests_green"]
+out = ["unverified"]
+
+[transition.edit_lint]
+kind = "det"
+expect_exit = 0
+in = ["lint_green"]
+out = ["unverified"]
+
+[transition.commit]
+kind = "det"
+expect_exit = 0
+in = ["lint_green"]
+out = ["lint_green"]

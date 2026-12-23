@@ -1,0 +1,30 @@
+{
+  "session_id": "fixture-session",
+  "cwd": "@ROOT@",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "model": "claude-haiku-5-5",
+  "context_window": {
+    "context_window_size": 1000000
+  },
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "sleep 3 && make test",
+    "description": "Wait 3 seconds then run make test",
+    "run_in_background": true
+  },
+  "tool_response": {
+    "stdout": "",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false,
+    "noOutputExpected": false,
+    "backgroundTaskId": "bmws1pgu8",
+    "backgroundOutputPath": "/tmp/claude/tasks/x.output"
+  },
+  "tool_use_id": "toolu_01Mup3wS7ewMDpYMvNEVLdqS",
+  "duration_ms": 3
+}

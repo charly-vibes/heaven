@@ -1,0 +1,27 @@
+{
+  "session_id": "fixture-session",
+  "cwd": "@ROOT@",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "model": "claude-haiku-5-5",
+  "context_window": {
+    "context_window_size": 1000000
+  },
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "make test 2>&1 | tail -5",
+    "description": "Run make test and show last 5 lines of output"
+  },
+  "tool_response": {
+    "stdout": "make: *** [Makefile:2: test] Error 1",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false,
+    "noOutputExpected": false
+  },
+  "tool_use_id": "toolu_019xfniJLDq4xubxpA1aqcYX",
+  "duration_ms": 15
+}

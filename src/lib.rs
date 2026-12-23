@@ -11,6 +11,8 @@ pub mod checks;
 pub mod cli;
 pub mod diagram;
 pub mod doctor;
+pub mod gate;
+pub mod hook;
 pub mod merge;
 pub mod model;
 pub mod pnml;

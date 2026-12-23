@@ -1,0 +1,22 @@
+{
+  "session_id": "fixture-session",
+  "cwd": "@ROOT@",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "model": "claude-haiku-5-5",
+  "context_window": {
+    "context_window_size": 1000000
+  },
+  "hook_event_name": "PostToolUseFailure",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "make test",
+    "description": "Run make test (with broken file present)"
+  },
+  "tool_use_id": "toolu_012fRwu89iSKhVSwSPeEKfgp",
+  "error": "Exit code 2\nmake: *** [Makefile:2: test] Error 1",
+  "is_interrupt": false,
+  "duration_ms": 16
+}

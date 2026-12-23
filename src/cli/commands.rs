@@ -123,7 +123,7 @@ fn report_replay(emit: &Emitter, report: ReplayReport<'_>) -> Result<i32, crate:
 
 /// Parse the JSONL firing log, quoting the 1-based offending line; returns
 /// the events with the 1-based physical line of each.
-fn read_log(
+pub(super) fn read_log(
     path_log: &str,
 ) -> Result<(Vec<crate::replay::ReplayEvent>, Vec<usize>), crate::HeavenError> {
     let text = std::fs::read_to_string(path_log)?;
