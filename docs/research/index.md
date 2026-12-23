@@ -17,6 +17,7 @@
 - heaven/Artifact/1fa259f — 1fa259fd9aa2cc8f8f9d484530c047ff93aff131
 - heaven/Artifact/216503a — 216503a57c1f0306b9c8fd3905018da97092dff0
 - heaven/Artifact/21c4ac4 — 21c4ac49ffbedb2b3c1adc12e2a658a230369d9e
+- heaven/Artifact/2784525 — 2784525f8e71c02f12f327c9d509b05161222c0d
 - heaven/Artifact/27fa664 — 27fa6645b1017ec8d0e3b60a3789b2b005cf2c58
 - heaven/Artifact/28e4be9 — 28e4be9fd4622b907615a8d3e7023eca3a7d3024
 - heaven/Artifact/2bd9bb6 — 2bd9bb68d5c49231c9f19de389637faed79dc949
@@ -65,6 +66,7 @@
 - heaven/Artifact/ae7cc90 — ae7cc90896e441ab3f6ced2dd4c88c332d2eaa1a
 - heaven/Artifact/c145b17 — c145b176d991292b7a201390a48a47d718a30b30
 - heaven/Artifact/c20a9bf — c20a9bf98738e4f95f7d3814af36d829a8923c23
+- heaven/Artifact/c282f70 — c282f705188c84ab2757ae34b66b1fa4b506b7f6
 - heaven/Artifact/c5c6a07 — c5c6a07175c4565f90768095bcbfd0e41668692f
 - heaven/Artifact/c6913dc — c6913dc41940c61016654a25d8b721ecdf177e9f
 - heaven/Artifact/c6aecfe — c6aecfecb86f7d791d03d30eaeb247bf1c28c8f8
@@ -109,5 +111,5 @@
 - heaven/Artifact/research-2026-12-03-spec-add-embedded-markdown-skill-format-openspec — .wai/projects/heaven/research/2026-12-03-spec-add-embedded-markdown-skill-format-openspec.md
 - heaven/Artifact/research-2026-12-21-rule-of-5-architecture-review-of-heaven-2026-12 — .wai/projects/heaven/research/2026-12-21-rule-of-5-architecture-review-of-heaven-2026-12.md
 
-_107 nodes from 107 events._
+_109 nodes from 109 events._
 <!-- kaya:end generated:orientation.research-map -->
