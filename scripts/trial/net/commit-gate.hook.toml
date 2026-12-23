@@ -1,0 +1,8 @@
+net = "commit-gate.toml"
+change = "edit"
+
+[observe]
+run_tests = ["make test"]
+
+[guard]
+commit = ["git commit"]

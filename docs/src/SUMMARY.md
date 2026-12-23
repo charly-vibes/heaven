@@ -5,6 +5,8 @@
 - [Migrate a skill](examples/migrate.md)
   - [verification-before-completion](examples/verification.md)
   - [claude-api](examples/claude-api.md)
+- [Gate a live agent](gate.md)
+- [Does the gate stop unverified work?](trial.md)
 - [Net format](configuration.md)
 - [CLI reference](cli.md)
 - [Status](status.md)

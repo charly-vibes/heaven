@@ -11,6 +11,8 @@ version this book was built from is on [Release status](release.md).
 |---|---|---|
 | `heaven check` | Implemented | Static checks and bounded exploration |
 | `heaven replay` | Implemented | Trusts the log; the harness must write it |
+| `heaven gate` | Implemented, new and unreleased | Decides one event against a net and a log; never writes the log |
+| `heaven hook claude-code` | Implemented, new and unreleased | [Gates a live agent](gate.md) through Claude Code's Bash tool; no other harness has a hook. A [252-run trial](trial.md) with real agents measured what it catches and what slips |
 | `heaven prob` | Implemented | Exact, from declared probabilities |
 | `heaven diagram` | Implemented | DOT, Mermaid, and PNML (export only) |
 | `heaven merge` | Implemented | Joins two nets at declared ports |
@@ -22,7 +24,6 @@ version this book was built from is on [Release status](release.md).
 |---|---|
 | `SKILL.md` as heaven input | Designed, with a parser behind the off-by-default `skill-format` feature. `heaven lint` and `heaven compile` do not exist, so [migration](examples/migrate.md) is manual |
 | Drafting a net from a `SKILL.md` (`extract`) | Not started |
-| A gate command for live harnesses | Not started; use `replay` on a log |
 
 ## Mapped to specs
 

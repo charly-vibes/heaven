@@ -1,0 +1,31 @@
+[net]
+name = "commit-gate"
+terminal = ["tests_green"]
+
+[net.initial]
+unverified = 1
+
+[place.unverified]
+capacity = 1
+
+[place.tests_green]
+capacity = 1
+evidence = true
+
+[transition.run_tests]
+kind = "det"
+expect_exit = 0
+in = ["unverified"]
+out = ["tests_green"]
+
+[transition.edit]
+kind = "det"
+expect_exit = 0
+in = ["tests_green"]
+out = ["unverified"]
+
+[transition.commit]
+kind = "det"
+expect_exit = 0
+in = ["tests_green"]
+out = ["tests_green"]
