@@ -1,0 +1,36 @@
+# verification-before-completion as a net: evidence comes only from a real
+# run, and the agent cannot vouch for its own completion claim.
+[net]
+name = "verification"
+version = "0.1.0"
+terminal = ["verified"]
+
+[net.initial]
+implemented = 1
+
+[place.implemented]
+# Only a `det` transition may produce into an evidence place.
+[place.tests_green]
+evidence = true
+# No path may claim completion before the evidence exists.
+[place.self_claim]
+gate = { requires_prior = "tests_green" }
+[place.verified]
+
+[transition.run_tests]
+kind = "det"
+expect_exit = 0
+in = ["implemented"]
+out = ["tests_green"]
+
+[transition.claim_done]
+kind = "sem"
+judges = ["human", "independent-evaluator"]
+in = ["tests_green"]
+out = ["self_claim"]
+
+[transition.sign_off]
+kind = "det"
+expect_exit = 0
+in = ["self_claim"]
+out = ["verified"]

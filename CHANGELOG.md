@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Documentation site at <https://charly-vibes.github.io/heaven/>, with a guide to
+  migrating a skill and two before-and-after examples.
+- Runnable nets and logs in `examples/`.
+- Releases will ship prebuilt binaries for Linux, macOS, and Windows, with
+  checksums and provenance, starting with the next version.
+
 ### Fixed
 
 - `GateViolation` witnesses name the violating transition and end the firing

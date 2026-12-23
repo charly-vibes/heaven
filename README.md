@@ -1,182 +1,132 @@
-# heaven
-
 > *"El cielo es para los audaces"*
 > — Dicho popular
 
-SkillNet for the charly-vibes suite: **model, check, and enforce agent
-skills as typed Petri nets.**
+# heaven
 
-**heaven** enables **agent-harness authors and skill maintainers** to
-**gate consequential agent effects behind explicit process contracts** by
-**describing each skill as a net with deterministic (`det`), probabilistic
-(`prob`), and semantic (`sem`) transitions; proving structural facts with
-bounded state-space exploration; and validating live agent behavior with
-`replay`** — instead of instructions an agent is merely expected to follow.
+Model, check, and enforce agent skills as typed Petri nets, for people who write
+agent harnesses or maintain skills.
 
-## Why
+> **Why:** A skill is prose an agent is merely expected to follow. Nothing stops
+> it from claiming "tests pass" without running them, and linting the prose
+> cannot show whether a step can be skipped. heaven puts the consequential steps
+> in a small net, proves what that process can and cannot do, and rejects an
+> agent log that contradicts it.
+>
+> **Status:** [experimental](docs/src/status.md) · the kernel works, the net
+> format may still change · [Motivation & design](docs/src/index.md) ·
+> [charly-vibes Tool Ecosystem](https://charly-vibes.github.io/dulce-de-leche/ecosystem-map.html)
 
-Every agent skill today is prose: instructions an agent is expected to
-follow. The central SkillNet thesis (from the 2026-12-02 research
-conversations): **not every instruction needs enforcement, but every
-consequential effect should have an explicit contract boundary.**
+[![tracked with wai](https://img.shields.io/badge/tracked%20with-wai-blue)](https://github.com/charly-vibes/wai)
+[![CI](https://github.com/charly-vibes/heaven/actions/workflows/ci.yml/badge.svg)](https://github.com/charly-vibes/heaven/actions/workflows/ci.yml)
+[![Release](https://github.com/charly-vibes/heaven/actions/workflows/release.yml/badge.svg)](https://github.com/charly-vibes/heaven/actions/workflows/release.yml)
+[![Docs](https://github.com/charly-vibes/heaven/actions/workflows/docs.yml/badge.svg)](https://charly-vibes.github.io/heaven/)
+[![crates.io](https://img.shields.io/crates/v/heaven-cli)](https://crates.io/crates/heaven-cli)
+[![docs.rs](https://img.shields.io/docsrs/heaven-cli)](https://docs.rs/heaven-cli)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-Petri nets do not make skills trustworthy — they prove that a *declared
-process* cannot enter forbidden states, and `heaven replay` refuses runtime
-logs that contradict the declared process (forged evidence, skipped gates,
-exit-code lies).
+## When to use
 
-## How it works
+- Use `heaven` when a skill has a step that must never happen early, such as a
+  completion claim, a submit, or a deploy.
+- Use `heaven` when you have a log of what an agent did and want to know whether
+  it followed the process.
+- Use `heaven` when you combine skills and want to know whether the result can
+  get stuck.
 
-A skill's net splits into three cooperating layers:
+**Don't use it when** you want to check that tests match a spec (use
+[`ah`](https://github.com/charly-vibes/espectacular)), measure code complexity
+(use [`pretender`](https://github.com/charly-vibes/pretender)), or track why
+decisions were made (use [`wai`](https://github.com/charly-vibes/wai)).
+**Assumption:** you are willing to write the net by hand; heaven cannot read a
+`SKILL.md`.
 
-| Layer | Transition kind | What the net enforces |
-|---|---|---|
-| Deterministic process | `det` (declared `expect_exit`) | ordering, gates, terminal states |
-| Probabilistic execution | `prob` (declared `p` — a guess, not a measurement) | explicit uncertainty |
-| Semantic evaluation | `sem` (declared `judges`) | a judge must vouch; the agent cannot vouch for itself |
+## Install
 
-Key contracts:
+```sh
+cargo install --locked heaven-cli
+```
 
-- **Token provenance** — evidence places may only be produced by `det`
-  transitions. An agent cannot mint evidence by claiming it.
-- **Place gates** — `gate = { requires_prior = "..." }` closes every path
-  into a place, not just one transition.
-- **Port-only composition** — nets glue only through declared ports; an
-  accidental name clash is refused, never silently merged. Evidence flags,
-  gates and each side's seeding survive the glue (exact for pairwise
-  merges; a chained merge sharing a later-produced place can depend on
-  grouping).
-- **Honest UNKNOWN** — exploration is bounded; budget exhaustion reports
-  `outcome: "unknown"` with exit 0 and claims *nothing*. Violations carry a
-  kind, an epistemic label (`proved`/`hypothesis`), and a witness.
-- **Budgets are modeled, not built in** — a retry budget is an ordinary
-  place that drains (a capacity bound); the kernel enforces capacities,
-  never retry policies. `replay` reports overflow of a declared capacity.
+This installs the `heaven` binary. Prebuilt binaries start with the next
+release; see [status](docs/src/status.md).
+
+## Quick start
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/charly-vibes/heaven/main/examples/verification.toml
+heaven check --json verification.toml
+# → exit 0; "outcome":"exhausted" and "findings":[]
+```
+
+The net says completion may be claimed only after a passing test run. Now replay
+a log that skips the run:
+
+```sh
+echo '{"transition": "claim_done", "exit": 0, "actor": "human"}' > log.jsonl
+heaven replay --json verification.toml log.jsonl
+# → exit 3; "`claim_done` is not enabled (no token in tests_green)"
+```
+
+## Common workflows
+
+1. **Migrate a skill:** write a net for its consequential steps, then run
+   `heaven check skill.toml` → exit 0, or a finding with the path that breaks it.
+   See the [guide and two before-and-after examples](docs/src/examples/migrate.md).
+2. **Gate a net in CI:** `heaven check --fail-on-unknown skill.toml` → nonzero
+   on any finding, or if the check could not finish.
+3. **Audit an agent run:** `heaven replay --require-terminal skill.toml log.jsonl`
+   → exit 3 on a skipped step, a wrong exit code, or an undeclared judge.
 
 ## Commands
 
-```
-heaven check   <net.toml> [--budget N] [--fail-on-unknown]  # static checks + bounded reachability
-heaven prob    <net.toml> [--budget N] [--fail-on-unknown]  # exact terminal probabilities
-heaven diagram <net.toml> [--format dot|mermaid|pnml]       # read-only render
-heaven replay  <net.toml> <log.jsonl> [--require-terminal]  # the runtime gate
-heaven merge   <a.toml> <b.toml> [--out path]               # glue via declared ports
-heaven doctor                                               # genesis health checks
-```
+| Command | What it does | When |
+|---|---|---|
+| `heaven check` | Explores every reachable state and reports findings | After editing a net |
+| `heaven replay` | Validates an agent's log against the net | After an agent run |
+| `heaven prob` | Computes the probability of reaching each terminal | When steps can fail |
+| `heaven diagram` | Renders DOT, Mermaid, or PNML | When reviewing a net |
+| `heaven merge` | Joins two nets at declared ports | When combining skills |
+| `heaven doctor` | Checks this repository's setup | When something looks off |
 
-Exit contract: `0` clean or honest-unknown · `2` usage/parse error (also
-duplicate arcs, name clashes, `[port.*]`) · `3` violation · `4` malformed
-document (`prob`/`merge` also refuse nets with dangling references) ·
-`5` unknown with `--fail-on-unknown` · `6` hypothesis. Output is a genesis
-JSON envelope when piped, human-readable on a TTY (`--json` / `--human` to
-force).
+Flags, exit codes, and finding kinds are in the [CLI reference](docs/src/cli.md);
+the TOML fields are in the [net format](docs/src/configuration.md).
 
-Check finding kinds include `deadlock` (proved), `ceiling-deadlock`
-(hypothesis: dead only because a capacity ceiling blocks it),
-`uncontrolled-loop` (hypothesis: retry loop with no draining budget),
-`dangling-arc`, `forged-evidence`, gate violations and unreachable
-terminals. `check` explores failed `prob` attempts, so `prob` nets can
-report deadlock. `replay`, `prob` and `merge` refuse nets with dangling
-references or failed static checks. Replay witnesses cite 1-based log line
-numbers. `heaven doctor` resolves the beads directory from `BEADS_DIR`.
+## FAQ
 
-## Example
+### Do I need this if my skill already says "always run the tests"?
 
-```toml
-# verification-before-completion — evidence only from det runs.
-[net]
-name = "verification"
-version = "0.1.0"
-terminal = ["verified"]
+If breaking that rule matters, yes. The prose asks; `replay` checks.
 
-[net.initial]
-implemented = 1
+### Does a clean check mean the skill is safe?
 
-[place.implemented]
-[place.tests_green]
-evidence = true
-[place.self_claim]
-[place.verified]
+No. It covers the process you declared, not steps you left out or an agent that
+ignores the net.
 
-[transition.run_tests]
-kind = "det"
-expect_exit = 0
-in = ["implemented"]
-out = ["tests_green"]
+### What does it write or modify?
 
-[transition.claim_done]
-kind = "sem"
-judges = ["human", "independent-evaluator"]
-in = ["tests_green"]
-out = ["self_claim"]
+Nothing, except the file you name with `heaven merge --out`.
 
-[transition.sign_off]
-kind = "det"
-expect_exit = 0
-in = ["self_claim"]
-out = ["verified"]
-```
+### How do I run it in CI?
+
+Install it, then run `heaven check --fail-on-unknown <net>`.
+
+### Why did a check exit 0 with `"outcome":"unknown"`?
+
+It ran out of state budget. Raise `--budget`, or use `--fail-on-unknown`.
+
+More in the [FAQ](docs/src/faq.md).
+
+## Development
 
 ```sh
-$ heaven check examples/verification.toml
-$ heaven replay examples/verification.toml agent-log.jsonl   # exit 3 on forgery
+just ci      # format check, clippy, tests, pretender
+just docs    # build the book and check its links
 ```
 
-### Worked example: timeout → reconcile
+heaven is built on [genesis-vibes](https://github.com/charly-vibes/genesis).
+Work is tracked with `bd`; specs live in [`openspec/specs/`](openspec/specs).
 
-A timeout can hide a remote success, so a retry may duplicate the effect.
-Mark the transition `outcome = "unknown"` (its local exit is still declared)
-and route it into a place only a reconcile step consumes:
+## Docs, status, license
 
-```toml
-[net]
-name = "timeout-reconcile"
-version = "0.1.0"
-terminal = ["settled"]
-
-[net.initial]
-request = 1
-
-[place.request]
-[place.in_doubt]
-[place.settled]
-
-# A timeout (local exit 124) may hide a remote success.
-[transition.send]
-kind = "det"
-expect_exit = 124
-outcome = "unknown"
-in = ["request"]
-out = ["in_doubt"]
-
-# No duplicative retry: the only way forward is to reconcile.
-[transition.reconcile]
-kind = "det"
-expect_exit = 0
-in = ["in_doubt"]
-out = ["settled"]
-```
-
-```sh
-$ heaven check timeout_reconcile.toml   # exit 6
-unreachable-terminal [unknown]: terminal place `settled` is reached only through
-outcome-unknown transition `send` (path `init -> send -> reconcile`)
-```
-
-The terminal is reachable only through the uncertain firing, so `check`
-reports an `unknown`-labelled hypothesis (exit 6), never a clean pass and
-never a violation. Omit `reconcile` and the net deadlocks (exit 3): an
-uncertain outcome with no reconciliation path is a modeling bug.
-
-## Status
-
-v0.1.0 — SkillNet kernel: `check`, `diagram`, `replay`, `merge`, `doctor`.
-Roadmap: stochastic `prob` solver, `extract` from SKILL.md, PNML export,
-markdown authoring format, harness hook enforcement. Tracked in `.beads/`.
-
-Part of the [charly-vibes](https://github.com/charly-vibes) suite; built on
-[genesis-vibes](https://github.com/charly-vibes/genesis).
-
-## License
-
-Apache-2.0
+[Documentation](https://charly-vibes.github.io/heaven/) ·
+[Status](docs/src/status.md) · [Changelog](CHANGELOG.md) ·
+[Apache-2.0](LICENSE)

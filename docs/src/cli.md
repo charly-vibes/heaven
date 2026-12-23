@@ -1,0 +1,63 @@
+# CLI reference
+
+Every command accepts `--json` and `--human`. Without either, output is a JSON
+envelope when piped and human-readable on a terminal.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `heaven check <net>` | Static checks, then bounded exploration of every reachable state |
+| `heaven replay <net> <log>` | Validates a firing log against the net |
+| `heaven prob <net>` | Exact probability of reaching each terminal, from the declared `p` values |
+| `heaven diagram <net>` | Renders the net; never reports findings |
+| `heaven merge <a> <b>` | Joins two nets at their declared ports |
+| `heaven doctor` | Checks the repository's own setup |
+
+## Flags
+
+| Flag | Commands | Effect |
+|---|---|---|
+| `--budget <N>` | `check` (default 100000), `prob` (default 4096) | Most states to explore |
+| `--fail-on-unknown` | `check`, `prob` | Exit 5 instead of 0 when the outcome is `unknown` |
+| `--require-terminal` | `replay` | Exit 3 when the log ends outside every terminal |
+| `--format dot\|mermaid\|pnml` | `diagram` | Output format, `dot` by default |
+| `--out <path>` | `merge` | Write the joined net to a file |
+
+## Exit codes
+
+| Code | Meaning |
+|---:|---|
+| 0 | Clean, or `unknown` without `--fail-on-unknown` |
+| 2 | Usage, parse, or file error |
+| 3 | Violation |
+| 4 | Malformed net, such as a reference to an undeclared place |
+| 5 | `unknown` with `--fail-on-unknown` |
+| 6 | Hypothesis: something looks wrong but is not proved |
+
+## Findings
+
+Each finding has a `kind`, a `label` (how strong the claim is), and a `witness`
+(the path or fact behind it).
+
+| Kind | Exit | Meaning |
+|---|---:|---|
+| `deadlock` | 3 | The process can get stuck before a terminal |
+| `gate-violation` | 3 | A gated place is reached without its prior |
+| `forged-evidence` | 3 | A `sem` or `prob` step produces evidence |
+| `replay-mismatch` | 3 | The log contradicts the net |
+| `merge-conflict` | 3 | Two nets clash outside their declared ports |
+| `dangling-arc` | 4 | A reference to an undeclared place |
+| `ceiling-deadlock` | 6 | Stuck only because a place with no declared capacity hit the built-in token ceiling |
+| `uncontrolled-loop` | 6 | A retry loop with no draining budget |
+| `unknown-outcome` | 6 | A replayed step may have taken effect remotely and is not reconciled |
+| `unreachable-terminal` | 6 | A terminal was not reached, or only through an uncertain step |
+
+`replay`, `prob`, and `merge` refuse nets with dangling references or failed
+static checks.
+
+## `merge` and grouping
+
+Evidence flags, gates, and each side's starting tokens survive a merge. This is
+exact for two nets. When you chain merges that share a place produced later, the
+result can depend on the order you group them.

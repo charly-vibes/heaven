@@ -1,0 +1,40 @@
+# heaven
+
+heaven checks agent skills as processes. You describe a skill's consequential
+steps as a TOML Petri net; heaven proves what that process can and cannot do,
+and rejects an agent log that contradicts it. heaven cannot read `SKILL.md`
+files: nets are written by hand.
+
+## Transition kinds
+
+- `det` declares `expect_exit`: a command's exit code decides the step.
+- `sem` declares `judges`: a named judge must vouch for the step.
+- `prob` declares `p`: the step may fail; `p` is a guess, not a measurement.
+
+## Rules a net can enforce
+
+- Only `det` steps may produce into a place with `evidence = true`.
+- `gate = { requires_prior = "x" }` closes every path into a place until `x`
+  has been marked in the same run.
+
+## Commands
+
+- `heaven check <net> [--budget N] [--fail-on-unknown]`
+- `heaven replay <net> <log.jsonl> [--require-terminal]`
+- `heaven prob <net> [--budget N] [--fail-on-unknown]`
+- `heaven diagram <net> [--format dot|mermaid|pnml]`
+- `heaven merge <a> <b> [--out path]`
+- `heaven doctor`
+
+Pass `--json` for the envelope. `data.outcome` is `exhausted` when every
+reachable state was explored and `unknown` when the budget ran out; `unknown`
+proves nothing.
+
+## Exit codes
+
+0 clean or unknown; 2 usage or parse error; 3 violation; 4 malformed net;
+5 unknown with `--fail-on-unknown`; 6 hypothesis.
+
+## Log lines
+
+One JSON object per line: `{"transition": "run_tests", "exit": 0, "actor": "ci"}`.

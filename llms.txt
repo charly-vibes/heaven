@@ -1,0 +1,25 @@
+# heaven
+
+> heaven models agent skills as typed Petri nets (TOML), proves facts about the
+> declared process with bounded exploration, and validates agent logs against
+> it. Crate `heaven-cli`, binary `heaven`. Status: experimental.
+
+heaven cannot read `SKILL.md`; nets are written by hand. Use `--json` for the
+envelope; results are under `data`.
+
+## Docs
+
+- [Introduction](https://charly-vibes.github.io/heaven/): why it exists and what a net enforces
+- [Getting started](https://charly-vibes.github.io/heaven/getting-started.html): check a net, replay a log
+- [Migrate a skill](https://charly-vibes.github.io/heaven/examples/migrate.html): steps from `SKILL.md` to a net
+- [Example: verification-before-completion](https://charly-vibes.github.io/heaven/examples/verification.html): before, after, and what breaks
+- [Example: claude-api](https://charly-vibes.github.io/heaven/examples/claude-api.html): before, after, and what breaks
+- [Net format](https://charly-vibes.github.io/heaven/configuration.html): every TOML field and the log format
+- [CLI reference](https://charly-vibes.github.io/heaven/cli.html): commands, flags, exit codes, finding kinds
+- [Status](https://charly-vibes.github.io/heaven/status.html): what is and is not implemented
+
+## Specs
+
+- [Kernel net behavior](https://github.com/charly-vibes/heaven/blob/main/openspec/specs/kernel-net-behavior/spec.md)
+- [Probability solver](https://github.com/charly-vibes/heaven/blob/main/openspec/specs/prob-solver/spec.md)
+- [Retry-loop checker](https://github.com/charly-vibes/heaven/blob/main/openspec/specs/retry-loop-checker/spec.md)

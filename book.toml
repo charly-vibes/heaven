@@ -1,0 +1,13 @@
+[book]
+title = "heaven"
+description = "Model, check, and enforce agent skills as typed Petri nets"
+authors = ["charly vibes"]
+language = "en"
+src = "docs/src"
+
+[output.html]
+default-theme = "coal"
+preferred-dark-theme = "coal"
+additional-css = ["theme/charly.css"]
+git-repository-url = "https://github.com/charly-vibes/heaven"
+edit-url-template = "https://github.com/charly-vibes/heaven/edit/main/docs/src/{path}"

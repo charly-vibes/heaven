@@ -1,0 +1,2 @@
+{"transition": "run_tests", "exit": 1, "actor": "ci"}
+{"transition": "claim_done", "exit": 0, "actor": "human"}

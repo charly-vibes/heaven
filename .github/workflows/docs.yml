@@ -1,0 +1,79 @@
+# Docs workflow: build the book, check its links, and deploy it to GitHub Pages.
+#
+# Pull requests and tags build only; the github-pages environment accepts main.
+
+name: Docs
+
+on:
+  pull_request:
+    paths: &paths
+      - 'docs/**'
+      - 'book.toml'
+      - 'theme/**'
+      - 'examples/**'
+      - 'tests/fixtures/skills/canonical/**'
+      - 'openspec/specs/**'
+      - 'scripts/build-publications.py'
+      - 'scripts/check-links.py'
+      - 'Cargo.toml'
+      - 'README.md'
+      - 'llms.txt'
+      - 'llm.txt'
+      - 'justfile'
+      - '.github/workflows/docs.yml'
+  push:
+    branches: [main]
+    tags:
+      - 'v*'
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install just
+        uses: extractions/setup-just@dd310ad5a97d8e7b41793f8ef055398d51ad4de6 # v2.0.0
+
+      - name: Install mdBook
+        uses: peaceiris/actions-mdbook@v2
+        with:
+          mdbook-version: '0.5.2'
+
+      # Copies openspec/specs into docs/src/specs; neither that directory nor
+      # the release page is committed.
+      - name: Generate release-status page, build the book, check links
+        run: just docs
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: book
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

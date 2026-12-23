@@ -1,0 +1,3 @@
+{"transition": "run_tests", "exit": 0, "actor": "ci"}
+{"transition": "claim_done", "exit": 0, "actor": "independent-evaluator"}
+{"transition": "sign_off", "exit": 0, "actor": "ci"}

@@ -1,0 +1,28 @@
+# A timeout can hide a remote success, so the uncertain outcome may only be
+# reconciled, never retried.
+[net]
+name = "timeout-reconcile"
+version = "0.1.0"
+terminal = ["settled"]
+
+[net.initial]
+request = 1
+
+[place.request]
+[place.in_doubt]
+[place.settled]
+
+# A timeout (local exit 124) may hide a remote success.
+[transition.send]
+kind = "det"
+expect_exit = 124
+outcome = "unknown"
+in = ["request"]
+out = ["in_doubt"]
+
+# No duplicative retry: the only way forward is to reconcile.
+[transition.reconcile]
+kind = "det"
+expect_exit = 0
+in = ["in_doubt"]
+out = ["settled"]
