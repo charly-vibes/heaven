@@ -1,8 +1,9 @@
 # heaven
 
 > heaven models agent skills as typed Petri nets (TOML), proves facts about the
-> declared process with bounded exploration, and validates agent logs against
-> it. Crate `heaven-cli`, binary `heaven`. Status: experimental.
+> declared process with bounded exploration, validates agent logs against it, and
+> can block a live agent's commands until the net allows them. Crate
+> `heaven-cli`, binary `heaven`. Status: experimental.
 
 heaven cannot read `SKILL.md`; nets are written by hand. Use `--json` for the
 envelope; results are under `data`.
@@ -14,6 +15,7 @@ envelope; results are under `data`.
 - [Migrate a skill](https://charly-vibes.github.io/heaven/examples/migrate.html): steps from `SKILL.md` to a net
 - [Example: verification-before-completion](https://charly-vibes.github.io/heaven/examples/verification.html): before, after, and what breaks
 - [Example: claude-api](https://charly-vibes.github.io/heaven/examples/claude-api.html): before, after, and what breaks
+- [Gate a live agent](https://charly-vibes.github.io/heaven/gate.html): Claude Code hook and `heaven gate`; new and unreleased
 - [Net format](https://charly-vibes.github.io/heaven/configuration.html): every TOML field and the log format
 - [CLI reference](https://charly-vibes.github.io/heaven/cli.html): commands, flags, exit codes, finding kinds
 - [Status](https://charly-vibes.github.io/heaven/status.html): what is and is not implemented

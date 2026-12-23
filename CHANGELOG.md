@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `heaven gate <net> <log> --phase pre|post`: decides one proposed or completed
+  event, read from stdin, and answers `allow` (exit 0), `deny` or `halted`
+  (exit 3), or `needs-judge` (exit 5). It never writes the log.
+- `heaven hook claude-code --bind <file>`: a Claude Code hook that blocks
+  commands such as `git commit` until the net allows them. Evidence comes only
+  from observed exit codes and goes stale when files change. `--audit` records
+  decisions without blocking; `--state-dir` moves the session logs.
 - Documentation site at <https://charly-vibes.github.io/heaven/>, with a guide to
   migrating a skill and two before-and-after examples.
 - Runnable nets and logs in `examples/`.

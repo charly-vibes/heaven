@@ -1,5 +1,7 @@
-> *"El cielo es para los audaces"*
-> — Dicho popular
+> *"Show me, show me, show me how you do that trick*
+> *The one that makes me scream, she said*
+> *The one that makes me laugh, she said"*
+> — The Cure, "Just Like Heaven"
 
 # heaven
 
@@ -75,6 +77,9 @@ heaven replay --json verification.toml log.jsonl
    on any finding, or if the check could not finish.
 3. **Audit an agent run:** `heaven replay --require-terminal skill.toml log.jsonl`
    → exit 3 on a skipped step, a wrong exit code, or an undeclared judge.
+4. **Gate a live agent** (unreleased): `heaven hook claude-code --bind <file>`
+   blocks `git commit` in Claude Code until the tests passed on the current
+   files. See the [guide](docs/src/gate.md).
 
 ## Commands
 
@@ -82,6 +87,8 @@ heaven replay --json verification.toml log.jsonl
 |---|---|---|
 | `heaven check` | Explores every reachable state and reports findings | After editing a net |
 | `heaven replay` | Validates an agent's log against the net | After an agent run |
+| `heaven gate` | Decides whether the net allows one step (unreleased) | Before and after each agent action |
+| `heaven hook claude-code` | Blocks commands the net does not allow yet (unreleased) | During a Claude Code session |
 | `heaven prob` | Computes the probability of reaching each terminal | When steps can fail |
 | `heaven diagram` | Renders DOT, Mermaid, or PNML | When reviewing a net |
 | `heaven merge` | Joins two nets at declared ports | When combining skills |
@@ -94,7 +101,8 @@ the TOML fields are in the [net format](docs/src/configuration.md).
 
 ### Do I need this if my skill already says "always run the tests"?
 
-If breaking that rule matters, yes. The prose asks; `replay` checks.
+If breaking that rule matters, yes. The prose asks; `replay` checks the log, and
+the [gate](docs/src/gate.md) can block the step.
 
 ### Does a clean check mean the skill is safe?
 
@@ -103,7 +111,8 @@ ignores the net.
 
 ### What does it write or modify?
 
-Nothing, except the file you name with `heaven merge --out`.
+The file you name with `heaven merge --out`. The Claude Code hook also writes
+session logs outside your repository, in your state directory.
 
 ### How do I run it in CI?
 

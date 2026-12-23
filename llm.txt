@@ -21,6 +21,10 @@ files: nets are written by hand.
 
 - `heaven check <net> [--budget N] [--fail-on-unknown]`
 - `heaven replay <net> <log.jsonl> [--require-terminal]`
+- `heaven gate <net> <log.jsonl> --phase pre|post` (unreleased): one JSON event
+  on stdin; answers `allow`, `deny`, `needs-judge` or `halted`
+- `heaven hook claude-code --bind <file> [--state-dir <dir>] [--audit]`
+  (unreleased): Claude Code hook; hook payload on stdin
 - `heaven prob <net> [--budget N] [--fail-on-unknown]`
 - `heaven diagram <net> [--format dot|mermaid|pnml]`
 - `heaven merge <a> <b> [--out path]`
@@ -32,8 +36,9 @@ proves nothing.
 
 ## Exit codes
 
-0 clean or unknown; 2 usage or parse error; 3 violation; 4 malformed net;
-5 unknown with `--fail-on-unknown`; 6 hypothesis.
+0 clean, unknown, or gate `allow`; 2 usage or parse error; 3 violation, or gate
+`deny` or `halted`; 4 malformed net; 5 unknown with `--fail-on-unknown`, or gate
+`needs-judge`; 6 hypothesis.
 
 ## Log lines
 
