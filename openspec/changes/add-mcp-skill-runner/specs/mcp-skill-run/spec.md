@@ -115,6 +115,22 @@ elicitation, the server SHALL ask the person through a form and SHALL NOT accept
 the agent's claim. When the call declares none, the server SHALL accept the
 claim as `reported`.
 
+#### Scenario: The form shows what is approved
+
+- **WHEN** the server asks a person about a step
+- **THEN** the form shows the step's title and the agent's summary, marked as the
+  agent's words
+
+#### Scenario: Nothing to approve
+
+- **WHEN** a report would open a form but has no summary
+- **THEN** `accepted` is false, `reason` asks for a summary, and no form is sent
+
+#### Scenario: Nobody is asked about a step the net refuses
+
+- **WHEN** a step that the net does not allow is reported with the judge `human`
+- **THEN** `accepted` is false and no form is sent
+
 #### Scenario: Approval is confirmed
 
 - **WHEN** the person accepts the form and approves
@@ -133,7 +149,7 @@ claim as `reported`.
 #### Scenario: An answer belongs to one question
 
 - **WHEN** an approval arrives with state that was altered, has expired, or was
-  issued for another run or step
+  issued for another run, step or summary
 - **THEN** it is refused
 
 #### Scenario: A host without forms

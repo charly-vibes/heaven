@@ -1,27 +1,32 @@
 # Tasks: add-mcp-skill-runner
 
 Group 1 can end the change. Nothing after it starts before its results are
-written into `design.md`.
+written into `design.md`, under "Spike results".
 
 ## 1. Spike: do the assumptions hold? (throwaway code)
 
-- [ ] 1.1 Build the kernel to WASM and run `gate::decide` for every transition
+- [x] 1.1 Build the kernel to WASM and run `gate::decide` for every transition
       in a local Worker; record CPU time per call for a 30-step log against the
       10 ms limit, and compare the decisions with native ones
-- [ ] 1.2 Serve one hand-written skill with a sealed handle to a Claude chat;
+- [x] 1.2 Serve one hand-written skill with a sealed handle to Claude Code;
       record how often the handle comes back altered in 20 runs of 10 steps or
       more
-- [ ] 1.3 Show one approval form in the same chat; record the accept, decline
-      and cancel results
-- [ ] 1.4 Record the results in `design.md` and decide: keep the sealed handle,
+- [x] 1.3 Show one approval form in Claude Code; record the accept, decline and
+      cancel results
+- [x] 1.4 Record the results in `design.md` and decide: keep the sealed handle,
       switch to stored runs, or stop
+- [ ] 1.5 Deploy the spike to a temporary Worker, with the maintainer's approval;
+      record its CPU time per request, and one full run with an approval form in
+      a Claude chat; then delete the Worker
 
 ## 2. Run core (Rust, `mcp/core`)
 
 - [ ] 2.1 One contract flag per scenario under
       `.espectacular/changes/add-mcp-skill-runner/`; `ah check --changes
       add-mcp-skill-runner` accepts the set
-- [ ] 2.2 RED then GREEN: run view and `next`, over nets in `examples/`
+- [ ] 2.2 RED then GREEN: a library function for the steps allowed after a log,
+      from one replay; a property test compares it with `gate::decide`. Then the
+      run view, over nets in `examples/`
 - [ ] 2.3 RED then GREEN: reporting a step; refusals leave the run unchanged
 - [ ] 2.4 RED then GREEN: sealed handle; a property test changes every single
       character of a handle and expects a refusal

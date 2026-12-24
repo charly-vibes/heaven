@@ -7,8 +7,8 @@ tagged `mcp`. The facts that shape this design:
 
 - MCP 2026-07-28 has no sessions. State between calls is a handle the server
   mints and the model passes back as an ordinary argument.
-- `gate::decide(net, log, request)` is public and pure, and the library
-  type-checks for WASM.
+- `gate::decide(net, log, request)` is public and pure, and it gives the same
+  answers in WASM as natively (see Spike results).
 - A SKILL.md transition can cite the prose that explains it
   (`Step` = `[[STEP-001]]`).
 - The agent may have a shell, a browser, or no other tool. The server cannot
@@ -37,7 +37,7 @@ tagged `mcp`. The facts that shape this design:
 |---|---|---|
 | `list_skills` | none | id, version and statement of each skill |
 | `start_run` | `skill` | a run view |
-| `report_step` | `run`, `step`, and `exit` or `judge` | a run view, plus `accepted` and `reason` |
+| `report_step` | `run`, `step`, `exit` or `judge`, and `summary` for a judge | a run view, plus `accepted` and `reason` |
 | `get_run` | `run` | a run view |
 
 A run view is the same shape everywhere:
@@ -64,8 +64,10 @@ A run view is the same shape everywhere:
 Requirements. `get_run` exists for an agent that lost its context but kept the
 handle.
 
-`next` is `gate::decide` in the `pre` phase asked about every transition, so no
-separate "may I?" tool is needed. Tools only: resources, prompts and the Skills
+`next` holds every transition that `gate::decide` would allow in the `pre` phase,
+so no separate "may I?" tool is needed. Asking `decide` once per transition
+replays the log each time, so the library gains one function that answers for all
+of them from a single replay. Tools only: resources, prompts and the Skills
 extension are not available on every host.
 
 Rejected: `check`, `replay`, `gate` and `diagram` as tools, the shape suggested
@@ -92,10 +94,10 @@ could as easily misreport it the first time. So the cheaper option loses
 nothing yet. Once the server observes steps itself, that changes, and stored
 runs should be reconsidered.
 
-Each step costs a few characters, and a run is limited to 200 steps. The target
-is under 200 characters for a run of 30 steps; task 1.2 measures whether models
-copy that reliably. If they do not, a stored run with a short id replaces the
-handle behind the same four tools.
+Each step costs two characters, and a run is limited to 200 steps. A handle for
+30 steps has 98 characters. In the spike, models returned 246 handles of up to 168
+characters without one mistake. If chat hosts turn out worse, a stored run with a
+short id replaces the handle behind the same four tools.
 
 The handle is not secret: it grants access to nothing, and it contains no text
 from the user. It has no expiry. It stops working when that version of the skill
@@ -116,21 +118,32 @@ a real run. So the server accepts it and labels it, and a finished run states
 which steps rest on the agent's word. No response uses the word "verified" for a
 run.
 
-The label belongs to the runner. The net format and the kernel do not change.
+The maintainer approved this on 2026-12-23. The label belongs to the runner. The
+net format and the kernel's rules do not change.
 
 ### D4: Only a person can answer for `human`, when the host allows it
 
 When a step is reported with the judge `human` and the call declares form
 elicitation, the server does not take the agent's word. It answers
 `input_required` with a yes-or-no form. The host shows it to the user, and the
-model does not see or fill it.
+model does not see or fill it. The server first checks that the net allows the
+step, so nobody is asked about a step that would be refused anyway.
+
+The form shows the step's title and the agent's `summary` of what is to be
+approved, marked as the agent's words. Without it the person sees only a step
+name: in the spike, Claude Code asked for approval of criteria it had not shown.
+The server refuses a report that would open a form but has no summary.
 
 - Accept with yes: the step is recorded as `confirmed`.
 - Decline or no: the step is refused, and the reason says the person declined.
 - Cancel: the step is refused as unanswered, and the agent may ask again.
 
-`requestState` seals the handle, the step and an expiry ten minutes ahead.
-Claude can take up to four minutes to answer.
+`requestState` seals the handle, the step, a digest of the summary, and an expiry
+ten minutes ahead. An approval therefore cannot be moved to another text.
+
+Some hosts declare forms and then cancel them because nobody is there;
+`claude -p` does. Such a run stops at the human step, and its handle can be
+continued in a host with a person. A cancelled form never counts as approval.
 
 When the call declares no elicitation, the server cannot reach the person. It
 accepts the judge as `reported`. Refusing would strand the run on hosts without
@@ -157,7 +170,8 @@ The build turns each hosted SKILL.md into a net and its step texts, and stops if
   delivered with the step.
 
 The Worker therefore carries no Markdown parser and never explores a state
-space, which keeps it away from the 10 ms CPU limit of the free plan.
+space, the one kernel operation that could take far longer than the 10 ms of CPU
+the free plan allows.
 
 Rejected: a TOML net with a separate file of instructions. It is available
 sooner, but it is the second source of truth that the skill format exists to
@@ -184,12 +198,51 @@ through Skills over MCP. The runner costs a call per step. Task 4 compares the
 two on the same tasks. If the runner does not reduce skipped steps and false
 claims of completion, it does not launch.
 
+## Spike results
+
+Run on 2026-12-23 with throwaway code: a local Worker (workerd) with the four
+tools, and a hand-written 12-step skill that needs no other tool.
+
+**Kernel in WASM.** The module has no imports; it is 582 KB, 195 KB compressed.
+All 260 calls compared gave the same result as the native build, refusals
+included. CPU time for a report on a 30-step run:
+
+| Build | Kernel, per call | Whole MCP request |
+|---|---:|---:|
+| `decide` per transition, optimized for size | 4.3 to 6.3 ms | about 8 ms |
+| One replay for all, optimized for speed | 1.2 to 1.5 ms | about 5.5 ms |
+
+The second column subtracts the cost of an empty request on the same local
+server. The limit is 10 ms. Cloudflare's machines may be slower than the one used
+here, so only a deployed Worker can settle this.
+
+**Handles.** 20 headless Claude Code runs, 5 each with Haiku 5.5 and Sonnet 5.5
+at two handle lengths (up to 68 and up to 168 characters). All 20 finished the
+skill. Of 246 handles sent back, none was altered and none was out of date. Cost:
+$1.20. Six reports were refused: two were honest failures, and four had prose in
+`judge` instead of a declared name. Haiku put prose in `judge` on most `det` steps
+too, which is another reason to offer `summary`.
+
+**Forms.** In interactive Claude Code, the form appeared; cancel and decline were
+refused, and the agent asked again; approval was labeled `confirmed`. A protocol
+client confirmed the same, and that clients without forms, old or new, fall back
+to `reported`.
+
+**Not covered.** Claude's web and mobile chat, long conversations, other vendors'
+hosts, and CPU time on Cloudflare.
+
+**Decision.** Keep the sealed handle. Task 1.5 can still reverse it.
+
 ## Risks / Trade-offs
 
+- [CPU time on Cloudflare exceeds the free plan] → Measured in task 1.5 before
+  the real build. The paid plan costs $5 a month and removes the problem.
+- [The agent's summary hides something] → The form marks it as the agent's words.
+  The person can decline and ask to see more.
 - [An agent reports steps it never did] → Not prevented. The labels say so in
   every result, and D8 measures how often it happens.
 - [A model miscopies the handle] → The HMAC refuses it, and the error asks for
-  the last handle exactly. Measured before anything else is built.
+  the last handle exactly. Did not happen in the spike.
 - [An agent submits all steps in a burst without working] → Not prevented.
   Instructions arrive only when a step becomes possible, so it cannot skip
   reading them, only ignore them.

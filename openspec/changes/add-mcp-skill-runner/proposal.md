@@ -46,6 +46,7 @@ _None._
 
 - New `mcp/` directory: a Rust crate built to WASM and a TypeScript Worker. It is
   excluded from the published `heaven-cli` crate, which gains no dependency.
+- One new function in the `heaven` library: the steps allowed after a log.
 - Needs SKILL.md compilation from `add-embedded-markdown-skill-format`
   (heaven-sjx) before it can serve real skills.
 - New external service: a Cloudflare Worker with one secret.
