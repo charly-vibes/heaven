@@ -46,8 +46,12 @@ fmt-check:
 lint:
     cargo clippy --all-targets --all-features -- -D warnings
 
+# Standard gate (DDL-3jm9 fleet rollout; adopted gaps until 2027-01-31)
+standard-gate:
+    ddl gates standard
+
 # Full CI pipeline
-ci: fmt-check lint test
+ci: fmt-check lint test standard-gate
     pretender check
 
 # === Docs ===
