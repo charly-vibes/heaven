@@ -29,3 +29,5 @@ docs/src/diagrams/
 .kaya/capture.lock
 
 *.gate.lock
+.dont/
+.vampiro/

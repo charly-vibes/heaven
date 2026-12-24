@@ -1,3 +1,15 @@
+<!-- DONT:START -->
+# DONT MANAGED BLOCK — DO NOT EDIT
+
+This project uses `dont` for grounded-claim workflow.
+
+At session start run `dont prime --json`.
+
+Canonical agent instructions: `.dont/AGENTS.md`.
+
+Edits inside this managed block will be overwritten by `dont doctor --fix`.
+<!-- DONT:END -->
+
 # heaven
 
 heaven lets agent-harness authors and skill maintainers gate consequential agent
@@ -187,7 +199,7 @@ context before starting research or creating tickets.
 <!-- provenance: generator=wai version=0.13.0 source=WAI:REFLECT:REF sha=73879972 -->
 <!-- WAI:REFLECT:REF:END -->
 <!-- DDL:START -->
-## dulce-de-leche (ddl v0.15.1)
+## dulce-de-leche (ddl v0.15.2)
 
 Orchestrator for the charly-vibes tool ecosystem. Run `ddl init` to
 install and configure all tools. Run `ddl status` for a health overview.
@@ -239,6 +251,7 @@ Read a guide when its trigger applies:
 
 - Read when writing or validating behavioral scenarios and change bindings. — .ddl/agents/ah.md
 - Read before any tracker work: creating, updating, or exporting issues. — .ddl/agents/bd.md
+- Read before claiming a task is done or skipping verification. — .ddl/agents/dont.md
 - Read at session start for the project brief, focus, and parked items. — .ddl/agents/podras.md
 - Read when writing or refactoring a Markdown spec. — .ddl/agents/specodelic.md
 
