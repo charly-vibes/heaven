@@ -127,3 +127,73 @@
   Validation: PASS 0 re-run clean (no missing files/estimates/stale anchors; complexity coverage complete); bd dep cycles none; bd ready = bhq, j1l, i35, lnm, teg; git push succeeded (main in sync).
   
   Blockers/unknowns: heaven-lnm step 1 needs network; step 3 needs HITL; MCP spec details + provider plan limits may have drifted since the conversation - verify, do not trust the transcript.
+- 2026-12-23T02:17:57Z [id:30d789b6ee04afc1a8f6ba24caf6205555eb5ec9bcccb015fc29c4f53a6bd642] (#resume-heaven-pn6) Format: 1
+  Timestamp: 2026-12-23T02:17:45Z
+  Repo: git@cv:charly-vibes/heaven.git
+  Branch: main
+  HEAD: 98f6b11
+  Session: unknown
+  Previous entry: none
+  Task: epic heaven-pn6 (architecture-review fixes) — complete; follow-ups after release.
+  
+  Objective: fix all Rule-of-5 review findings in heaven; ship.
+  Phase: commit/release done; one local commit unpushed.
+  State:
+  - All 49 heaven-pn6.* tickets + root epic closed; 12 OpenSpec changes archived; main specs in openspec/specs (kernel-net-behavior, prob-solver, retry-loop-checker, doctor-checks) validate --strict.
+  - heaven-cli 0.2.0 tagged v0.2.0 (0a1a34f) and published to crates.io (release workflow green). Cargo.toml exclude extended (agent tooling anchored with "/", keeps vendored test fixtures).
+  - 98f6b11 (UNPUSHED, local): GateViolation witness now names the violating transition (src/reach/book.rs gate_witness); gate_closes_all_paths un-ignored; tests/CONTRACT-DEVIATIONS.md deleted; CHANGELOG [Unreleased] Fixed entry. It is not in 0.2.0.
+  Exact next action: ask user whether to push 98f6b11 and cut 0.2.1 (patch: bump Cargo.toml/Cargo.lock, CHANGELOG [0.2.1], cargo publish --dry-run, tag v0.2.1, push main + tag).
+  Authorization limits: push and tag-push (publishes to crates.io, irreversible) need explicit user approval each time; user approved the 0.2.0 push only.
+  Decisions: ticket 10 = option B (src/skill behind cargo feature skill-format, default off); merge associativity property narrowed to compositional seeding (documented); archive done despite HITL labels (git-revertible).
+  Validation (after last edit): just ci exit 0; cargo test --all-features 181 passed/0 failed (3 unrelated ignores); ah check --run-tests 117 passed, 0 findings; pretender 4 known/0 new; openspec validate --specs --strict ok.
+  Notes: always `unset BEADS_DIR` before cargo/tests (breaks doctor_checks). .ddl/beads.gate.lock untracked, not mine. Open in_progress bd tickets heaven-2hp, heaven-qzj are stale Dec-3 claims, not mine; heaven-2hp (doctor integration) may be superseded by archived add-genesis-doctorcheck — unverified. heaven doctor warns export row-count mismatch (81 vs 25 open) — probably bd list open-only; unverified, unchanged.
+  Unresolved: none blocking.
+- 2026-12-23T13:55:32Z [id:8f5c95315484e10e569c2cef8368698f4420823515ca55f0b62e0d4c10d153f7] (#resume-add-net-gate-command) Format: 1
+  Timestamp: 2026-12-23T13:55:32Z
+  Repo: git@cv:charly-vibes/heaven.git
+  Branch: main
+  HEAD: 89b23e9
+  Session: unknown
+  Previous entry: none
+  Task: openspec change add-net-gate-command (heaven gate + Claude Code hook); docs, trial and theory chapters.
+  
+  Objective: ship a net-based gate for coding agents, with honest evidence of what it does.
+  Phase: commit done; everything pushed. CI, Docs and Pretender green on 89b23e9.
+  State:
+  - heaven-ua3 closed (4aed003): the hook ignored post events without the expected exit code, so a commit in a call like `git commit; git grep x` got no warning. Every finished guarded call is now judged; an unclear exit still mints no evidence and logs nothing. Tests: tests/hook_unclear.rs.
+  - Change tasks 10/11. Open: 5.2 "Report and go or no-go call" (openspec/changes/add-net-gate-command/tasks.md:27). The report is docs/src/trial.md; the go/no-go call is not recorded.
+  - Trial numbers predate the ua3 fix; the trial was not rerun. Broken final commits: audit 27/84, precommit 0/84, gate 1/84. For the single "tests before commit" rule, pre-commit did better and cost less.
+  Exact next action: ask the user for the go/no-go call on the gate (task 5.2), record it, then archive the change.
+  Ownership: this session holds no bd claims. heaven-2hp and heaven-qzj are in_progress since 2026-12-03, not claimed by this session; left untouched.
+  Validation: just ci exit 0; ah check --changes add-net-gate-command --run-tests: 155 passed, 0 findings; pretender 4 known/0 new. After those, only the change spec was edited (one requirement split in two): openspec validate --strict, ah check (structural) and just docs passed. Old and new binaries compared in live claude 2.1.352 haiku sessions: the warning reaches the agent for a tagged exit and for a failed call.
+  Unresolved:
+  - Not filed: HOOK_ERROR in scripts/trial/transcript.py matches only PreToolUse, so hook_errors cannot count post-hook failures.
+  - Known limit (docs/src/gate.md): a background guarded command is judged only when it starts.
+  - Open follow-ups: heaven-jru, heaven-sjx, heaven-vqc, heaven-193 (human-owned roadmap).
+  Constraints:
+  - Each push needed the user's approval this session (one push approved per ask); a tag push publishes to crates.io.
+  - Leave .whisper/branches/main/notes.md out of commits; never edit .podras/roadmap.toml; BRIEF.*, .kaya/ledger.jsonl, docs/research/ and docs/public/ are generated.
+  - Run `unset BEADS_DIR` before bd, cargo and tests. Commits cite a ticket.
+  References: when touching the hook, src/hook/mod.rs (settle, Hits::find) and src/hook/answers.rs; when discussing results, docs/src/trial.md.
+- 2026-12-24T11:39:17Z [id:c50c8395ba6872dc7107cb2e9ba9aabb137bdfbedc4009d7c4552fa65ed92c6a] (#resume-heaven-lnm) Format: 1
+  Timestamp: 2026-12-24T11:39:17Z
+  Repo: cv:charly-vibes/heaven (/var/home/sasha/para/areas/dev/gh/charly/heaven)
+  Branch: main
+  HEAD: 5d166a6 (2 commits ahead of origin/main: ccb6a2a, 5d166a6)
+  Session: 01a2a32f-d371-7006-8609-2f473becc22f
+  Previous entry: none from this session. Entry ea7bae47 (2026-12-03, same topic, another session) is older; its verify-then-draft steps are done.
+  Task: heaven-lnm, OpenSpec change add-mcp-skill-runner.
+  Objective: an agent that has only MCP access, and no heaven CLI, can run a heaven skill.
+  Phase: design done, spike 1.1-1.4 done; 4 of the change's tasks are ticked.
+  State: four stateless tools (list_skills, start_run, report_step, get_run), a sealed run handle, labels reported/confirmed. Results in openspec/changes/add-mcp-skill-runner/design.md, "Spike results". Research: .wai/projects/heaven/research/2026-12-23-running-a-skill-through-mcp-only-hosting-protoco.md.
+  Maintainer decisions (2026-12-23): agent-reported results are accepted and labeled reported; the first server is public, without login.
+  Next action: get the maintainer's answer to the open question: deploy the spike as a temporary public Worker (task 1.5)? The alternative offered is to start the library function in task 2.2 first, an exception to the rule that group 1 finishes before anything else.
+  If deploying: (1) in worker/src/index.ts remove /core and /bench (/core signs any handle, even confirmed steps; /bench has no limit) and the noform, pad and tag switches; (2) make the approval form show the agent's summary, as the spec now requires; (3) the maintainer runs npx wrangler login in /var/tmp/heaven-mcp-spike/worker; (4) set a new RUN_KEY with wrangler secret put, not the one in .dev.vars; (5) deploy, read CPU time per request, one run with a form in a Claude chat, delete the Worker, record results in design.md.
+  Spike code: /var/tmp/heaven-mcp-spike (not in git). kernel/ is a copy of src/ with a trial gate::next. Local start: npx wrangler dev --port 8799 in worker/; protocol check: node client.mjs; handle runs: python3 handle_trial.py. Servers are stopped.
+  Not authorized: push, deploy, release. Each needs explicit approval.
+  Ownership: heaven-lnm is open and unclaimed. heaven-2hp and heaven-qzj are in progress from an earlier session, not touched here.
+  Validation at 5d166a6: openspec validate --strict valid; ah check no issues (contract tests skipped); commit hooks passed. just ci not run; no Rust source in the repo changed.
+  Dependencies: real skills need heaven-sjx (SKILL.md lint and compile).
+  Unknown: CPU time on Cloudflare, Claude web and mobile chat, long conversations, forms in ChatGPT and Gemini.
+  Other open decision for the maintainer: go or no-go on add-net-gate-command task 5.2; recommendation was go, scoped to multi-step contracts.
+  Worktree: .whisper/branches/main/notes.md is uncommitted on purpose; the tracker export may be too, after this note.
