@@ -28,7 +28,9 @@ Reader question: how is it structured and why
 - heaven/Artifact/28e4be9 — 28e4be9fd4622b907615a8d3e7023eca3a7d3024
 - heaven/Artifact/2bd9bb6 — 2bd9bb68d5c49231c9f19de389637faed79dc949
 - heaven/Artifact/2c1f339 — 2c1f339188512b483743ffd0614ce0f89c2971fa
+- heaven/Artifact/32f7020 — 32f7020a2035e5feedb024c084fec29d0c43c653
 - heaven/Artifact/34c5736 — 34c57368ed4aa906ee560bfbc627a1971bd7c2b9
+- heaven/Artifact/35717c3 — 35717c36aad94461e021d1990a01b4233d064bbd
 - heaven/Artifact/43ae825 — 43ae825cf187ff710801032cda7cb6769eeea836
 - heaven/Artifact/46ecfaa — 46ecfaa8d3c527770494bd25781940a2fa5ef54b
 - heaven/Artifact/47366b8 — 47366b8e5a0366fb126b44aa6e6a4613bd33c67f
@@ -36,8 +38,10 @@ Reader question: how is it structured and why
 - heaven/Artifact/4aed003 — 4aed0032834b13177c64e2ed970934d12a3fdb82
 - heaven/Artifact/51d8997 — 51d8997604f37cd2ba5a2c0b049c00a8afb54993
 - heaven/Artifact/54aa4b2 — 54aa4b2e5d5757e47c8c428cbbc21abbc8472864
+- heaven/Artifact/557d602 — 557d60210201211767cd22eba7804de3d2d82fe6
 - heaven/Artifact/59a104e — 59a104e4c95e7930a3ea265ad37fe3c85834bd21
 - heaven/Artifact/5a1d05c — 5a1d05cfc3d6a52b4f9a22b1dc2250ca3716674c
+- heaven/Artifact/5d166a6 — 5d166a63feec69f1ba2d9aceaf02b97360bfba2e
 - heaven/Artifact/5d889d7 — 5d889d71c1e085b8b6ecaace29d8c5a2117b6cc2
 - heaven/Artifact/60fe399 — 60fe399fb0b22485cd718d63e1d951c00c9adaed
 - heaven/Artifact/643ec9e — 643ec9ea1b20bcc087b97b024cdd1932df117c84
@@ -48,6 +52,7 @@ Reader question: how is it structured and why
 - heaven/Artifact/6d405e0 — 6d405e0d8c6f8323f9dbbdfae67aa5e0b2f50b0e
 - heaven/Artifact/6e9db41 — 6e9db418fbe980f7f32e6aff152d5f08cc927b83
 - heaven/Artifact/6f9de4e — 6f9de4ea76360a016452c69abfb1bfe272ec6d8f
+- heaven/Artifact/750f671 — 750f671c2ccdfad308bf85c6a6a584a2d41d72d2
 - heaven/Artifact/76a7a30 — 76a7a30be590e99908c0ac44519234a158f2e1f8
 - heaven/Artifact/76fe3ff — 76fe3ffb1cb16e7679b1b87829ae0087d22efdc7
 - heaven/Artifact/78ab17e — 78ab17ec5415111d555de2ba9373f2cbdc674aba
@@ -70,6 +75,7 @@ Reader question: how is it structured and why
 - heaven/Artifact/a44fc5f — a44fc5f2f034987288ca745d2d7cabd6475a0188
 - heaven/Artifact/a493332 — a4933320322ef45de5bca4083d4da3f8bc0000a2
 - heaven/Artifact/a6e4503 — a6e4503f3681ca2529659485b94d5f5ee3353bd1
+- heaven/Artifact/ac4168d — ac4168db127550285d49540beb8dc92dcf404326
 - heaven/Artifact/ae7cc90 — ae7cc90896e441ab3f6ced2dd4c88c332d2eaa1a
 - heaven/Artifact/c145b17 — c145b176d991292b7a201390a48a47d718a30b30
 - heaven/Artifact/c20a9bf — c20a9bf98738e4f95f7d3814af36d829a8923c23
@@ -78,6 +84,7 @@ Reader question: how is it structured and why
 - heaven/Artifact/c6913dc — c6913dc41940c61016654a25d8b721ecdf177e9f
 - heaven/Artifact/c6aecfe — c6aecfecb86f7d791d03d30eaeb247bf1c28c8f8
 - heaven/Artifact/cbc2231 — cbc22313b3efcfa52734e3c71ba81bd42b28a1e5
+- heaven/Artifact/ccb6a2a — ccb6a2a95753f9fe90f1717f30b5e3edf437c61c
 - heaven/Artifact/cd4dc6e — cd4dc6e86712e92c028a8dc460ace5f23e17cd76
 - heaven/Artifact/cf6e89f — cf6e89f8ceb0565ada638c2856cba983ac3a3e25
 - heaven/Artifact/d0c4437 — d0c4437e6019cc63270943a1de50f10df8428e1e
@@ -117,7 +124,8 @@ Reader question: how is it structured and why
 - heaven/Artifact/research-2026-12-03-ship-wave-1-complete-commits-6f9de4e-a13a586 — .wai/projects/heaven/research/2026-12-03-ship-wave-1-complete-commits-6f9de4e-a13a586.md
 - heaven/Artifact/research-2026-12-03-spec-add-embedded-markdown-skill-format-openspec — .wai/projects/heaven/research/2026-12-03-spec-add-embedded-markdown-skill-format-openspec.md
 - heaven/Artifact/research-2026-12-21-rule-of-5-architecture-review-of-heaven-2026-12 — .wai/projects/heaven/research/2026-12-21-rule-of-5-architecture-review-of-heaven-2026-12.md
+- heaven/Artifact/research-2026-12-23-running-a-skill-through-mcp-only-hosting-protoco — .wai/projects/heaven/research/2026-12-23-running-a-skill-through-mcp-only-hosting-protoco.md
 
-_110 nodes from 110 events._
+_118 nodes from 118 events._
 
 <!-- kaya:end generated:publication.product.architecture-design -->
