@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-27
 
 ### Added
 
@@ -29,6 +29,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `GateViolation` witnesses name the violating transition and end the firing
   path with it, e.g. "init -> bypass: transition `bypass` produces into gated
   place `gated` without prior `prior`", as the spec requires.
+- An uninitialised submodule no longer fails every guarded commit: the worktree
+  fingerprint falls back to the recorded gitlink id when a nested repository has
+  no checkout, and a nested repository with a space in its name is fingerprinted
+  as one path again.
+- A hook payload with a string cut inside an emoji no longer crashes or blocks
+  the hook: lone surrogate escapes become U+FFFD, and a valid high+low pair is
+  kept intact.
 
 ## [0.2.0] - 2026-12-22
 
