@@ -32,6 +32,12 @@ phase: design
 
 ## Context
 
+### git_status
+
+```
+?? .whisper/env.md
+```
+
 ### open_issues
 
 ```
@@ -51,5 +57,6 @@ Total: 10 issues (10 open, 0 in progress)
 
 Status: ○ open  ◐ in_progress  ● blocked  ✓ closed  ❄ deferred
 Priority: P0–P4 (label only; not a status icon)
+
 ```
 
