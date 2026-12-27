@@ -4,6 +4,8 @@
 *.png
 .DS_Store
 .wai/pipeline-runs/
+# Spawn logs carry colons in their names, which Windows checkouts refuse.
+.ddl/wai/pipeline-runs/
 
 
 # tool data dirs (managed by `ddl init --gates`)
