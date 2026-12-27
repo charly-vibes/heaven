@@ -92,6 +92,22 @@ fn an_unproven_exit_mints_nothing() {
 }
 
 #[test]
+fn an_uninitialised_submodule_does_not_break_the_guard() {
+    let project = Project::new();
+    let oid = "1234567890123456789012345678901234567890";
+    let link = format!("160000,{oid},vendor/sub");
+    project.git(&["update-index", "--add", "--cacheinfo", &link]);
+    // Until the submodule is initialised the path holds no repository; what
+    // sits there instead must not matter to the fingerprint.
+    std::fs::create_dir_all(project.path("repo/vendor/sub")).expect("test I/O succeeds");
+    project.put(("repo/vendor/sub/leftover.txt", "not a repository"));
+    let reply = project.succeed(TEST);
+    assert!(reply.silent(), "{}", reply.stderr);
+    assert_eq!(project.logged(), ["run_tests"]);
+    assert!(!project.propose(COMMIT).denied());
+}
+
+#[test]
 fn a_run_in_a_subdirectory_mints_evidence() {
     let project = Project::new();
     let mut payload = with_command(project.payload(SUCCESS), TEST);
@@ -214,6 +230,23 @@ fn the_fingerprint_leaves_the_repository_untouched() {
 fn git_in(dir: &Path, args: &[&str]) {
     let mut command = Command::new("git");
     command.arg("-C").arg(dir).args(args).assert().success();
+}
+
+#[test]
+fn a_nested_repository_with_a_space_in_its_name_is_covered() {
+    let project = Project::new();
+    let nested = project.path("repo/vendor my repo");
+    git_in(&project.path("repo"), &["init", "-q", "vendor my repo"]);
+    git_in(&nested, &["config", "user.name", "T"]);
+    git_in(&nested, &["config", "user.email", "t@e"]);
+    project.put(("repo/vendor my repo/pin.txt", "one"));
+    git_in(&nested, &["add", "-A"]);
+    git_in(&nested, &["commit", "-q", "-m", "pin"]);
+    project.git(&["add", "-A"]);
+    project.succeed(TEST);
+    assert!(project.propose(COMMIT).silent());
+    project.put(("repo/vendor my repo/pin.txt", "two"));
+    assert!(project.propose(COMMIT).denied());
 }
 
 #[test]

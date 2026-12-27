@@ -28,13 +28,15 @@ const INHERITED: [&str; 6] = [
 
 /// Settings that would write into the repository, start a daemon, run a hook,
 /// or reject a file.
-const SETTINGS: [&str; 5] = [
+const SETTINGS: [&str; 6] = [
     "core.splitIndex=false",
     "core.fsmonitor=false",
     "core.hooksPath=/dev/null",
     "core.safecrlf=false",
     // Loose objects land in a private store that is deleted afterwards.
     "core.looseCompression=0",
+    // Stage lines quote exotic paths by default; read them verbatim instead.
+    "core.quotePath=off",
 ];
 
 /// A digest of everything in the worktree that holds `root`: the git tree id
@@ -86,16 +88,21 @@ impl Isolated<'_> {
         })
     }
 
-    /// `mode 160000` entries of the staged index: nested repositories. A
-    /// stage line reads `<mode> <object> <stage> <path>`.
-    fn nested(&self) -> Result<Vec<String>, HeavenError> {
+    /// The `mode 160000` entries of the staged index: nested repositories,
+    /// each with the gitlink id recorded for it. A stage line reads
+    /// `<mode> <object> <stage>␉<path>`; the path is everything after the
+    /// stage, so a space inside it stays one name.
+    fn nested(&self) -> Result<Vec<(String, String)>, HeavenError> {
         let staged = self.run(&["ls-files", "--stage"])?;
         Ok(staged
             .stdout
             .lines()
-            .filter(|line| line.split_whitespace().next() == Some("160000"))
-            .filter_map(|line| line.split_whitespace().nth(3))
-            .map(ToOwned::to_owned)
+            .filter(|line| line.starts_with("160000 "))
+            .filter_map(|line| {
+                let (head, path) = line.split_once('\t')?;
+                let recorded = head.split_whitespace().nth(1)?;
+                Some((path.to_owned(), recorded.to_owned()))
+            })
             .collect())
     }
 }
@@ -108,9 +115,17 @@ struct Output {
 /// The recursive fingerprint of every nested repository, sorted for stability.
 fn nested_repositories(isolated: &Isolated<'_>) -> Result<String, HeavenError> {
     let mut ids = Vec::new();
-    for path in isolated.nested()? {
+    for (path, recorded) in isolated.nested()? {
         let inside = isolated.root.join(&path);
-        let id = fingerprint(&inside).map_err(|e| nested_error(&inside, e.to_string()))?;
+        // A gitlink with no checkout has no worktree to fingerprint: nothing
+        // the superproject tracks can drift under it, so the recorded id IS
+        // its state. Git leaves the path absent, or holding whatever was
+        // there before the submodule was ever initialised.
+        let id = if inside.join(".git").exists() {
+            fingerprint(&inside).map_err(|e| nested_error(&inside, e.to_string()))?
+        } else {
+            recorded
+        };
         ids.push(format!("{path}={id}"));
     }
     ids.sort();

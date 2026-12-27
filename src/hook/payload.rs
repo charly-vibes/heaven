@@ -113,50 +113,49 @@ fn plain_name(id: Option<String>) -> Result<String, HeavenError> {
 }
 
 /// Replaces a lone UTF-16 surrogate escape with U+FFFD: a stdout string cut
-/// inside an emoji arrives as one, and serde_json rejects it.
+/// inside an emoji arrives as one, and serde_json rejects it. A high escape
+/// followed by its low one is a valid pair and stays as written.
 fn repair(input: &str) -> String {
-    let escapes: Vec<(usize, u32)> = input
-        .match_indices("\\u")
-        .filter_map(|(at, _)| surrogate(input, at))
-        .collect();
-    if escapes.is_empty() {
-        return input.to_owned();
-    }
     let mut fixed = String::with_capacity(input.len());
     let mut rest = input;
-    for (at, high) in escapes {
-        let (before, after) = rest.split_at(at);
-        fixed.push_str(before);
-        fixed.push_str(&pair(after, high));
-        rest = &after[6..];
+    while let Some(at) = rest.find("\\u") {
+        let escape = &rest[at..];
+        match surrogate(escape) {
+            Some(true) => {
+                fixed.push_str(&rest[..at + 12]);
+                rest = &escape[12..];
+            }
+            Some(false) => {
+                fixed.push_str(&rest[..at]);
+                fixed.push('\u{FFFD}');
+                rest = &escape[6..];
+            }
+            None => {
+                fixed.push_str(&rest[..at + 2]);
+                rest = &escape[2..];
+            }
+        }
     }
     fixed.push_str(rest);
     fixed
 }
 
-/// The surrogate class of the `\u` escape at `at`, if it is one.
-fn surrogate(input: &str, at: usize) -> Option<(usize, u32)> {
-    let hex = input.get(at + 2..at + 6)?;
-    let code = u32::from_str_radix(hex, 16).ok()?;
-    if (0xD800..=0xDFFF).contains(&code) {
-        Some((at, code))
-    } else {
-        None
+/// The escape at the head of `text` (`\uXXXX…`): `Some(true)` when it is a
+/// high surrogate directly followed by its low one, `Some(false)` when it is
+/// any other surrogate escape — a lone one, or a high whose continuation is
+/// missing or not low — and `None` when the four hex digits are missing, not
+/// hex, or no surrogate class at all.
+fn surrogate(text: &str) -> Option<bool> {
+    let code = u32::from_str_radix(text.get(2..6)?, 16).ok()?;
+    match code {
+        0xD800..=0xDBFF => Some(matches!(
+            text.get(8..12)
+                .and_then(|hex| u32::from_str_radix(hex, 16).ok()),
+            Some(0xDC00..=0xDFFF)
+        )),
+        0xDC00..=0xDFFF => Some(false),
+        _ => None,
     }
-}
-
-/// One escape rewritten: a high surrogate followed by its low one keeps the
-/// pair, anything else becomes U+FFFD.
-fn pair(escape: &str, high: u32) -> String {
-    let alone = !(0xD800..=0xDBFF).contains(&high);
-    let joined = escape.get(6..12).and_then(|low| {
-        let low = u32::from_str_radix(low.strip_prefix("\\u")?, 16).ok()?;
-        char::from_u32(0x1_0000 + ((high - 0xD800) << 10) + (low - 0xDC00))
-    });
-    if alone || joined.is_none() {
-        return "\u{FFFD}".to_owned();
-    }
-    escape.get(..12).expect("two escapes").to_owned()
 }
 
 fn missing(field: &str) -> HeavenError {
@@ -165,4 +164,58 @@ fn missing(field: &str) -> HeavenError {
 
 fn invalid(text: String) -> HeavenError {
     HeavenError::Parse(text)
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A PreToolUse payload running `command`.
+    fn bash(command: &str) -> String {
+        format!(
+            r#"{{"hook_event_name":"PreToolUse","tool_name":"Bash","session_id":"s-1","cwd":"/tmp/w","tool_input":{{"command":"{command}"}}}}"#
+        )
+    }
+
+    /// The call `payload` describes, which must be a Bash call.
+    fn call(payload: &str) -> Call {
+        parse(payload).expect("parses").expect("a Bash call")
+    }
+
+    #[test]
+    fn a_lone_high_surrogate_parses_as_replacement() {
+        let call = call(&bash(r#"grep \"\ud83d\" notes"#));
+        assert_eq!(call.command, "grep \"\u{FFFD}\" notes");
+    }
+
+    #[test]
+    fn a_lone_low_surrogate_parses_as_replacement() {
+        let call = call(&bash(r#"grep \"\udc83\" notes"#));
+        assert_eq!(call.command, "grep \"\u{FFFD}\" notes");
+    }
+
+    #[test]
+    fn a_valid_surrogate_pair_keeps_the_emoji() {
+        let call = call(&bash(r#"echo \"\ud83d\ude00\""#));
+        assert_eq!(call.command, "echo \"\u{1F600}\"");
+    }
+
+    #[test]
+    fn two_lone_surrogates_parse() {
+        let call = call(&bash(r#"grep \"\ud83d\ud83d\" f"#));
+        assert_eq!(call.command, "grep \"\u{FFFD}\u{FFFD}\" f");
+    }
+
+    #[test]
+    fn a_high_before_a_non_surrogate_escape_parses() {
+        let call = call(&bash(r#"echo \"\ud83d\u0041\""#));
+        assert_eq!(call.command, "echo \"\u{FFFD}A\"");
+    }
+
+    #[test]
+    fn a_cut_emoji_in_captured_output_parses() {
+        let payload = r#"{"hook_event_name":"PostToolUse","tool_name":"Bash","session_id":"s-1","cwd":"/tmp/w","tool_input":{"command":"cat f"},"tool_response":{"stdout":"cut \ud83d here"}}"#;
+        let call = call(payload);
+        assert_eq!(call.command, "cat f");
+        assert!(matches!(call.moment, Moment::After(0)));
+    }
 }
